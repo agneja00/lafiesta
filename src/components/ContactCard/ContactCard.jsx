@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { IoLocationSharp } from "react-icons/io5";
 import { FaClock } from "react-icons/fa6";
 import { FLOWERS_DECORATION } from "@/constants/media";
-import { ADDRESS, WORKING_TIME } from "@/constants/contact";
+import { WORKING_TIME } from "@/constants/contact";
 import Reveal from "@/components/Reveal/Reveal";
 
 const ContactCard = ({
@@ -61,7 +61,7 @@ const ContactCard = ({
               </span>
               <div className={styles.infoText}>
                 <span className={styles.infoLabel}>{t("contacts.addressLabel")}</span>
-                <span className={styles.infoValue}>{ADDRESS}</span>
+                <span className={styles.infoValue}>{t("contacts.address")}</span>
               </div>
             </li>
 

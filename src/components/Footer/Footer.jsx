@@ -10,7 +10,6 @@ import {
   PHONE_HREF,
   INSTAGRAM_URL,
   FACEBOOK_URL,
-  ADDRESS,
   WORKING_TIME,
 } from "@/constants/contact";
 import NavigationLinks from "../NavigationLinks/NavigationLinks";
@@ -79,7 +78,7 @@ const Footer = () => {
 
           <p className={styles.visitLine}>
             <IoLocationSharp aria-hidden="true" />
-            <span>{ADDRESS}</span>
+            <span>{t("contacts.address")}</span>
           </p>
 
           <p className={styles.visitLine}>
