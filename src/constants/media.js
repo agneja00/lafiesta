@@ -303,7 +303,7 @@ const RAW_GALLERY_BLOCKS = [
       { id: 57, src: `${CLOUDINARY_BASE}/f_auto,q_auto/57_swjdjq`, altKey: "gallery.images.57" },
       { id: 31, src: `${CLOUDINARY_BASE}/f_auto,q_auto/31_tzekq2`, altKey: "gallery.images.31" },
       { id: 167, src: `${CLOUDINARY_BASE}/f_auto,q_auto/167_kaxlaj`, altKey: "gallery.images.167" },
-      { id: 183, src: `${CLOUDINARY_BASE}/f_auto,q_auto/183_oj9wi5`, altKey: "gallery.images.183" },
+      { id: 183, src: `${CLOUDINARY_BASE}/f_auto,q_auto/183_ozk4ib`, altKey: "gallery.images.183" },
       { id: 56, src: `${CLOUDINARY_BASE}/f_auto,q_auto/56_hs94zd`, altKey: "gallery.images.56" },
       { id: 4, src: `${CLOUDINARY_BASE}/f_auto,q_auto/04_nr62d0`, altKey: "gallery.images.04" },
       { id: 171, src: `${CLOUDINARY_BASE}/f_auto,q_auto/171_mrlfm9`, altKey: "gallery.images.171" },
