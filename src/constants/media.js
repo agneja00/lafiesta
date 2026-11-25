@@ -275,8 +275,8 @@ const RAW_GALLERY_BLOCKS = [
     id: "ribbons",
     titleKey: "gallery.blocks.ribbons",
     images: [
-      { id: 191, src: `${CLOUDINARY_BASE}/f_auto,q_auto/191_fdet2b`, altKey: "gallery.images.191" },
       { id: 190, src: `${CLOUDINARY_BASE}/f_auto,q_auto/190_hhm53s`, altKey: "gallery.images.190" },
+      { id: 191, src: `${CLOUDINARY_BASE}/f_auto,q_auto/191_fdet2b`, altKey: "gallery.images.191" },
       { id: 112, src: `${CLOUDINARY_BASE}/f_auto,q_auto/112_p5edxo`, altKey: "gallery.images.112" },
       { id: 186, src: `${CLOUDINARY_BASE}/f_auto,q_auto/186_ox7jpl`, altKey: "gallery.images.186" },
       { id: 189, src: `${CLOUDINARY_BASE}/f_auto,q_auto/189_kequdf`, altKey: "gallery.images.189" },
