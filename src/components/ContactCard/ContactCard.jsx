@@ -6,6 +6,13 @@ import { FLOWERS_DECORATION } from "@/constants/media";
 import { WORKING_TIME } from "@/constants/contact";
 import Reveal from "@/components/Reveal/Reveal";
 
+const splitLastWord = (text = "") => {
+  const trimmed = text.trim();
+  const index = trimmed.lastIndexOf(" ");
+  if (index === -1) return ["", trimmed];
+  return [trimmed.slice(0, index + 1), trimmed.slice(index + 1)];
+};
+
 const ContactCard = ({
   id,
   titleId,
@@ -17,6 +24,7 @@ const ContactCard = ({
   children,
 }) => {
   const { t } = useTranslation();
+  const [titleStart, titleEnd] = splitLastWord(title);
 
   const sectionClasses = [
     styles.section,
@@ -45,10 +53,12 @@ const ContactCard = ({
       <div className={styles.card}>
         <Reveal className={styles.content}>
           <h2 id={titleId} className={styles.title}>
-            {title}
-            {"\u00A0"}
-            <span aria-hidden="true" className={styles.heart}>
-              ♡
+            {titleStart}
+            <span className={styles.titleEnd}>
+              {titleEnd}
+              <span aria-hidden="true" className={styles.heart}>
+                {"\u00A0"}♡
+              </span>
             </span>
           </h2>
 
