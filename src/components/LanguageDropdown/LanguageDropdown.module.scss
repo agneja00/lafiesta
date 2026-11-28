@@ -1,0 +1,122 @@
+.wrapper {
+  position: relative;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0.0625rem solid rgba($color-accent-coral, 0.35);
+  border-radius: 999rem;
+  background-color: $color-white;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: $color-text-heading;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    border-color: $color-accent-coral;
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-accent-coral;
+    outline-offset: 0.125rem;
+  }
+}
+
+.chevron {
+  font-size: 0.625rem;
+  color: $color-accent-coral;
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 20;
+  min-width: 10rem;
+  padding: 0.375rem;
+  border-radius: 0.875rem;
+  background-color: $color-white;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+  animation: dropdownIn 0.15s ease-out;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: none;
+  font-size: 0.9375rem;
+  color: $color-text-body;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background-color: rgba($color-accent-coral, 0.08);
+    outline: none;
+  }
+}
+
+.optionActive {
+  color: $color-text-heading;
+  font-weight: 600;
+}
+
+.code {
+  width: 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $color-accent-coral;
+}
+
+.name {
+  flex: 1;
+}
+
+.check {
+  font-size: 0.75rem;
+  color: $color-accent-coral;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
+
+  .chevron {
+    transition: none;
+  }
+}
