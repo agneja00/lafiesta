@@ -20,6 +20,9 @@
     "previous": "Ankstesnė nuotrauka",
     "next": "Kita nuotrauka"
   },
+  "header": {
+    "language": "Kalba"
+  },
   "links": {
     "home": "Pradžia",
     "services": "Ką kuriame",

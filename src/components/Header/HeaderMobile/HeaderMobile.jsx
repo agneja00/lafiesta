@@ -6,7 +6,7 @@ import { FaBars, FaTimes, FaInstagram, FaFacebookF, FaPhoneAlt } from "react-ico
 import { LOGO_URL } from "@/constants/media";
 import { INSTAGRAM_URL, FACEBOOK_URL, PHONE_HREF } from "@/constants/contact";
 import ContactActions from "@/components/ContactActions/ContactActions";
-import LanguageSwitcher from "../../LanguageSwitcher/LanguageSwitcher";
+import LanguageDropdown from "@/components/LanguageDropdown/LanguageDropdown";
 import NavigationLinks from "../../NavigationLinks/NavigationLinks";
 import useScrolled from "@/hooks/useScrolled";
 import useHeaderHeight from "@/hooks/useHeaderHeight";
@@ -63,9 +63,17 @@ const HeaderMobile = () => {
           <img src={LOGO_URL} alt="La Fiesta Logo" className={styles.logo} />
         </Link>
 
-        <a href={PHONE_HREF} className={styles.callButton} aria-label={t("galleryContactCta.call")}>
-          <FaPhoneAlt aria-hidden="true" />
-        </a>
+        <div className={styles.actions}>
+          <LanguageDropdown onChange={handleClose} />
+
+          <a
+            href={PHONE_HREF}
+            className={styles.callButton}
+            aria-label={t("galleryContactCta.call")}
+          >
+            <FaPhoneAlt aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
       {menuOpen && (
@@ -100,10 +108,6 @@ const HeaderMobile = () => {
                 <FaFacebookF aria-hidden="true" />
               </a>
             </div>
-          </div>
-
-          <div className={styles.language}>
-            <LanguageSwitcher onChange={() => setMenuOpen(false)} />
           </div>
         </div>
       )}

@@ -20,6 +20,9 @@
     "previous": "Previous photo",
     "next": "Next photo"
   },
+  "header": {
+    "language": "Language"
+  },
   "links": {
     "home": "Home",
     "services": "What we make",
