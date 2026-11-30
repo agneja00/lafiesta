@@ -3,6 +3,8 @@ import { useLocation } from "react-router-dom";
 
 const HASH_SCROLL_DELAY = 100;
 
+const stripLanguage = (pathname) => pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "") || "/";
+
 const getBehavior = (smooth) => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return smooth && !reduceMotion ? "smooth" : "instant";
@@ -15,6 +17,14 @@ const ScrollToHash = () => {
   useEffect(() => {
     const prev = previous.current;
     previous.current = location;
+
+    if (prev !== null) {
+      const languageChanged =
+        prev.pathname !== location.pathname &&
+        stripLanguage(prev.pathname) === stripLanguage(location.pathname);
+
+      if (languageChanged) return;
+    }
 
     const samePage = prev !== null && prev.pathname === location.pathname;
     const onlySearchChanged =
