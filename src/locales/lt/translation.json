@@ -39,8 +39,22 @@
   "hero": {
     "title": "Dovanos, kurios pasako daugiau.",
     "description": "Gėlės, balionai ir dovanos ypatingoms akimirkoms – Vilniuje.",
-    "cta": "Mūsų darbai",
-    "secondaryCta": "Instagram"
+    "cta": "Visi darbai",
+    "secondaryCta": "Instagram",
+    "viewAll": "žiūrėti galerijoje",
+    "prev": "Ankstesnė kategorija",
+    "next": "Kita kategorija",
+    "categories": {
+      "bouquets": "Puokštės",
+      "compositions": "Kompozicijos",
+      "flowers": "Skintos gėlės",
+      "funeral": "Užuojautos gėlės",
+      "lettering": "Užrašai",
+      "balloons": "Balionai",
+      "wood": "Medinės dovanos",
+      "sweets": "Saldžios dovanos",
+      "decor": "Pakavimas ir dekoras"
+    }
   },
 
   "whatWeCreate": {

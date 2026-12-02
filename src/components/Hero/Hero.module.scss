@@ -1,44 +1,79 @@
+$hero-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+$hero-deck-max: 27.5rem;
+
 .hero {
   position: relative;
-  min-height: 45.5rem;
   overflow: hidden;
+  isolation: isolate;
+  padding: 2rem 1rem 3rem;
   background-color: $color-bg-page;
 }
 
-.imageWrapper {
+.backdrop {
   position: absolute;
   inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 30% center;
+.backdropImage {
+  position: absolute;
+  inset: -3rem;
+  background-image: var(--image);
+  background-position: center;
+  background-size: cover;
+  filter: blur(1.25rem) saturate(1.25);
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.2s ease;
+}
+
+.backdropActive {
+  opacity: 1;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba($color-bg-page, 0.2) 0%,
+    rgba($color-bg-page, 0.35) 40%,
+    rgba($color-bg-page, 0.9) 58%,
+    $color-bg-page 100%
+  );
+}
+
+.container {
+  @include container;
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
 }
 
 .content {
-  position: relative;
-  z-index: 1;
   @include flexColumn;
   align-items: flex-start;
-  justify-content: flex-end;
-  gap: 1.5rem;
-  min-height: 44.5rem;
-  padding: 1rem 1.5rem;
 }
 
 .title {
   max-width: 22rem;
+  font-family: $font-heading;
+  font-size: 2.875rem;
   font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: $color-text-heading;
 }
 
 .description {
   max-width: 32rem;
+  margin-top: 1.25rem;
+  font-family: $font-body;
+  font-size: 1.0625rem;
+  line-height: 1.55;
   color: $color-text-body;
 }
 
@@ -46,52 +81,382 @@
   display: flex;
   gap: 0.625rem;
   width: 100%;
+  margin-top: 1.75rem;
 }
 
-.actions .action {
-  flex: 1 1 0;
-  min-width: 0;
-  padding-inline: 0.875rem;
+.button {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.125rem;
+  padding: 0 1.25rem;
+  border-radius: $radius-button;
+  font-family: $font-body;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-accent-coral;
+    outline-offset: 0.1875rem;
+  }
+}
+
+.buttonPrimary {
+  background-color: $color-button-primary;
+  color: $color-white;
+  box-shadow: 0 0.625rem 1.5rem rgba($color-button-primary, 0.3);
+
+  @include hover {
+    background-color: $color-button-primary-hover;
+  }
+}
+
+.buttonSecondary {
+  border: 0.0625rem solid rgba($color-accent-coral, 0.35);
+  background-color: $color-white;
+  color: $color-text-heading;
+
+  @include hover {
+    border-color: $color-accent-coral;
+    background-color: rgba($color-accent-coral, 0.06);
+  }
+}
+
+.showcase {
+  order: -1;
+  @include flexColumn;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.deck {
+  position: relative;
+  width: min(20rem, 84vw);
+  aspect-ratio: 20 / 23;
+  touch-action: pan-y;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  z-index: calc(10 - var(--position));
+  @include flexColumn;
+  padding: 0.5rem 0.5rem 0;
+  border-radius: 0.375rem;
+  background-color: $color-white;
+  box-shadow: 0 1.25rem 2.5rem rgba($color-text-body, 0.2);
+  opacity: calc(1 - max(0, var(--position) - 2));
+  transform: translate(calc(var(--position) * 0.1875rem), calc(var(--position) * 0.25rem))
+    rotate(var(--rotate));
+  transition:
+    transform 0.8s $hero-ease,
+    opacity 0.5s ease;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cardOut {
+  opacity: 0;
+  transform: translate(120%, -8%) rotate(22deg);
+  pointer-events: none;
+}
+
+.cardIn {
+  animation: cardIn 0.7s $hero-ease both;
+}
+
+.photos {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  min-height: 0;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background-color: $color-bg-page;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -0.75rem;
+    background-image: var(--blur);
+    background-position: center;
+    background-size: cover;
+    filter: blur(0.75rem) saturate(1.1);
+    opacity: 0.55;
+  }
+
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  font-family: $font-heading;
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: $color-text-heading;
+
+  @include hover {
+    .arrow {
+      transform: translateX(0.1875rem);
+    }
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-accent-coral;
+    outline-offset: -0.25rem;
+    border-radius: 0.375rem;
+  }
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background-color: $color-button-primary;
+  color: $color-white;
+  transition: transform 0.2s ease;
+
+  svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0.0625rem solid rgba($color-accent-coral, 0.35);
+  border-radius: 50%;
+  background-color: $color-white;
+  color: $color-button-primary;
+  cursor: pointer;
+  box-shadow: 0 0.375rem 0.875rem rgba($color-text-body, 0.08);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+
+  svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  @include hover {
+    border-color: $color-accent-coral;
+    background-color: rgba($color-accent-coral, 0.06);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-accent-coral;
+    outline-offset: 0.125rem;
+  }
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  padding: 0 0.25rem;
+  border-radius: $radius-button;
+  background-color: rgba($color-white, 0.7);
+}
+
+.dot {
+  position: relative;
+  width: 1rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: width 0.3s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: $radius-button;
+    background-color: rgba($color-accent-coral, 0.35);
+    transform: translate(-50%, -50%);
+    transition:
+      width 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-accent-coral;
+    border-radius: 0.375rem;
+  }
+}
+
+.dotActive {
+  width: 1.75rem;
+
+  &::before {
+    width: 1.375rem;
+    background-color: $color-button-primary;
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translate(-120%, -8%) rotate(-22deg);
+  }
 }
 
 @include tablet {
   .hero {
-    min-height: 45.5rem;
+    padding: 3rem 2rem 4rem;
   }
 
-  .content {
-    min-height: 45.5rem;
-    padding-inline: 2.5rem;
-    padding-bottom: 4rem;
+  .title {
+    max-width: 30rem;
+    font-size: 3.75rem;
+  }
+
+  .description {
+    margin-top: 1.5rem;
+    font-size: 1.1875rem;
   }
 
   .actions {
     width: auto;
-    gap: 1rem;
+    margin-top: 2rem;
   }
 
-  .actions .action {
+  .button {
     flex: 0 0 auto;
-    padding-inline: 1.75rem;
+    min-height: 3.375rem;
+    padding: 0 2rem;
+    font-size: 1rem;
+  }
+
+  .deck {
+    width: 24rem;
+  }
+
+  .card {
+    padding: 0.75rem 0.75rem 0;
+  }
+
+  .photos {
+    gap: 0.375rem;
+  }
+
+  .caption {
+    min-height: 3.75rem;
+    font-size: 1.625rem;
   }
 }
 
 @include desktop {
   .hero {
-    min-height: 38rem;
+    padding: 4rem 2.5rem 5rem;
   }
 
-  .content {
-    min-height: 35rem;
-    max-width: 40rem;
-    padding-left: 4rem;
+  .overlay {
+    background:
+      linear-gradient(180deg, rgba($color-bg-page, 0) 78%, $color-bg-page 100%),
+      linear-gradient(
+        90deg,
+        rgba($color-bg-page, 0.95) 0%,
+        rgba($color-bg-page, 0.85) 35%,
+        rgba($color-bg-page, 0.3) 65%,
+        rgba($color-bg-page, 0.1) 100%
+      );
+  }
+
+  .container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    min-height: min(calc(100svh - var(--header-height, 4.75rem) - 9rem), 44rem);
+  }
+
+  .showcase {
+    order: 0;
   }
 
   .title {
-    max-width: 30rem;
+    max-width: 34rem;
+    font-size: 4.75rem;
   }
 
   .description {
-    max-width: 34rem;
+    max-width: 30rem;
+    font-size: 1.3125rem;
+  }
+
+  .actions {
+    margin-top: 2.5rem;
+  }
+
+  .deck {
+    width: min($hero-deck-max, calc((100svh - var(--header-height, 4.75rem) - 14rem) * 20 / 23));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .button,
+  .arrow,
+  .control,
+  .dot,
+  .dot::before,
+  .backdropImage {
+    transition: none;
+  }
+
+  .cardIn {
+    animation: none;
+  }
+
+  .button:active {
+    transform: none;
   }
 }

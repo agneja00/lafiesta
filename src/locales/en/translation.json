@@ -39,8 +39,22 @@
   "hero": {
     "title": "Gifts that say more.",
     "description": "Flowers, balloons and gifts for special moments — in Vilnius.",
-    "cta": "Our work",
-    "secondaryCta": "Instagram"
+    "cta": "All work",
+    "secondaryCta": "Instagram",
+    "viewAll": "view in gallery",
+    "prev": "Previous category",
+    "next": "Next category",
+    "categories": {
+      "bouquets": "Bouquets",
+      "compositions": "Arrangements",
+      "flowers": "Cut flowers",
+      "funeral": "Sympathy flowers",
+      "lettering": "Lettering",
+      "balloons": "Balloons",
+      "wood": "Wooden gifts",
+      "sweets": "Sweet gifts",
+      "decor": "Wrapping & décor"
+    }
   },
 
   "whatWeCreate": {
