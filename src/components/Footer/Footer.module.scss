@@ -1,5 +1,5 @@
 .footer {
-  background-color: $color-bg-header;
+  background-color: $color-bg-footer;
   color: $color-text-body;
 }
 
@@ -62,11 +62,11 @@
   }
 
   @include hover {
-    color: $color-accent-coral;
+    color: $color-text-heading;
   }
 
   &:active {
-    color: $color-accent-coral;
+    color: $color-text-heading;
   }
 
   &:focus-visible {
@@ -91,7 +91,8 @@
   height: 2.75rem;
   border-radius: 50%;
   background-color: $color-white;
-  color: $color-accent-coral;
+  color: $color-text-heading;
+  box-shadow: 0 0.25rem 0.75rem rgba($color-text-heading, 0.08);
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
@@ -102,12 +103,12 @@
   }
 
   @include hover {
-    background-color: $color-accent-coral;
+    background-color: $color-button-primary;
     color: $color-white;
   }
 
   &:active {
-    background-color: $color-accent-coral;
+    background-color: $color-button-primary;
     color: $color-white;
   }
 
