@@ -10,8 +10,10 @@
   @include flexColumn;
   gap: 1.75rem;
   padding: 2rem 1.5rem;
+  border: 0.0625rem solid rgba($color-accent-coral, 0.16);
   border-radius: 1.25rem;
-  background-color: $color-bg-hero-blur;
+  background: linear-gradient(135deg, $color-white 0%, rgba($color-bg-page, 0.75) 100%);
+  box-shadow: 0 0.75rem 2.5rem rgba($color-accent-coral, 0.1);
   margin: 0 auto;
 }
 
@@ -39,7 +41,7 @@
 }
 
 .heart {
-  font-size: 2rem;
+  font-size: 0.8em;
   line-height: 1;
   color: $color-accent-coral;
 }
@@ -164,7 +166,7 @@
 
 @media (min-width: $bp-desktop) {
   .section {
-    padding: 2rem 2.5rem;
+    padding: 2rem 2.5rem 4rem;
   }
 
   .card {
@@ -178,9 +180,6 @@
     font-size: 2.5rem;
   }
 
-  .heart {
-    font-size: 2.5rem;
-  }
   .bleedImage {
     left: -12rem;
     bottom: 5rem;

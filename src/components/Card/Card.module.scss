@@ -29,12 +29,10 @@
 
 .outlined {
   padding: 1.25rem 0.75rem;
-  border: 0.0625rem solid rgba($color-accent-coral, 0.15);
+  border: 0.0625rem solid rgba($color-accent-coral, 0.2);
   border-radius: 1rem;
-  background-color: rgba($color-white, 0.7);
-  box-shadow:
-    0 0.25rem 1rem rgba($color-accent-coral, 0.06),
-    0 0 0 0.0625rem rgba($color-white, 0.45);
+  background-color: rgba($color-bg-page, 0.6);
+  box-shadow: 0 0.25rem 1rem rgba($color-accent-coral, 0.06);
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease,
