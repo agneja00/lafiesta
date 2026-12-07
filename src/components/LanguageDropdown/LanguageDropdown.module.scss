@@ -9,30 +9,33 @@
   gap: 0.3125rem;
   height: 2.75rem;
   padding: 0 0.875rem;
-  border: 0;
+  border: 0.0625rem solid rgba($color-text-heading, 0.12);
   border-radius: 999rem;
-  background-color: rgba($color-accent-coral, 0.1);
+  background-color: rgba($color-white, 0.55);
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: $color-text-heading;
+  color: $color-button-primary;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 
   &:hover,
   &[aria-expanded="true"] {
-    background-color: rgba($color-accent-coral, 0.18);
+    background-color: rgba($color-white, 0.85);
+    border-color: rgba($color-text-heading, 0.2);
   }
 
   &:focus-visible {
-    outline: 0.125rem solid $color-accent-coral;
+    outline: 0.125rem solid $color-button-primary;
     outline-offset: 0.125rem;
   }
 }
 
 .chevron {
   font-size: 0.5625rem;
-  color: $color-accent-coral;
+  color: $color-button-primary;
   transition: transform 0.2s ease;
 }
 
@@ -49,7 +52,7 @@
   padding: 0.375rem;
   border-radius: 0.875rem;
   background-color: $color-white;
-  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0.5rem 1.5rem rgba($color-text-heading, 0.14);
   animation: dropdownIn 0.15s ease-out;
 }
 
@@ -70,13 +73,13 @@
 
   &:hover,
   &:focus-visible {
-    background-color: rgba($color-accent-coral, 0.08);
+    background-color: $color-bg-lavender;
     outline: none;
   }
 }
 
 .optionActive {
-  color: $color-text-heading;
+  color: $color-button-primary;
   font-weight: 600;
 }
 
@@ -84,7 +87,7 @@
   width: 1.5rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: $color-accent-coral;
+  color: $color-button-primary;
 }
 
 .name {
@@ -93,7 +96,7 @@
 
 .check {
   font-size: 0.75rem;
-  color: $color-accent-coral;
+  color: $color-button-primary;
 }
 
 @keyframes dropdownIn {
@@ -121,6 +124,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .toggle {
+    transition: none;
+  }
+
   .menu {
     animation: none;
   }

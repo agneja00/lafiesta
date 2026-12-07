@@ -1,18 +1,21 @@
 $color-bg-header: #e4cdee;
 $color-bg-footer: #e4cdee;
 $color-bg-hero-blur: #fbe0e9;
-$color-bg-section-alt: #ffffff;
-$color-bg-page: #f8dceb;
+$color-bg-page: #ffffff;
+$color-bg-section-alt: #fceaf1;
+$color-bg-lavender: #f1e8f5;
+$color-bg-porcelain: #fff9f6;
+$color-bg-contact: #f8dbe5;
 
-$color-accent-coral: #de4f80;
-$color-accent-coral-dark: #c23f6c;
+$color-accent-coral: #b52d4b;
+$color-accent-coral-dark: #922039;
 
-$color-button-primary: #c93a6a;
-$color-button-primary-hover: #ad2f5a;
+$color-button-primary: #b52d4b;
+$color-button-primary-hover: #922039;
 
 $color-text-heading: #902328;
 $color-text-body: #3b2a2c;
-$color-text-muted: #5a4f5d;
+$color-text-muted: #6f555b;
 
 $color-white: #ffffff;
 
@@ -24,6 +27,6 @@ $font-body: "Montserrat", sans-serif;
 $radius-card: 0.75rem;
 $radius-button: 999rem;
 
-$bp-tablet: 48rem; // 768px
-$bp-desktop: 64rem; // 1024px
-$bp-wide: 90rem; // 1440px
+$bp-tablet: 48rem;
+$bp-desktop: 64rem;
+$bp-wide: 90rem;

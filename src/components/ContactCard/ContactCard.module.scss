@@ -1,7 +1,7 @@
 .section {
   position: relative;
   padding: 2rem 1rem;
-  background-color: $color-bg-section-alt;
+  background-color: $color-bg-page;
 }
 
 .card {
@@ -10,10 +10,8 @@
   @include flexColumn;
   gap: 1.75rem;
   padding: 2rem 1.5rem;
-  border: 0.0625rem solid rgba($color-accent-coral, 0.16);
   border-radius: 1.25rem;
-  background: linear-gradient(135deg, $color-white 0%, rgba($color-bg-page, 0.75) 100%);
-  box-shadow: 0 0.75rem 2.5rem rgba($color-accent-coral, 0.1);
+  background-color: $color-bg-contact;
   margin: 0 auto;
 }
 
@@ -72,7 +70,7 @@
   width: 1.375rem;
   height: 1.375rem;
   font-size: 1.25rem;
-  color: $color-accent-coral;
+  color: $color-accent-coral-dark;
 }
 
 .infoText {

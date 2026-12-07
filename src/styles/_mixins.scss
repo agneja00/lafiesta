@@ -60,15 +60,15 @@
   transition: color 0.2s ease;
 
   @include hover {
-    color: $color-accent-coral;
+    color: $color-button-primary;
   }
 
   &:active {
-    color: $color-accent-coral;
+    color: $color-button-primary;
   }
 
   &:focus-visible {
-    outline: 0.125rem solid $color-accent-coral;
+    outline: 0.125rem solid $color-button-primary;
     outline-offset: 0.25rem;
   }
 
@@ -85,7 +85,7 @@
 }
 
 @mixin activeLink {
-  color: $color-accent-coral;
+  color: $color-button-primary;
   font-weight: 600;
 }
 
