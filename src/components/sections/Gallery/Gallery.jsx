@@ -1,5 +1,5 @@
 import styles from "./Gallery.module.scss";
-import { useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FaMagnifyingGlassPlus } from "react-icons/fa6";
 import { GALLERY_BLOCKS, GALLERY_IMAGES } from "@/constants/media";
@@ -12,11 +12,58 @@ import Reveal from "@/components/Reveal/Reveal";
 const THUMB_WIDTHS = [260, 380, 500];
 const THUMB_SIZES = "(min-width: 64rem) 220px, (min-width: 48rem) 28vw, 45vw";
 
+const GalleryBlocks = memo(function GalleryBlocks({ onOpen }) {
+  const { t } = useTranslation();
+
+  return GALLERY_BLOCKS.map((block) => (
+    <div key={block.id} id={block.id} className={styles.block}>
+      <Reveal as="h2" className={styles.blockTitle}>
+        {t(block.titleKey)}
+        <span className={styles.count}>{block.images.length}</span>
+      </Reveal>
+
+      <Reveal variant="stagger" className={styles.gallery}>
+        {block.images.map((image) => (
+          <button
+            key={image.id}
+            type="button"
+            className={styles.imageButton}
+            onClick={() => onOpen(image.globalIndex)}
+            aria-label={t(image.altKey)}
+          >
+            <img
+              src={getCloudinaryUrl(image.src, { width: THUMB_WIDTHS[1] })}
+              srcSet={getCloudinarySrcSet(image.src, THUMB_WIDTHS)}
+              sizes={THUMB_SIZES}
+              alt={t(image.altKey)}
+              loading="lazy"
+              decoding="async"
+            />
+
+            <span className={styles.zoom} aria-hidden="true">
+              <FaMagnifyingGlassPlus />
+            </span>
+          </button>
+        ))}
+      </Reveal>
+    </div>
+  ));
+});
+
 const Gallery = () => {
   const { t } = useTranslation();
   const [selectedIndex, setSelectedIndex] = usePhotoDeepLink(GALLERY_IMAGES);
   const [activeId, setActiveId] = useState(GALLERY_BLOCKS[0]?.id);
   const chipsRef = useRef(null);
+  const selectRef = useRef(setSelectedIndex);
+
+  useEffect(() => {
+    selectRef.current = setSelectedIndex;
+  }, [setSelectedIndex]);
+
+  const handleOpen = useCallback((index) => {
+    selectRef.current(index);
+  }, []);
 
   useEffect(() => {
     const blocks = GALLERY_BLOCKS.map((block) => document.getElementById(block.id)).filter(Boolean);
@@ -81,39 +128,7 @@ const Gallery = () => {
             </div>
           </nav>
 
-          {GALLERY_BLOCKS.map((block) => (
-            <div key={block.id} id={block.id} className={styles.block}>
-              <Reveal as="h2" className={styles.blockTitle}>
-                {t(block.titleKey)}
-                <span className={styles.count}>{block.images.length}</span>
-              </Reveal>
-
-              <Reveal variant="stagger" className={styles.gallery}>
-                {block.images.map((image) => (
-                  <button
-                    key={image.id}
-                    type="button"
-                    className={styles.imageButton}
-                    onClick={() => setSelectedIndex(image.globalIndex)}
-                    aria-label={t(image.altKey)}
-                  >
-                    <img
-                      src={getCloudinaryUrl(image.src, { width: THUMB_WIDTHS[1] })}
-                      srcSet={getCloudinarySrcSet(image.src, THUMB_WIDTHS)}
-                      sizes={THUMB_SIZES}
-                      alt={t(image.altKey)}
-                      loading="lazy"
-                      decoding="async"
-                    />
-
-                    <span className={styles.zoom} aria-hidden="true">
-                      <FaMagnifyingGlassPlus />
-                    </span>
-                  </button>
-                ))}
-              </Reveal>
-            </div>
-          ))}
+          <GalleryBlocks onOpen={handleOpen} />
         </div>
       </section>
 
