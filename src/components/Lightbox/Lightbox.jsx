@@ -1,5 +1,5 @@
 import styles from "./Lightbox.module.scss";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import { FaXmark, FaChevronLeft, FaChevronRight } from "react-icons/fa6";
@@ -67,18 +67,27 @@ const Lightbox = ({ images, selectedIndex, onNavigate, onClose }) => {
     onClose();
   }, [onClose]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen) return;
 
-    const root = document.documentElement;
+    const { body, documentElement: root } = document;
     const scrollY = window.scrollY;
-    const previousOverflow = root.style.overflow;
 
-    root.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
 
     return () => {
-      root.style.overflow = previousOverflow;
-      window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
+      body.style.position = "";
+      body.style.top = "";
+      body.style.left = "";
+      body.style.right = "";
+
+      const previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, scrollY);
+      root.style.scrollBehavior = previousBehavior;
     };
   }, [isOpen]);
 
