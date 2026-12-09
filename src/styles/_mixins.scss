@@ -78,7 +78,7 @@
     color: $color-accent-coral;
   }
 
-  @include tablet() {
+  @include tablet {
     min-height: 4.25rem;
     font-size: 1.125rem;
   }
@@ -86,17 +86,20 @@
 
 @mixin activeLink {
   color: $color-button-primary;
-  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 0.0625rem;
+  text-underline-offset: 0.3125rem;
+  text-decoration-skip-ink: auto;
 }
 
 @mixin sectionPadding {
   padding: 3.5rem 1rem;
 
-  @include tablet() {
+  @include tablet {
     padding: 4.5rem 2rem;
   }
 
-  @include desktop() {
+  @include desktop {
     padding: 5.5rem 2.5rem;
   }
 }
