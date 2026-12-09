@@ -70,6 +70,21 @@ const Lightbox = ({ images, selectedIndex, onNavigate, onClose }) => {
   useEffect(() => {
     if (!isOpen) return;
 
+    const root = document.documentElement;
+    const scrollY = window.scrollY;
+    const previousOverflow = root.style.overflow;
+
+    root.style.overflow = "hidden";
+
+    return () => {
+      root.style.overflow = previousOverflow;
+      window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
     const handleKeyDown = (event) => {
       if (event.key === "Escape") handleClose();
       if (event.key === "ArrowLeft") showPrev();
@@ -77,12 +92,7 @@ const Lightbox = ({ images, selectedIndex, onNavigate, onClose }) => {
     };
 
     document.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
-    };
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, handleClose, showPrev, showNext]);
 
   useEffect(() => {
