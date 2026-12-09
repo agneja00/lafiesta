@@ -35,66 +35,18 @@ export const ICONS = {
 };
 
 export const GALLERY_PREVIEW_IMAGES = [
-  {
-    id: 99,
-    src: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/99_ezhshp`,
-    altKey: "gallery.images.99",
-  },
-  {
-    id: 65,
-    src: `${CLOUDINARY_BASE}/f_auto,q_auto/65_jpfb5c.jpg`,
-    altKey: "gallery.images.65",
-  },
-  {
-    id: 97,
-    src: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/97_bs6nmd`,
-    altKey: "gallery.images.97",
-  },
-  {
-    id: 77,
-    src: `${CLOUDINARY_BASE}/f_auto,q_auto/77_nellhd.jpg`,
-    altKey: "gallery.images.77",
-  },
-  {
-    id: 78,
-    src: `${CLOUDINARY_BASE}/f_auto,q_auto/78_jxp5r0.jpg`,
-    altKey: "gallery.images.78",
-  },
-  {
-    id: 98,
-    src: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/98_p4gw0s`,
-    altKey: "gallery.images.98",
-  },
-  {
-    id: 64,
-    src: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/64_j8eu0w`,
-    altKey: "gallery.images.64",
-  },
-  {
-    id: 19,
-    src: `${CLOUDINARY_BASE}/f_auto,q_auto/19_sq1odp.jpg`,
-    altKey: "gallery.images.19",
-  },
-  {
-    id: 84,
-    src: `${CLOUDINARY_BASE}/f_auto,q_auto/84_ahr5yi.jpg`,
-    altKey: "gallery.images.84",
-  },
-  {
-    id: 35,
-    src: `${CLOUDINARY_BASE}/f_auto,q_auto/35_rgyybf.jpg`,
-    altKey: "gallery.images.35",
-  },
-  {
-    id: 96,
-    src: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/96_hoiivo`,
-    altKey: "gallery.images.96",
-  },
-  {
-    id: 86,
-    src: `${CLOUDINARY_BASE}/f_auto,q_auto/86_txivwo.jpg`,
-    altKey: "gallery.images.86",
-  },
+  { id: 97, src: `${CLOUDINARY_BASE}/f_auto,q_auto/97_bs6nmd`, altKey: "gallery.images.97" },
+  { id: 99, src: `${CLOUDINARY_BASE}/f_auto,q_auto/99_ezhshp`, altKey: "gallery.images.99" },
+  { id: 198, src: `${CLOUDINARY_BASE}/f_auto,q_auto/198_pyjghm`, altKey: "gallery.images.198" },
+  { id: 77, src: `${CLOUDINARY_BASE}/f_auto,q_auto/77_nellhd.jpg`, altKey: "gallery.images.77" },
+  { id: 86, src: `${CLOUDINARY_BASE}/f_auto,q_auto/86_txivwo.jpg`, altKey: "gallery.images.86" },
+  { id: 35, src: `${CLOUDINARY_BASE}/f_auto,q_auto/35_rgyybf.jpg`, altKey: "gallery.images.35" },
+  { id: 19, src: `${CLOUDINARY_BASE}/f_auto,q_auto/19_sq1odp.jpg`, altKey: "gallery.images.19" },
+  { id: 203, src: `${CLOUDINARY_BASE}/f_auto,q_auto/203_fkyjot`, altKey: "gallery.images.203" },
+  { id: 96, src: `${CLOUDINARY_BASE}/f_auto,q_auto/96_hoiivo`, altKey: "gallery.images.96" },
+  { id: 183, src: `${CLOUDINARY_BASE}/f_auto,q_auto/183_ozk4ib`, altKey: "gallery.images.183" },
+  { id: 84, src: `${CLOUDINARY_BASE}/f_auto,q_auto/84_ahr5yi.jpg`, altKey: "gallery.images.84" },
+  { id: 223, src: `${CLOUDINARY_BASE}/f_auto,q_auto/223_pq7gap`, altKey: "gallery.images.223" },
 ];
 
 const RAW_GALLERY_BLOCKS = [
