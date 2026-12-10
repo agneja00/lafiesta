@@ -97,6 +97,8 @@ const HeaderMobile = () => {
             </nav>
 
             <div className={styles.contact}>
+              <p className={styles.groupLabel}>{t("menu.writeUs")}</p>
+
               <ContactActions variant="menu" />
 
               <div className={styles.socials}>
