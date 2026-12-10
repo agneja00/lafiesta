@@ -1,5 +1,5 @@
 $hero-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-$hero-deck-max: 27.5rem;
+$hero-deck-max: 32rem;
 
 .hero {
   position: relative;
@@ -397,7 +397,7 @@ $hero-deck-max: 27.5rem;
 
 @include desktop {
   .hero {
-    padding: 4rem 2.5rem 5rem;
+    padding: 3rem 2.5rem 4rem;
   }
 
   .overlay {
@@ -413,7 +413,7 @@ $hero-deck-max: 27.5rem;
   .container {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 3rem;
-    min-height: min(calc(100svh - var(--header-height, 4.75rem) - 9rem), 44rem);
+    min-height: min(calc(100svh - var(--header-height, 4.75rem) - 7rem), 46rem);
   }
 
   .showcase {
@@ -435,7 +435,7 @@ $hero-deck-max: 27.5rem;
   }
 
   .deck {
-    width: min($hero-deck-max, calc((100svh - var(--header-height, 4.75rem) - 14rem) * 20 / 23));
+    width: min($hero-deck-max, calc((100svh - var(--header-height, 4.75rem) - 12rem) * 20 / 23));
   }
 }
 
