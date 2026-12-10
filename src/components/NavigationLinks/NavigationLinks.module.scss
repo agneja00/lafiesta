@@ -3,17 +3,15 @@
   color: $color-text-body;
   white-space: nowrap;
   transition: color 0.2s ease;
-  &:hover {
-    color: $color-accent-coral;
+
+  @include hover {
+    color: $color-button-primary;
   }
+
   &:focus-visible {
-    outline: 0.125rem solid $color-accent-coral;
+    outline: 0.125rem solid $color-button-primary;
     outline-offset: 0.25rem;
   }
-}
-
-.active {
-  @include activeLink;
 }
 
 .icon {
@@ -76,6 +74,14 @@
 
 .footer li:last-child:nth-child(odd) {
   grid-column: 1 / -1;
+}
+
+.link.active {
+  @include activeLink;
+
+  .icon {
+    color: $color-button-primary;
+  }
 }
 
 @media (min-width: $bp-desktop) {
