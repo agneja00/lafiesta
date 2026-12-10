@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 
 const DEFAULT_HYSTERESIS = 50;
 
+const isScrollLocked = () => document.body.style.position === "fixed";
+
 const useScrolled = (threshold, hysteresis = DEFAULT_HYSTERESIS) => {
   const [isScrolled, setIsScrolled] = useState(
     () => typeof window !== "undefined" && window.scrollY > threshold
@@ -13,6 +15,8 @@ const useScrolled = (threshold, hysteresis = DEFAULT_HYSTERESIS) => {
 
     const update = () => {
       frame = null;
+      if (isScrollLocked()) return;
+
       const y = window.scrollY;
       setIsScrolled((prev) => (prev ? y > exitAt : y > threshold));
     };
