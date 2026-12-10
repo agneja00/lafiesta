@@ -16,7 +16,8 @@ import { buildTo } from "@/utils/navigation";
 import { getCloudinaryUrl, getCloudinarySrcSet } from "@/utils/cloudinary";
 import Reveal from "@/components/Reveal/Reveal";
 
-const AUTOPLAY_MS = 4500;
+const FIRST_AUTOPLAY_MS = 2500;
+const AUTOPLAY_MS = 3500;
 const RESUME_AFTER_MS = 10000;
 const LEAVE_MS = 600;
 const ENTER_MS = 700;
@@ -39,6 +40,7 @@ const Hero = () => {
   const heroRef = useRef(null);
   const timerRef = useRef(null);
   const touchStartX = useRef(null);
+  const isFirstAutoplay = useRef(true);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [leavingIndex, setLeavingIndex] = useState(null);
@@ -133,13 +135,17 @@ const Hero = () => {
   useEffect(() => {
     if (reduceMotion || isHovered || !isInView || leavingIndex !== null) return;
 
-    const id = setTimeout(
-      () => {
-        setIsResting(false);
-        goNext();
-      },
-      isResting ? RESUME_AFTER_MS : AUTOPLAY_MS
-    );
+    const delay = isResting
+      ? RESUME_AFTER_MS
+      : isFirstAutoplay.current
+        ? FIRST_AUTOPLAY_MS
+        : AUTOPLAY_MS;
+
+    const id = setTimeout(() => {
+      isFirstAutoplay.current = false;
+      setIsResting(false);
+      goNext();
+    }, delay);
 
     return () => clearTimeout(id);
   }, [goNext, isResting, reduceMotion, isHovered, isInView, leavingIndex]);
