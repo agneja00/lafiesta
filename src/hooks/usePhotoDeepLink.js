@@ -12,7 +12,7 @@ export const getPhotoUrl = (lang, id) =>
   `${SITE_URL}${buildTo({ to: ROUTES.GALLERY }, lang)}?${PARAM}=${id}`;
 
 const usePhotoDeepLink = (images) => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -25,6 +25,14 @@ const usePhotoDeepLink = (images) => {
       const nextIndex = typeof value === "function" ? value(selectedIndex) : value;
       const next = new URLSearchParams(searchParams);
 
+      const goTo = (params, options) => {
+        const search = params.toString();
+        navigate(
+          { search: search ? `?${search}` : "", hash: location.hash },
+          { preventScrollReset: true, ...options }
+        );
+      };
+
       if (nextIndex === null || nextIndex === undefined || !images[nextIndex]) {
         if (location.state?.[OPENED_STATE_KEY]) {
           navigate(-1);
@@ -32,7 +40,7 @@ const usePhotoDeepLink = (images) => {
         }
 
         next.delete(PARAM);
-        setSearchParams(next, { replace: true, preventScrollReset: true });
+        goTo(next, { replace: true });
         return;
       }
 
@@ -41,13 +49,12 @@ const usePhotoDeepLink = (images) => {
 
       const isAlreadyOpen = selectedIndex !== null;
 
-      setSearchParams(next, {
+      goTo(next, {
         replace: isAlreadyOpen,
         state: isAlreadyOpen ? location.state : { [OPENED_STATE_KEY]: true },
-        preventScrollReset: true,
       });
     },
-    [images, location.state, navigate, searchParams, selectedIndex, setSearchParams]
+    [images, location.hash, location.state, navigate, searchParams, selectedIndex]
   );
 
   return [selectedIndex, setSelectedIndex];
