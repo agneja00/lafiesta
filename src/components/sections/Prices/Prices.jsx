@@ -11,7 +11,7 @@ import SectionTitle from "@/components/SectionTitle/SectionTitle";
 import Reveal from "@/components/Reveal/Reveal";
 
 const PHOTO_WIDTHS = [260, 380, 500];
-const PHOTO_SIZES = "(min-width: 64rem) 15rem, (min-width: 48rem) 22vw, 45vw";
+const PHOTO_SIZES = "(min-width: 64rem) 15rem, (min-width: 48rem) 30vw, 45vw";
 const LOCALES = { lt: "lt-LT", en: "en-IE", ru: "ru-RU" };
 
 const formatPrice = (value, lang) =>
@@ -93,73 +93,67 @@ const Prices = () => {
               onClick={() => scrollToBlock(block.id)}
               aria-current={activeId === block.id ? "true" : undefined}
             >
-              {t(block.titleKey)}
+              {t(block.chipKey ?? block.titleKey)}
             </button>
           ))}
         </div>
       </nav>
 
-      {PRICE_BLOCKS.map((block, index) => {
-        const gridClass = block.items.length % 4 === 0 ? styles.gridFour : styles.gridThree;
-
-        return (
-          <section
-            key={block.id}
-            id={block.id}
-            className={`${styles.block} ${index % 2 === 0 ? styles.blockTinted : ""}`}
-          >
-            <div className={styles.container}>
-              <div className={styles.blockHeader}>
-                <Reveal as="h2" className={styles.blockTitle}>
-                  {t(block.titleKey)}
-                </Reveal>
-
-                {block.galleryId && (
-                  <Link
-                    to={buildTo({ to: ROUTES.GALLERY, hash: `#${block.galleryId}` }, lang)}
-                    className={styles.galleryLink}
-                  >
-                    {t("prices.viewInGallery")}
-                    <FaArrowRight aria-hidden="true" />
-                  </Link>
-                )}
-              </div>
-
-              <Reveal variant="stagger" className={`${styles.grid} ${gridClass}`}>
-                {block.items.map((entry) => (
-                  <article key={entry.id} className={styles.card}>
-                    <img
-                      className={styles.photo}
-                      src={getCloudinaryUrl(entry.photo.src, { width: PHOTO_WIDTHS[1] })}
-                      srcSet={getCloudinarySrcSet(entry.photo.src, PHOTO_WIDTHS)}
-                      sizes={PHOTO_SIZES}
-                      alt={t(entry.photo.altKey)}
-                      loading="lazy"
-                      decoding="async"
-                    />
-
-                    <div className={styles.cardBody}>
-                      <h3 className={styles.cardTitle}>
-                        {entry.size
-                          ? t("prices.sizeLabel", { size: entry.size })
-                          : t(entry.labelKey)}
-                      </h3>
-                      <p className={styles.price}>{getPriceText(entry, t, lang)}</p>
-                    </div>
-                  </article>
-                ))}
+      {PRICE_BLOCKS.map((block, index) => (
+        <section
+          key={block.id}
+          id={block.id}
+          className={`${styles.block} ${index % 2 === 0 ? styles.blockTinted : ""}`}
+        >
+          <div className={styles.container}>
+            <div className={styles.blockHeader}>
+              <Reveal as="h2" className={styles.blockTitle}>
+                {t(block.titleKey)}
               </Reveal>
 
-              {block.note && (
-                <Reveal className={styles.note}>
-                  <span>{t(block.note.labelKey)}</span>
-                  <span className={styles.notePrice}>{getPriceText(block.note, t, lang)}</span>
-                </Reveal>
+              {block.galleryId && (
+                <Link
+                  to={buildTo({ to: ROUTES.GALLERY, hash: `#${block.galleryId}` }, lang)}
+                  className={styles.galleryLink}
+                >
+                  {t("prices.viewInGallery")}
+                  <FaArrowRight aria-hidden="true" />
+                </Link>
               )}
             </div>
-          </section>
-        );
-      })}
+
+            <Reveal variant="stagger" className={styles.grid}>
+              {block.items.map((entry) => (
+                <article key={entry.id} className={styles.card}>
+                  <img
+                    className={styles.photo}
+                    src={getCloudinaryUrl(entry.photo.src, { width: PHOTO_WIDTHS[1] })}
+                    srcSet={getCloudinarySrcSet(entry.photo.src, PHOTO_WIDTHS)}
+                    sizes={PHOTO_SIZES}
+                    alt={t(entry.photo.altKey)}
+                    loading="lazy"
+                    decoding="async"
+                  />
+
+                  <div className={styles.cardBody}>
+                    <h3 className={styles.cardTitle}>
+                      {entry.size ? t("prices.sizeLabel", { size: entry.size }) : t(entry.labelKey)}
+                    </h3>
+                    <p className={styles.price}>{getPriceText(entry, t, lang)}</p>
+                  </div>
+                </article>
+              ))}
+            </Reveal>
+
+            {block.note && (
+              <Reveal className={styles.note}>
+                <span>{t(block.note.labelKey)}</span>
+                <span className={styles.notePrice}>{getPriceText(block.note, t, lang)}</span>
+              </Reveal>
+            )}
+          </div>
+        </section>
+      ))}
     </>
   );
 };
