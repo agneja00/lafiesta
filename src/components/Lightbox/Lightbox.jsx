@@ -26,7 +26,7 @@ const getPoint = (event) => {
   return { x: touch.clientX, y: touch.clientY };
 };
 
-const Lightbox = ({ images, selectedIndex, onNavigate, onClose }) => {
+const Lightbox = ({ images, selectedIndex, onNavigate, onClose, withContacts = true }) => {
   const { t } = useTranslation();
   const { lang } = useParams();
   const controlsRef = useRef(null);
@@ -300,12 +300,14 @@ const Lightbox = ({ images, selectedIndex, onNavigate, onClose }) => {
 
   const stopPropagation = (event) => event.stopPropagation();
 
+  const hasFooter = withContacts || selectedImage.caption;
+
   return (
     <div
       className={styles.lightbox}
       role="dialog"
       aria-modal="true"
-      aria-label={t(selectedImage.altKey)}
+      aria-label={selectedImage.caption ?? t(selectedImage.altKey)}
       onClick={handleOverlayClick}
     >
       <span className={styles.counter} aria-hidden="true">
@@ -389,10 +391,18 @@ const Lightbox = ({ images, selectedIndex, onNavigate, onClose }) => {
           </TransformWrapper>
         </div>
 
-        <div className={styles.cta} onClick={stopPropagation}>
-          <p className={styles.hint}>{t("galleryContactCta.lightboxHint")}</p>
-          <ContactActions variant="lightbox" photoUrl={getPhotoUrl(lang, selectedImage.id)} />
-        </div>
+        {hasFooter && (
+          <div className={styles.cta} onClick={stopPropagation}>
+            {selectedImage.caption && <p className={styles.hint}>{selectedImage.caption}</p>}
+
+            {withContacts && (
+              <>
+                <p className={styles.hint}>{t("galleryContactCta.lightboxHint")}</p>
+                <ContactActions variant="lightbox" photoUrl={getPhotoUrl(lang, selectedImage.id)} />
+              </>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
