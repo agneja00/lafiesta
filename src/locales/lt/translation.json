@@ -336,13 +336,17 @@
 
   "prices": {
     "title": "Kainoraštis",
-    "subtitle": "Nurodytos pradinės kainos. Galutinė kaina priklauso nuo gaminio, dydžio ir individualių pageidavimų.",
+    "subtitle": "Nurodytos pradinės kainos, nuotraukose – mūsų darbų pavyzdžiai. Galutinė kaina priklauso nuo dydžio, gėlių ir jūsų pageidavimų.",
     "from": "nuo",
     "sizeLabel": "{{size}} dydis",
     "byAgreement": "pagal susitarimą",
     "viewInGallery": "Žiūrėti galerijoje",
     "blocks": {
       "services": "Papildomos paslaugos"
+    },
+    "chips": {
+      "funeral": "Gedulo gėlės",
+      "services": "Paslaugos"
     },
     "notes": {
       "woodXl": "XL dydžio medinės dovanos"

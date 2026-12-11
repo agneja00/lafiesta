@@ -336,13 +336,17 @@
 
   "prices": {
     "title": "Price list",
-    "subtitle": "Starting prices are shown. The final price depends on the item, its size and your wishes.",
+    "subtitle": "Starting prices are shown, and the photos are examples of our work. The final price depends on the size, the flowers and your wishes.",
     "from": "from",
     "sizeLabel": "Size {{size}}",
     "byAgreement": "by agreement",
     "viewInGallery": "View in gallery",
     "blocks": {
       "services": "Additional services"
+    },
+    "chips": {
+      "funeral": "Funeral flowers",
+      "services": "Services"
     },
     "notes": {
       "woodXl": "XL wooden gifts"
