@@ -11,7 +11,8 @@
 
 .decoration {
   @include flexCenter;
-  width: min(80%, 12rem);
+  width: 12rem;
+  max-width: 100%;
 
   &::before,
   &::after {
@@ -48,7 +49,7 @@
   }
 
   .decoration {
-    width: min(60%, 14rem);
+    width: 14rem;
   }
 
   .heart {
@@ -60,11 +61,5 @@
   .subtitle {
     margin-top: 0.5rem;
     font-size: 1rem;
-  }
-}
-
-@media (min-width: $bp-desktop) {
-  .decoration {
-    width: 14rem;
   }
 }
