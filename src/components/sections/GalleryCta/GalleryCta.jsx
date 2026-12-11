@@ -6,22 +6,31 @@ import ContactActions from "@/components/ContactActions/ContactActions";
 import { ROUTES } from "@/constants/routes";
 import { buildTo } from "@/utils/navigation";
 
-const GalleryCta = () => {
+const VARIANTS = {
+  gallery: {
+    titleKey: "galleryContactCta.galleryTitle",
+    textKey: "galleryContactCta.galleryText",
+    link: { to: ROUTES.PRICES, labelKey: "links.prices" },
+  },
+  prices: {
+    titleKey: "galleryContactCta.pricesTitle",
+    textKey: "galleryContactCta.pricesText",
+    link: { to: ROUTES.GALLERY, labelKey: "links.gallery" },
+  },
+};
+
+const GalleryCta = ({ variant = "gallery" }) => {
   const { t } = useTranslation();
   const { lang } = useParams();
+  const { titleKey, textKey, link } = VARIANTS[variant];
 
   return (
-    <ContactCard
-      titleId="gallery-cta-title"
-      title={t("galleryContactCta.galleryTitle")}
-      description={t("galleryContactCta.galleryText")}
-      compact
-    >
+    <ContactCard titleId="gallery-cta-title" title={t(titleKey)} description={t(textKey)} compact>
       <ContactActions variant="card" />
 
       <div className={styles.links}>
-        <Link to={buildTo({ to: ROUTES.PRICES }, lang)} className={styles.link}>
-          {t("links.prices")} →
+        <Link to={buildTo({ to: link.to }, lang)} className={styles.link}>
+          {t(link.labelKey)} →
         </Link>
 
         <Link to={buildTo({ to: ROUTES.HOME, hash: "#kontaktai" }, lang)} className={styles.link}>
