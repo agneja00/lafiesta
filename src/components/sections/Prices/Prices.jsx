@@ -1,5 +1,5 @@
 import styles from "./Prices.module.scss";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaArrowRight } from "react-icons/fa6";
@@ -8,6 +8,7 @@ import { ROUTES } from "@/constants/routes";
 import { buildTo } from "@/utils/navigation";
 import { getCloudinaryUrl, getCloudinarySrcSet } from "@/utils/cloudinary";
 import SectionTitle from "@/components/SectionTitle/SectionTitle";
+import CategoryChips from "@/components/CategoryChips/CategoryChips";
 import Reveal from "@/components/Reveal/Reveal";
 import Lightbox from "@/components/Lightbox/Lightbox";
 
@@ -35,9 +36,12 @@ const getItemTitle = (entry, t) =>
 const Prices = () => {
   const { t } = useTranslation();
   const { lang } = useParams();
-  const [activeId, setActiveId] = useState(PRICE_BLOCKS[0].id);
   const [lightbox, setLightbox] = useState(null);
-  const chipsRef = useRef(null);
+
+  const chipItems = PRICE_BLOCKS.map((block) => ({
+    id: block.id,
+    label: t(block.chipKey ?? block.titleKey),
+  }));
 
   const lightboxImages = useMemo(() => {
     const block = PRICE_BLOCKS.find((entry) => entry.id === lightbox?.blockId);
@@ -57,44 +61,6 @@ const Prices = () => {
 
   const handleClose = useCallback(() => setLightbox(null), []);
 
-  useEffect(() => {
-    const blocks = PRICE_BLOCKS.map((block) => document.getElementById(block.id)).filter(Boolean);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-
-        if (visible[0]) setActiveId(visible[0].target.id);
-      },
-      { rootMargin: "-30% 0px -60% 0px" }
-    );
-
-    blocks.forEach((block) => observer.observe(block));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const row = chipsRef.current;
-    const chip = row?.querySelector(`[data-id="${activeId}"]`);
-    if (!row || !chip) return;
-
-    row.scrollTo({
-      left: chip.offsetLeft - row.offsetWidth / 2 + chip.offsetWidth / 2,
-      behavior: "smooth",
-    });
-  }, [activeId]);
-
-  const scrollToBlock = (id) => {
-    const element = document.getElementById(id);
-    if (!element) return;
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-    setActiveId(id);
-  };
-
   return (
     <>
       <section className={styles.intro}>
@@ -107,22 +73,7 @@ const Prices = () => {
         </div>
       </section>
 
-      <nav className={styles.chipsBar} aria-label={t("prices.title")}>
-        <div ref={chipsRef} className={styles.chips}>
-          {PRICE_BLOCKS.map((block) => (
-            <button
-              key={block.id}
-              type="button"
-              data-id={block.id}
-              className={`${styles.chip} ${activeId === block.id ? styles.chipActive : ""}`}
-              onClick={() => scrollToBlock(block.id)}
-              aria-current={activeId === block.id ? "true" : undefined}
-            >
-              {t(block.chipKey ?? block.titleKey)}
-            </button>
-          ))}
-        </div>
-      </nav>
+      <CategoryChips items={chipItems} ariaLabel={t("prices.title")} />
 
       {PRICE_BLOCKS.map((block, index) => (
         <section
