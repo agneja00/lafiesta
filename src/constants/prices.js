@@ -61,6 +61,7 @@ export const PRICE_BLOCKS = [
   {
     id: "funeral",
     titleKey: "gallery.blocks.funeral",
+    chipKey: "prices.chips.funeral",
     galleryId: "funeral",
     items: [size("S", 10, 101), size("M", 25, 196), size("L", 35, 194), size("XL", 60, 193)],
   },
@@ -93,6 +94,7 @@ export const PRICE_BLOCKS = [
   {
     id: "services",
     titleKey: "prices.blocks.services",
+    chipKey: "prices.chips.services",
     items: [
       item("customText", 5, galleryPhoto(129)),
       item("ribbonPrint", 10, galleryPhoto(190), "plus"),
