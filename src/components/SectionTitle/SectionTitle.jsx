@@ -1,10 +1,10 @@
 import styles from "./SectionTitle.module.scss";
 import { FaHeart } from "react-icons/fa";
 
-const SectionTitle = ({ children, subtitle, className = "" }) => {
+const SectionTitle = ({ children, subtitle, as: Tag = "h2", className = "" }) => {
   return (
     <div className={`${styles.wrapper} ${className}`.trim()}>
-      <h2 className={styles.title}>{children}</h2>
+      <Tag className={styles.title}>{children}</Tag>
 
       <span className={styles.decoration} aria-hidden="true">
         <FaHeart className={styles.heart} />
