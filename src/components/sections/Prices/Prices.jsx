@@ -1,5 +1,5 @@
 import styles from "./Prices.module.scss";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaArrowRight } from "react-icons/fa6";
@@ -9,6 +9,7 @@ import { buildTo } from "@/utils/navigation";
 import { getCloudinaryUrl, getCloudinarySrcSet } from "@/utils/cloudinary";
 import SectionTitle from "@/components/SectionTitle/SectionTitle";
 import Reveal from "@/components/Reveal/Reveal";
+import Lightbox from "@/components/Lightbox/Lightbox";
 
 const PHOTO_WIDTHS = [260, 380, 500];
 const PHOTO_SIZES = "(min-width: 64rem) 15rem, (min-width: 48rem) 30vw, 45vw";
@@ -28,11 +29,33 @@ const getPriceText = (entry, t, lang) => {
   return entry.prefix === "plus" ? `+${amount}` : `${t("prices.from")} ${amount}`;
 };
 
+const getItemTitle = (entry, t) =>
+  entry.size ? t("prices.sizeLabel", { size: entry.size }) : t(entry.labelKey);
+
 const Prices = () => {
   const { t } = useTranslation();
   const { lang } = useParams();
   const [activeId, setActiveId] = useState(PRICE_BLOCKS[0].id);
+  const [lightbox, setLightbox] = useState(null);
   const chipsRef = useRef(null);
+
+  const lightboxImages = useMemo(() => {
+    const block = PRICE_BLOCKS.find((entry) => entry.id === lightbox?.blockId);
+    if (!block) return [];
+
+    return block.items.map((entry) => ({
+      id: `${block.id}-${entry.id}`,
+      src: entry.photo.src,
+      altKey: entry.photo.altKey,
+      caption: `${t(block.titleKey)} · ${getItemTitle(entry, t)} · ${getPriceText(entry, t, lang)}`,
+    }));
+  }, [lightbox?.blockId, t, lang]);
+
+  const handleNavigate = useCallback((index) => {
+    setLightbox((current) => ({ ...current, index }));
+  }, []);
+
+  const handleClose = useCallback(() => setLightbox(null), []);
 
   useEffect(() => {
     const blocks = PRICE_BLOCKS.map((block) => document.getElementById(block.id)).filter(Boolean);
@@ -77,7 +100,9 @@ const Prices = () => {
       <section className={styles.intro}>
         <div className={styles.container}>
           <Reveal>
-            <SectionTitle subtitle={t("prices.subtitle")}>{t("prices.title")}</SectionTitle>
+            <SectionTitle as="h1" subtitle={t("prices.subtitle")}>
+              {t("prices.title")}
+            </SectionTitle>
           </Reveal>
         </div>
       </section>
@@ -123,22 +148,26 @@ const Prices = () => {
             </div>
 
             <Reveal variant="stagger" className={styles.grid}>
-              {block.items.map((entry) => (
+              {block.items.map((entry, itemIndex) => (
                 <article key={entry.id} className={styles.card}>
-                  <img
-                    className={styles.photo}
-                    src={getCloudinaryUrl(entry.photo.src, { width: PHOTO_WIDTHS[1] })}
-                    srcSet={getCloudinarySrcSet(entry.photo.src, PHOTO_WIDTHS)}
-                    sizes={PHOTO_SIZES}
-                    alt={t(entry.photo.altKey)}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <button
+                    type="button"
+                    className={styles.photoButton}
+                    onClick={() => setLightbox({ blockId: block.id, index: itemIndex })}
+                  >
+                    <img
+                      className={styles.photo}
+                      src={getCloudinaryUrl(entry.photo.src, { width: PHOTO_WIDTHS[1] })}
+                      srcSet={getCloudinarySrcSet(entry.photo.src, PHOTO_WIDTHS)}
+                      sizes={PHOTO_SIZES}
+                      alt={t(entry.photo.altKey)}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
 
                   <div className={styles.cardBody}>
-                    <h3 className={styles.cardTitle}>
-                      {entry.size ? t("prices.sizeLabel", { size: entry.size }) : t(entry.labelKey)}
-                    </h3>
+                    <h3 className={styles.cardTitle}>{getItemTitle(entry, t)}</h3>
                     <p className={styles.price}>{getPriceText(entry, t, lang)}</p>
                   </div>
                 </article>
@@ -154,6 +183,14 @@ const Prices = () => {
           </div>
         </section>
       ))}
+
+      <Lightbox
+        images={lightboxImages}
+        selectedIndex={lightbox ? lightbox.index : null}
+        onNavigate={handleNavigate}
+        onClose={handleClose}
+        withContacts={false}
+      />
     </>
   );
 };
