@@ -449,6 +449,8 @@
     "smsBodyPhoto": "Sveiki! Norėčiau tokio: {{link}}",
     "galleryTitle": "Patiko? Sukursime ir jums",
     "galleryText": "Parašykite, paskambinkite ar užsukite – aptarsime jūsų idėją ir paruošime dovaną su meile.",
+    "pricesTitle": "Norite tikslios kainos?",
+    "pricesText": "Parašykite ar paskambinkite – papasakokite apie progą ir biudžetą, o mes pasiūlysime geriausią variantą.",
     "linkCopied": "Nuoroda į nuotrauką nukopijuota – įklijuokite ją pokalbyje.",
     "howToGet": "Kaip atvykti"
   }

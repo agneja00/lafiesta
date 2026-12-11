@@ -449,6 +449,8 @@
     "smsBodyPhoto": "Hello! I'd like one like this: {{link}}",
     "galleryTitle": "Like what you see? We'll make one for you",
     "galleryText": "Message us, call or drop by — we'll talk through your idea and prepare your gift with love.",
+    "pricesTitle": "Want an exact price?",
+    "pricesText": "Write or call us – tell us about the occasion and your budget, and we'll suggest the best option.",
     "linkCopied": "Photo link copied — paste it into the chat.",
     "howToGet": "How to get here"
   }
