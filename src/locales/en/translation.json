@@ -334,6 +334,45 @@
     }
   },
 
+  "prices": {
+    "title": "Price list",
+    "subtitle": "Starting prices are shown. The final price depends on the item, its size and your wishes.",
+    "from": "from",
+    "sizeLabel": "Size {{size}}",
+    "byAgreement": "by agreement",
+    "viewInGallery": "View in gallery",
+    "blocks": {
+      "services": "Additional services"
+    },
+    "notes": {
+      "woodXl": "XL wooden gifts"
+    },
+    "items": {
+      "carnations": "Carnations",
+      "roses": "Roses",
+      "chrysanthemums": "Chrysanthemums",
+      "gypsophila": "Gypsophila",
+      "limonium": "Limonium",
+      "alstroemeria": "Alstroemerias",
+      "eustoma": "Eustomas",
+      "royalLilies": "Royal lilies",
+      "regularBalloons": "Regular balloons",
+      "heliumBalloons": "Helium balloons",
+      "foilBalloons": "Foil helium balloons",
+      "boboM": "Bobo balloons M",
+      "boboL": "Bobo balloons L",
+      "boboXl": "Bobo balloons XL",
+      "customText": "Custom lettering to order",
+      "ribbonPrint": "Machine-made lettering on funeral ribbons",
+      "cards": "Greeting cards",
+      "giftBags": "Gift bags",
+      "decoration": "Bouquet and arrangement decoration",
+      "wrappingPaper": "Coloured bouquet paper",
+      "giftBoxes": "Gift boxes",
+      "giftWrapping": "Gift wrapping"
+    }
+  },
+
   "whyLaFiesta": {
     "title": "Why choose La Fiesta?"
   },

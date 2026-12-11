@@ -333,6 +333,45 @@
     }
   },
 
+  "prices": {
+    "title": "Цены",
+    "subtitle": "Указаны начальные цены. Итоговая цена зависит от изделия, размера и ваших пожеланий.",
+    "from": "от",
+    "sizeLabel": "Размер {{size}}",
+    "byAgreement": "по договорённости",
+    "viewInGallery": "Смотреть в галерее",
+    "blocks": {
+      "services": "Дополнительные услуги"
+    },
+    "notes": {
+      "woodXl": "Деревянные подарки размера XL"
+    },
+    "items": {
+      "carnations": "Гвоздики",
+      "roses": "Розы",
+      "chrysanthemums": "Хризантемы",
+      "gypsophila": "Гипсофила",
+      "limonium": "Лимониум",
+      "alstroemeria": "Альстромерии",
+      "eustoma": "Эустомы",
+      "royalLilies": "Королевские лилии",
+      "regularBalloons": "Обычные шары",
+      "heliumBalloons": "Гелиевые шары",
+      "foilBalloons": "Фольгированные гелиевые шары",
+      "boboM": "Шары Bobo M",
+      "boboL": "Шары Bobo L",
+      "boboXl": "Шары Bobo XL",
+      "customText": "Надписи на заказ",
+      "ribbonPrint": "Надписи на траурных лентах (станочная печать)",
+      "cards": "Открытки",
+      "giftBags": "Подарочные пакеты",
+      "decoration": "Оформление букетов и композиций",
+      "wrappingPaper": "Цветная бумага для букетов",
+      "giftBoxes": "Подарочные коробки",
+      "giftWrapping": "Упаковка подарков"
+    }
+  },
+
   "whyLaFiesta": {
     "title": "Почему выбирают La Fiesta?"
   },
