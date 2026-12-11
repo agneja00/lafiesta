@@ -26,7 +26,7 @@ export const navLinks = [
   },
   {
     label: "links.prices",
-    to: "#kainorastis",
+    to: ROUTES.PRICES,
     icon: IoPricetagsOutline,
   },
   {
