@@ -5,7 +5,7 @@ const PricesPage = () => {
   return (
     <>
       <Prices />
-      <GalleryCta />
+      <GalleryCta variant="prices" />
     </>
   );
 };
