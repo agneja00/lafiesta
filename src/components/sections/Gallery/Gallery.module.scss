@@ -10,84 +10,17 @@
   margin: 0 auto;
 }
 
-.chipsBar {
-  position: sticky;
-  top: var(--header-height, 4.75rem);
-  z-index: 10;
-  margin: 0 -1rem 1.5rem;
-  padding: 0.75rem 0;
-  background-color: rgba($color-white, 0.95);
-  border-bottom: 0.0625rem solid $color-border-light;
-  backdrop-filter: blur(0.5rem);
-  -webkit-backdrop-filter: blur(0.5rem);
-}
-
-.chips {
-  position: relative;
-  display: flex;
-  gap: 0.5rem;
-  padding-inline: 1rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-.chip {
-  flex: 0 0 auto;
-  min-height: 2.5rem;
-  padding: 0.5rem 1rem;
-  border: 0.0625rem solid rgba($color-accent-coral, 0.35);
-  border-radius: $radius-button;
-  background-color: $color-white;
-  color: $color-text-heading;
-  font-family: $font-body;
-  font-size: 0.875rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
-
-  @include hover {
-    border-color: $color-accent-coral;
-    background-color: rgba($color-accent-coral, 0.06);
-  }
-
-  &:active {
-    background-color: rgba($color-accent-coral, 0.12);
-  }
-
-  &:focus-visible {
-    outline: 0.125rem solid $color-accent-coral;
-    outline-offset: 0.125rem;
-  }
-}
-
-.chipActive {
-  border-color: $color-button-primary;
-  background-color: $color-button-primary;
-  color: $color-white;
-
-  @include hover {
-    border-color: $color-button-primary-hover;
-    background-color: $color-button-primary-hover;
-  }
+.blocks {
+  padding-top: 1.5rem;
 }
 
 .block {
   margin-top: 2.5rem;
+  scroll-margin-top: calc(var(--header-height, 5.5rem) + 5rem);
 
   &:first-of-type {
     margin-top: 0;
   }
-}
-
-.block[id] {
-  scroll-margin-top: calc(var(--header-height, 4.75rem) + 4.75rem);
 }
 
 .blockTitle {
@@ -200,13 +133,8 @@
     width: min(100% - 4rem, 75rem);
   }
 
-  .chipsBar {
-    margin-inline: -2rem;
-    margin-bottom: 2rem;
-  }
-
-  .chips {
-    padding-inline: 2rem;
+  .blocks {
+    padding-top: 2rem;
   }
 
   .block {
@@ -238,32 +166,15 @@
 
 @media (min-width: $bp-desktop) {
   .section {
-    padding: 5rem;
+    padding: 5rem 0;
   }
 
   .container {
     width: min(100% - 5rem, 75rem);
   }
 
-  .chipsBar {
-    margin-inline: 0;
-    margin-bottom: 2.5rem;
-    border-bottom: 0;
-    box-shadow:
-      0 0 0 100vmax $color-white,
-      0 0.0625rem 0 100vmax $color-border-light;
-    clip-path: inset(0 -100vmax -0.0625rem);
-  }
-
-  .chips {
-    flex-wrap: wrap;
-    justify-content: center;
-    padding-inline: 0;
-    overflow: visible;
-  }
-
-  .block[id] {
-    scroll-margin-top: calc(var(--header-height, 4.75rem) + 7.75rem);
+  .blocks {
+    padding-top: 2.5rem;
   }
 
   .gallery {
@@ -273,7 +184,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chip,
   .imageButton,
   .imageButton img,
   .zoom {

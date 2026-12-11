@@ -1,16 +1,23 @@
 import styles from "./Gallery.module.scss";
-import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { FaMagnifyingGlassPlus } from "react-icons/fa6";
 import { GALLERY_BLOCKS, GALLERY_IMAGES } from "@/constants/media";
 import { getCloudinaryUrl, getCloudinarySrcSet } from "@/utils/cloudinary";
 import usePhotoDeepLink from "@/hooks/usePhotoDeepLink";
 import SectionTitle from "@/components/SectionTitle/SectionTitle";
+import CategoryChips from "@/components/CategoryChips/CategoryChips";
 import Lightbox from "@/components/Lightbox/Lightbox";
 import Reveal from "@/components/Reveal/Reveal";
 
 const THUMB_WIDTHS = [260, 380, 500];
 const THUMB_SIZES = "(min-width: 64rem) 220px, (min-width: 48rem) 28vw, 45vw";
+
+const CHIP_KEYS = {
+  funeral: "gallery.chips.funeral",
+  ribbons: "gallery.chips.ribbons",
+  shop: "gallery.chips.shop",
+};
 
 const GalleryBlocks = memo(function GalleryBlocks({ onOpen }) {
   const { t } = useTranslation();
@@ -53,8 +60,6 @@ const GalleryBlocks = memo(function GalleryBlocks({ onOpen }) {
 const Gallery = () => {
   const { t } = useTranslation();
   const [selectedIndex, setSelectedIndex] = usePhotoDeepLink(GALLERY_IMAGES);
-  const [activeId, setActiveId] = useState(GALLERY_BLOCKS[0]?.id);
-  const chipsRef = useRef(null);
   const selectRef = useRef(setSelectedIndex);
 
   useEffect(() => {
@@ -65,69 +70,23 @@ const Gallery = () => {
     selectRef.current(index);
   }, []);
 
-  useEffect(() => {
-    const blocks = GALLERY_BLOCKS.map((block) => document.getElementById(block.id)).filter(Boolean);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-
-        if (visible[0]) setActiveId(visible[0].target.id);
-      },
-      { rootMargin: "-30% 0px -60% 0px" }
-    );
-
-    blocks.forEach((block) => observer.observe(block));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const row = chipsRef.current;
-    const chip = row?.querySelector(`[data-id="${activeId}"]`);
-    if (!row || !chip) return;
-
-    row.scrollTo({
-      left: chip.offsetLeft - row.offsetWidth / 2 + chip.offsetWidth / 2,
-      behavior: "smooth",
-    });
-  }, [activeId]);
-
-  const scrollToBlock = (id) => {
-    const element = document.getElementById(id);
-    if (!element) return;
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-    setActiveId(id);
-  };
+  const chipItems = GALLERY_BLOCKS.map((block) => ({
+    id: block.id,
+    label: t(CHIP_KEYS[block.id] ?? block.titleKey),
+  }));
 
   return (
     <>
-      <section className={styles.section} aria-labelledby="gallery-page-title">
+      <section className={styles.section} aria-label={t("gallery.title")}>
         <div className={styles.container}>
           <Reveal>
             <SectionTitle subtitle={t("gallery.subtitle")}>{t("gallery.title")}</SectionTitle>
           </Reveal>
+        </div>
 
-          <nav className={styles.chipsBar} aria-label={t("gallery.title")}>
-            <div ref={chipsRef} className={styles.chips}>
-              {GALLERY_BLOCKS.map((block) => (
-                <button
-                  key={block.id}
-                  type="button"
-                  data-id={block.id}
-                  className={`${styles.chip} ${activeId === block.id ? styles.chipActive : ""}`}
-                  onClick={() => scrollToBlock(block.id)}
-                  aria-current={activeId === block.id ? "true" : undefined}
-                >
-                  {t(block.titleKey)}
-                </button>
-              ))}
-            </div>
-          </nav>
+        <CategoryChips items={chipItems} ariaLabel={t("gallery.title")} />
 
+        <div className={`${styles.container} ${styles.blocks}`}>
           <GalleryBlocks onOpen={handleOpen} />
         </div>
       </section>
