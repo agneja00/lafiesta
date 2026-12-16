@@ -74,20 +74,20 @@
     },
     "balloons": {
       "title": "Balloons",
-      "description": "Bubble, foil and personalized balloons for your celebration."
+      "description": "Regular, helium, foil, name and BOBO bubble balloons."
     },
     "sweetGifts": {
       "title": "Sweet gifts",
-      "description": "Candy bouquets and sets with flowers."
+      "description": "Sweet bouquets, sets and arrangements – also with flowers, toys or balloons."
     },
     "wood": {
       "title": "Wooden gifts",
-      "description": "Engraved frames, envelopes, boxes and boards."
+      "description": "Lettering, signs, boxes, money boxes, envelopes, medals and more – made to your idea."
     },
     "funeral": {
       "title": "Sympathy flowers",
-      "description": "Wreaths, baskets and candles. Custom ribbon inscriptions.",
-      "ribbons": "Lettering and Ribbon Inscriptions"
+      "description": "Wreaths, arrangements, baskets, candles, envelopes and ribbon lettering.",
+      "ribbons": "Lettering and ribbon inscriptions"
     }
   },
 
