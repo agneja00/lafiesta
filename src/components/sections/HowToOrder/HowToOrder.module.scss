@@ -6,3 +6,56 @@
 .container {
   @include container;
 }
+
+.urgent {
+  @include flexColumn;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 40rem;
+  margin: 2.5rem auto 0;
+  padding: 1.25rem 1.5rem;
+  border: 0.0625rem dashed rgba($color-button-primary, 0.35);
+  border-radius: 1rem;
+  background-color: $color-white;
+  text-align: center;
+}
+
+.urgentText {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: $color-text-body;
+}
+
+.urgentTitle {
+  font-family: $font-heading;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: $color-text-heading;
+}
+
+.urgentLink {
+  color: $color-button-primary;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+
+  @include hover {
+    color: $color-button-primary-hover;
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-button-primary;
+    outline-offset: 0.25rem;
+  }
+}
+
+@media (min-width: $bp-tablet) {
+  .urgent {
+    margin-top: 3rem;
+  }
+
+  .urgentText {
+    font-size: 1rem;
+  }
+}
