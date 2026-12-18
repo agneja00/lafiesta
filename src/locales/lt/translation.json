@@ -386,13 +386,9 @@
     "title": "Kodėl rinktis La Fiesta?"
   },
   "reasons": {
-    "personal": {
-      "title": "Kuriame su meile",
-      "description": "Kiekvieną dovaną kuriame rankomis – pagal progą ir žmogų, kuriam ji skirta."
-    },
-    "individual": {
-      "title": "Pagal jūsų biudžetą",
-      "description": "Pasiūlysime gražiausią variantą už jums tinkamą kainą."
+    "prices": {
+      "title": "Kainos nesikandžioja",
+      "description": "Gražios puokštės ir staigmenos už prieinamą kainą – pasiūlysime variantą pagal jūsų biudžetą."
     },
     "fresh": {
       "title": "Šviežios gėlės",
@@ -401,6 +397,10 @@
     "choice": {
       "title": "Viskas vienoje vietoje",
       "description": "Gėlės, balionai, saldumynai ir medinės dovanos – vienu apsilankymu."
+    },
+    "delivery": {
+      "title": "Pristatymas Vilniuje",
+      "description": "Pristatome gėles po visą Vilnių – kainą ir laiką suderiname pagal adresą."
     }
   },
 
@@ -411,16 +411,21 @@
       "description": "Peržiūrėkite mūsų darbus arba tiesiog papasakokite, kam ir kokia proga – padėsime išsirinkti."
     },
     "contact": {
-      "title": "Susisiekite",
-      "description": "Parašykite Instagram, Messenger, SMS arba paskambinkite – aptarsime idėją ir kainą."
+      "title": "Susisiekite iš anksto",
+      "description": "Parašykite ar paskambinkite kuo anksčiau – ypač dėl XL puokščių ir kompozicijų. Aptarsime idėją ir kainą."
     },
     "prepare": {
       "title": "Paruošiame",
       "description": "Sukursime dovaną su meile, atsižvelgdami į kiekvieną detalę."
     },
     "pickup": {
-      "title": "Atsiimkite",
-      "description": "Jūsų dovana lauks paruošta mūsų parduotuvėje La Fiesta."
+      "title": "Atsiimkite ar gaukite",
+      "description": "Dovana lauks parduotuvėje Kapsų g. 2 arba pristatysime ją jums Vilniuje."
+    },
+    "urgent": {
+      "title": "Reikia skubiai?",
+      "text": "Užsukite į parduotuvę Kapsų g. 2 – čia visada rasite paruoštų gėlių ir dovanų.",
+      "link": "Kaip atvykti"
     }
   },
 

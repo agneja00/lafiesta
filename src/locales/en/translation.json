@@ -386,21 +386,21 @@
     "title": "Why choose La Fiesta?"
   },
   "reasons": {
-    "personal": {
-      "title": "Made with love",
-      "description": "Every gift is handmade — for the occasion and the person it's meant for."
-    },
-    "individual": {
-      "title": "Within your budget",
-      "description": "We'll suggest the most beautiful option at a price that suits you."
+    "prices": {
+      "title": "Prices that don't bite",
+      "description": "Beautiful bouquets and surprises at fair prices – we'll find an option for your budget."
     },
     "fresh": {
       "title": "Fresh flowers",
-      "description": "We restock our flowers regularly, so bouquets stay beautiful longer."
+      "description": "We restock flowers all the time, so bouquets stay beautiful for longer."
     },
     "choice": {
-      "title": "All in one place",
-      "description": "Flowers, balloons, sweets and wooden gifts — in a single visit."
+      "title": "Everything in one place",
+      "description": "Flowers, balloons, sweets and wooden gifts – all in one visit."
+    },
+    "delivery": {
+      "title": "Delivery in Vilnius",
+      "description": "We deliver flowers across Vilnius – price and time are agreed by address."
     }
   },
 
@@ -408,19 +408,24 @@
     "title": "How to order?",
     "choose": {
       "title": "Choose",
-      "description": "Browse our work or just tell us who it's for and the occasion — we'll help you choose."
+      "description": "Browse our work or simply tell us who it's for and the occasion – we'll help you choose."
     },
     "contact": {
-      "title": "Get in touch",
-      "description": "Message us on Instagram, Messenger, SMS or call — we'll discuss the idea and price."
+      "title": "Contact us early",
+      "description": "Message or call us as early as you can – especially for XL bouquets and arrangements. We'll agree on the idea and price."
     },
     "prepare": {
-      "title": "We prepare it",
-      "description": "We'll make your gift with love, paying attention to every detail."
+      "title": "We prepare",
+      "description": "We'll create your gift with love, paying attention to every detail."
     },
     "pickup": {
-      "title": "Pick it up",
-      "description": "Your gift will be ready and waiting at our shop at La Fiesta."
+      "title": "Pick up or get it delivered",
+      "description": "Your gift will be waiting at Kapsų g. 2, or we'll deliver it in Vilnius."
+    },
+    "urgent": {
+      "title": "Need it urgently?",
+      "text": "Drop by our shop at Kapsų g. 2 – there are always ready-made flowers and gifts.",
+      "link": "How to get here"
     }
   },
 
