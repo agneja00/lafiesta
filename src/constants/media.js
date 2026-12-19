@@ -31,6 +31,7 @@ export const ICONS = {
     card2: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/s3n2_lfi4sh`,
     card3: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/s3n3_ra4siu`,
     card4: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/s3n4_imeb0x`,
+    shop: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/shop_un14tg`,
   },
 };
 
