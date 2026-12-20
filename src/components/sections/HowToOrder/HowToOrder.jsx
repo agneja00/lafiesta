@@ -1,12 +1,13 @@
 import styles from "./HowToOrder.module.scss";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { IoStorefrontOutline, IoLocationOutline } from "react-icons/io5";
+import { IoLocationOutline } from "react-icons/io5";
 import SectionTitle from "@/components/SectionTitle/SectionTitle";
 import CardList from "@/components/CardList/CardList";
 import Button from "@/components/Button/Button";
 import Reveal from "@/components/Reveal/Reveal";
 import { ORDER_STEPS } from "@/constants/homeCards";
+import { ICONS } from "@/constants/media";
 import { ROUTES } from "@/constants/routes";
 import { buildTo } from "@/utils/navigation";
 
@@ -24,9 +25,14 @@ const HowToOrder = () => {
         <CardList items={ORDER_STEPS} variant="step" />
 
         <Reveal className={styles.urgent}>
-          <span className={styles.urgentIcon} aria-hidden="true">
-            <IoStorefrontOutline />
-          </span>
+          <img
+            className={styles.urgentIcon}
+            src={ICONS.section3.shop}
+            alt=""
+            width="64"
+            height="64"
+            loading="lazy"
+          />
 
           <div className={styles.urgentBody}>
             <h3 className={styles.urgentTitle}>{t("orderSteps.urgent.title")}</h3>
@@ -39,6 +45,7 @@ const HowToOrder = () => {
             variant="outline"
             size="medium"
             icon={IoLocationOutline}
+            className={styles.urgentButton}
           >
             {t("orderSteps.urgent.link")}
           </Button>

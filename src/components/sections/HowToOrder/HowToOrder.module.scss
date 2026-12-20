@@ -11,8 +11,7 @@
   display: grid;
   justify-items: center;
   gap: 1rem;
-  max-width: 52rem;
-  margin: 2.5rem auto 0;
+  margin-top: 2.5rem;
   padding: 1.75rem 1.25rem;
   border: 0.0625rem solid rgba($color-button-primary, 0.12);
   border-radius: 1.25rem;
@@ -22,17 +21,10 @@
 }
 
 .urgentIcon {
-  @include flexRowCenter;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  background-color: $color-bg-section-alt;
-  color: $color-button-primary;
-
-  svg {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
+  display: block;
+  width: 4.25rem;
+  height: 4.25rem;
+  object-fit: contain;
 }
 
 .urgentTitle {
@@ -51,6 +43,10 @@
   text-wrap: pretty;
 }
 
+.urgentButton {
+  white-space: nowrap;
+}
+
 @media (min-width: $bp-tablet) {
   .urgent {
     grid-template-columns: auto 1fr auto;
@@ -60,6 +56,11 @@
     margin-top: 3rem;
     padding: 1.5rem 2rem;
     text-align: start;
+  }
+
+  .urgentIcon {
+    width: 4.75rem;
+    height: 4.75rem;
   }
 
   .urgentText {
