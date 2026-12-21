@@ -59,17 +59,10 @@ export const HOME_CREATE_CARDS = [
 
 export const HOME_REASONS = [
   {
-    id: "personal",
-    icon: ICONS.section2.card1,
-    titleKey: "reasons.personal.title",
-    descriptionKey: "reasons.personal.description",
-  },
-
-  {
-    id: "individual",
+    id: "prices",
     icon: ICONS.section2.card2,
-    titleKey: "reasons.individual.title",
-    descriptionKey: "reasons.individual.description",
+    titleKey: "reasons.prices.title",
+    descriptionKey: "reasons.prices.description",
   },
 
   {
@@ -84,6 +77,13 @@ export const HOME_REASONS = [
     icon: ICONS.section2.card4,
     titleKey: "reasons.choice.title",
     descriptionKey: "reasons.choice.description",
+  },
+
+  {
+    id: "delivery",
+    icon: ICONS.section2.card1,
+    titleKey: "reasons.delivery.title",
+    descriptionKey: "reasons.delivery.description",
   },
 ];
 
