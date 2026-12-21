@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaArrowRight } from "react-icons/fa6";
+import { IoTimeOutline, IoCarOutline } from "react-icons/io5";
 import { PRICE_BLOCKS } from "@/constants/prices";
 import { ROUTES } from "@/constants/routes";
 import { buildTo } from "@/utils/navigation";
@@ -15,6 +16,11 @@ import Lightbox from "@/components/Lightbox/Lightbox";
 const PHOTO_WIDTHS = [260, 380, 500];
 const PHOTO_SIZES = "(min-width: 64rem) 15rem, (min-width: 48rem) 30vw, 45vw";
 const LOCALES = { lt: "lt-LT", en: "en-IE", ru: "ru-RU" };
+
+const INFO_ITEMS = [
+  { id: "xl", icon: IoTimeOutline },
+  { id: "delivery", icon: IoCarOutline },
+];
 
 const formatPrice = (value, lang) =>
   new Intl.NumberFormat(LOCALES[lang] ?? LOCALES.lt, {
@@ -69,6 +75,21 @@ const Prices = () => {
             <SectionTitle as="h1" subtitle={t("prices.subtitle")}>
               {t("prices.title")}
             </SectionTitle>
+          </Reveal>
+
+          <Reveal as="ul" className={styles.info}>
+            {INFO_ITEMS.map(({ id, icon: Icon }) => (
+              <li key={id} className={styles.infoItem}>
+                <span className={styles.infoIcon} aria-hidden="true">
+                  <Icon />
+                </span>
+
+                <div>
+                  <p className={styles.infoTitle}>{t(`prices.info.${id}.title`)}</p>
+                  <p className={styles.infoText}>{t(`prices.info.${id}.text`)}</p>
+                </div>
+              </li>
+            ))}
           </Reveal>
         </div>
       </section>
