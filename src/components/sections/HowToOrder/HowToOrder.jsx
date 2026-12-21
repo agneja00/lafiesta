@@ -27,7 +27,7 @@ const HowToOrder = () => {
         <Reveal className={styles.urgent}>
           <img
             className={styles.urgentIcon}
-            src={ICONS.section3.shop}
+            src={ICONS.section3.urgent}
             alt=""
             width="64"
             height="64"
