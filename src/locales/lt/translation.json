@@ -341,7 +341,7 @@
 
   "prices": {
     "title": "Kainoraštis",
-    "subtitle": "Nurodytos pradinės kainos, nuotraukose – mūsų darbų pavyzdžiai. Galutinė kaina priklauso nuo dydžio, gėlių ir jūsų pageidavimų.",
+    "subtitle": "Nurodytos pradinės kainos, nuotraukose – mūsų darbų pavyzdžiai.",
     "from": "nuo",
     "sizeLabel": "{{size}} dydis",
     "byAgreement": "pagal susitarimą",

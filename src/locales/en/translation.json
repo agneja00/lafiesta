@@ -341,7 +341,7 @@
 
   "prices": {
     "title": "Price list",
-    "subtitle": "Starting prices are shown, and the photos are examples of our work. The final price depends on the size, the flowers and your wishes.",
+    "subtitle": "Starting prices are shown, and the photos are examples of our work.",
     "from": "from",
     "sizeLabel": "Size {{size}}",
     "byAgreement": "by agreement",
