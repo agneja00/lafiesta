@@ -346,6 +346,16 @@
     "sizeLabel": "Size {{size}}",
     "byAgreement": "by agreement",
     "viewInGallery": "View in gallery",
+    "info": {
+      "xl": {
+        "title": "XL orders",
+        "text": "We recommend ordering larger bouquets and arrangements in advance."
+      },
+      "delivery": {
+        "title": "Delivery in Vilnius",
+        "text": "The price depends on the address and the order."
+      }
+    },
     "blocks": {
       "services": "Additional services"
     },

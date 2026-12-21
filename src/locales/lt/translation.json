@@ -346,6 +346,16 @@
     "sizeLabel": "{{size}} dydis",
     "byAgreement": "pagal susitarimą",
     "viewInGallery": "Žiūrėti galerijoje",
+    "info": {
+      "xl": {
+        "title": "XL dydžio užsakymai",
+        "text": "Didesnes puokštes ir kompozicijas rekomenduojame užsakyti iš anksto."
+      },
+      "delivery": {
+        "title": "Pristatymas Vilniuje",
+        "text": "Kaina derinama pagal adresą ir užsakymą."
+      }
+    },
     "blocks": {
       "services": "Papildomos paslaugos"
     },
