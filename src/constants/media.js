@@ -21,7 +21,7 @@ export const ICONS = {
 
   section2: {
     card1: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/s2car_gcgrwr`,
-    card2: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/s2individual_ekc3jo`,
+    card2: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/s2price_tkrpmi`,
     card3: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/s2fresh_pimwcj`,
     card4: `${CLOUDINARY_BASE}/f_auto,q_auto,w_160/s2gift_m7bfof`,
   },
