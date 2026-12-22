@@ -15,7 +15,7 @@ const getLanguage = (pathname) => {
   return SUPPORTED_LANGUAGES.includes(segment) ? segment : DEFAULT_LANGUAGE;
 };
 
-const ErrorPage = () => {
+const ErrorPage = ({ inLayout = false }) => {
   const error = useRouteError();
   const { pathname } = useLocation();
   const lang = getLanguage(pathname);
@@ -41,58 +41,68 @@ const ErrorPage = () => {
     };
   }, [lang, type, t]);
 
-  return (
-    <div className={styles.page}>
-      <Link to={homeTo} className={styles.logoLink} aria-label="La Fiesta">
-        <img src={LOGO_URL} alt="" className={styles.logo} width="88" height="111" />
-      </Link>
+  const content = (
+    <div className={styles.content}>
+      <img src={poppedBalloon} alt="" className={styles.illustration} width="260" height="276" />
 
-      <main className={styles.main}>
-        <img src={poppedBalloon} alt="" className={styles.illustration} width="260" height="276" />
+      {isNotFound && <span className={styles.code}>404</span>}
 
-        {isNotFound && <span className={styles.code}>404</span>}
+      <h1 className={styles.title}>{t(`errorPage.${type}.title`)}</h1>
+      <p className={styles.text}>{t(`errorPage.${type}.text`)}</p>
 
-        <h1 className={styles.title}>{t(`errorPage.${type}.title`)}</h1>
-        <p className={styles.text}>{t(`errorPage.${type}.text`)}</p>
+      <div className={styles.actions}>
+        {isNotFound ? (
+          <>
+            <Button as="link" to={homeTo} variant="primary" icon={IoHomeOutline}>
+              {t("errorPage.home")}
+            </Button>
+            <Button
+              as="link"
+              to={buildTo({ to: ROUTES.GALLERY }, lang)}
+              variant="outline"
+              icon={IoImagesOutline}
+            >
+              {t("errorPage.gallery")}
+            </Button>
+          </>
+        ) : (
+          <>
+            <Button
+              variant="primary"
+              icon={IoRefreshOutline}
+              onClick={() => window.location.reload()}
+            >
+              {t("errorPage.reload")}
+            </Button>
+            <Button as="link" to={homeTo} variant="outline" icon={IoHomeOutline}>
+              {t("errorPage.home")}
+            </Button>
+          </>
+        )}
+      </div>
 
-        <div className={styles.actions}>
-          {isNotFound ? (
-            <>
-              <Button as="link" to={homeTo} variant="primary" icon={IoHomeOutline}>
-                {t("errorPage.home")}
-              </Button>
-              <Button
-                as="link"
-                to={buildTo({ to: ROUTES.GALLERY }, lang)}
-                variant="outline"
-                icon={IoImagesOutline}
-              >
-                {t("errorPage.gallery")}
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button
-                variant="primary"
-                icon={IoRefreshOutline}
-                onClick={() => window.location.reload()}
-              >
-                {t("errorPage.reload")}
-              </Button>
-              <Button as="link" to={homeTo} variant="outline" icon={IoHomeOutline}>
-                {t("errorPage.home")}
-              </Button>
-            </>
-          )}
-        </div>
-
+      {!inLayout && (
         <p className={styles.help}>
           {t("errorPage.help")}{" "}
           <a href={PHONE_HREF} className={styles.phone}>
             {PHONE_NUMBER}
           </a>
         </p>
-      </main>
+      )}
+    </div>
+  );
+
+  if (inLayout) {
+    return <section className={styles.section}>{content}</section>;
+  }
+
+  return (
+    <div className={styles.page}>
+      <Link to={homeTo} className={styles.logoLink} aria-label="La Fiesta">
+        <img src={LOGO_URL} alt="" className={styles.logo} width="88" height="111" />
+      </Link>
+
+      <main className={styles.main}>{content}</main>
     </div>
   );
 };
