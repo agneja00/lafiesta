@@ -48,7 +48,7 @@ const ErrorPage = () => {
       </Link>
 
       <main className={styles.main}>
-        <img src={poppedBalloon} alt="" className={styles.illustration} width="240" height="272" />
+        <img src={poppedBalloon} alt="" className={styles.illustration} width="260" height="276" />
 
         {isNotFound && <span className={styles.code}>404</span>}
 
