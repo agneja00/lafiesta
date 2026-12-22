@@ -6,14 +6,19 @@ import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } from "../../constants/routes";
 const LanguageValidator = () => {
   const { lang } = useParams();
   const { i18n } = useTranslation();
+  const isSupported = SUPPORTED_LANGUAGES.includes(lang);
 
   useEffect(() => {
-    if (SUPPORTED_LANGUAGES.includes(lang) && i18n.language !== lang) {
+    if (!isSupported) return;
+
+    document.documentElement.lang = lang;
+
+    if (i18n.language !== lang) {
       i18n.changeLanguage(lang);
     }
-  }, [lang, i18n]);
+  }, [lang, isSupported, i18n]);
 
-  if (!SUPPORTED_LANGUAGES.includes(lang)) {
+  if (!isSupported) {
     return <Navigate to={`/${DEFAULT_LANGUAGE}`} replace />;
   }
 
