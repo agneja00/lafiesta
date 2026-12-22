@@ -1,15 +1,19 @@
 import styles from "./Contacts.module.scss";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FaWaze } from "react-icons/fa6";
 import { SiGooglemaps } from "react-icons/si";
+import { IoLocationSharp, IoMapOutline } from "react-icons/io5";
 
 import { GOOGLE_MAPS_EMBED_SRC, GOOGLE_MAPS_URL, WAZE_URL } from "@/constants/contact";
 import ContactCard from "@/components/ContactCard/ContactCard";
 import ContactActions from "@/components/ContactActions/ContactActions";
 import Button from "@/components/Button/Button";
+import mapPlaceholder from "@/assets/illustrations/map-placeholder.svg";
 
 const Contacts = () => {
   const { t } = useTranslation();
+  const [isMapShown, setIsMapShown] = useState(false);
 
   return (
     <ContactCard
@@ -21,12 +25,34 @@ const Contacts = () => {
       decoration
     >
       <div className={styles.mapFrame}>
-        <iframe
-          src={GOOGLE_MAPS_EMBED_SRC}
-          title={t("contacts.mapTitle")}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+        {isMapShown ? (
+          <iframe
+            src={GOOGLE_MAPS_EMBED_SRC}
+            title={t("contacts.mapTitle")}
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        ) : (
+          <div className={styles.mapPlaceholder}>
+            <img src={mapPlaceholder} alt="" className={styles.mapBackground} />
+
+            <span className={styles.mapPin} aria-hidden="true">
+              <IoLocationSharp />
+            </span>
+
+            <p className={styles.mapAddress}>{t("contacts.mapAddress")}</p>
+
+            <Button
+              variant="primary"
+              icon={IoMapOutline}
+              onClick={() => setIsMapShown(true)}
+              className={styles.mapShowButton}
+            >
+              {t("contacts.mapShow")}
+            </Button>
+
+            <p className={styles.mapNotice}>{t("contacts.mapNotice")}</p>
+          </div>
+        )}
       </div>
 
       <div className={styles.mapButtons}>
