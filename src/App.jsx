@@ -20,10 +20,15 @@ const router = createBrowserRouter([
       {
         element: <RootLayout />,
         children: [
-          { index: true, element: <HomePage /> },
-          { path: ROUTES.GALLERY, element: <GalleryPage /> },
-          { path: ROUTES.PRICES, element: <PricesPage /> },
-          { path: ROUTES.ERROR_GLOBAL, element: <ErrorPage inLayout /> },
+          {
+            errorElement: <ErrorPage inLayout />,
+            children: [
+              { index: true, element: <HomePage /> },
+              { path: ROUTES.GALLERY, element: <GalleryPage /> },
+              { path: ROUTES.PRICES, element: <PricesPage /> },
+              { path: ROUTES.ERROR_GLOBAL, element: <ErrorPage inLayout /> },
+            ],
+          },
         ],
       },
     ],
