@@ -23,6 +23,7 @@ const router = createBrowserRouter([
           { index: true, element: <HomePage /> },
           { path: ROUTES.GALLERY, element: <GalleryPage /> },
           { path: ROUTES.PRICES, element: <PricesPage /> },
+          { path: ROUTES.ERROR_GLOBAL, element: <ErrorPage inLayout /> },
         ],
       },
     ],
