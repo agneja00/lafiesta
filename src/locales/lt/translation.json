@@ -473,5 +473,21 @@
     "pricesText": "Parašykite ar paskambinkite – papasakokite apie progą ir biudžetą, o mes pasiūlysime geriausią variantą.",
     "linkCopied": "Nuoroda į nuotrauką nukopijuota – įklijuokite ją pokalbyje.",
     "howToGet": "Kaip atvykti"
+  },
+  "errorPage": {
+    "notFound": {
+      "title": "Oi! Šis balionas sprogo",
+      "text": "Puslapio, kurio ieškote, nėra – galbūt jis perkeltas arba adrese yra klaida.",
+      "metaTitle": "Puslapis nerastas | La Fiesta"
+    },
+    "crash": {
+      "title": "Oi! Kažkas nutiko",
+      "text": "Įvyko netikėta klaida. Atnaujinkite puslapį arba grįžkite į pradžią.",
+      "metaTitle": "Klaida | La Fiesta"
+    },
+    "home": "Į pradžią",
+    "gallery": "Peržiūrėti galeriją",
+    "reload": "Atnaujinti puslapį",
+    "help": "Reikia pagalbos?"
   }
 }

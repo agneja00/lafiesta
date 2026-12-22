@@ -473,5 +473,21 @@
     "pricesText": "Write or call us – tell us about the occasion and your budget, and we'll suggest the best option.",
     "linkCopied": "Photo link copied — paste it into the chat.",
     "howToGet": "How to get here"
+  },
+  "errorPage": {
+    "notFound": {
+      "title": "Oops! This balloon has popped",
+      "text": "The page you're looking for doesn't exist – it may have moved or the address has a typo.",
+      "metaTitle": "Page not found | La Fiesta"
+    },
+    "crash": {
+      "title": "Oops! Something went wrong",
+      "text": "An unexpected error occurred. Reload the page or go back to the home page.",
+      "metaTitle": "Error | La Fiesta"
+    },
+    "home": "Home page",
+    "gallery": "View gallery",
+    "reload": "Reload page",
+    "help": "Need help?"
   }
 }
