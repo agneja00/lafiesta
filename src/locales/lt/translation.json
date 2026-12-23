@@ -492,5 +492,28 @@
     "gallery": "Peržiūrėti galeriją",
     "reload": "Atnaujinti puslapį",
     "help": "Reikia pagalbos?"
+  },
+  "cookies": {
+    "title": "Slapukai šioje svetainėje",
+    "description": "Naudojame slapukus, kad suprastume, kaip lankytojai naudojasi svetaine, ir galėtume rodyti aktualią reklamą. Būtini slapukai veikia visada, kitus įjungiame tik jums sutikus.",
+    "acceptAll": "Priimti visus",
+    "rejectAll": "Atmesti visus",
+    "settings": "Nustatymai",
+    "preferencesTitle": "Slapukų nustatymai",
+    "save": "Išsaugoti pasirinkimą",
+    "intro": "Pasirinkite, kuriuos slapukus leidžiate naudoti. Pasirinkimą bet kada galite pakeisti paspaudę „Slapukų nustatymai“ svetainės apačioje.",
+    "footerLink": "Slapukų nustatymai",
+    "necessary": {
+      "title": "Būtini",
+      "description": "Reikalingi svetainės veikimui, pavyzdžiui, jūsų slapukų pasirinkimui išsaugoti. Jų išjungti negalima."
+    },
+    "analytics": {
+      "title": "Analitika",
+      "description": "Google Analytics padeda suprasti, kiek lankytojų apsilanko ir kurie puslapiai jiems įdomiausi. Duomenys naudojami apibendrintai."
+    },
+    "marketing": {
+      "title": "Rinkodara",
+      "description": "Google Ads ir Meta (Facebook, Instagram) slapukai padeda matuoti reklamos rezultatus ir rodyti jums aktualią reklamą."
+    }
   }
 }

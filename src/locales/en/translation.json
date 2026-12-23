@@ -492,5 +492,28 @@
     "gallery": "View gallery",
     "reload": "Reload page",
     "help": "Need help?"
+  },
+  "cookies": {
+    "title": "Cookies on this website",
+    "description": "We use cookies to understand how visitors use the website and to show relevant ads. Necessary cookies are always on; others are enabled only with your consent.",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "settings": "Settings",
+    "preferencesTitle": "Cookie settings",
+    "save": "Save my choice",
+    "intro": "Choose which cookies you allow. You can change your choice at any time via “Cookie settings” at the bottom of the website.",
+    "footerLink": "Cookie settings",
+    "necessary": {
+      "title": "Necessary",
+      "description": "Required for the website to work, for example to remember your cookie choice. They cannot be turned off."
+    },
+    "analytics": {
+      "title": "Analytics",
+      "description": "Google Analytics helps us understand how many people visit and which pages interest them most. Data is used in aggregate."
+    },
+    "marketing": {
+      "title": "Marketing",
+      "description": "Google Ads and Meta (Facebook, Instagram) cookies help measure ad results and show you relevant ads."
+    }
   }
 }
