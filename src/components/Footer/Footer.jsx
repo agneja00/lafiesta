@@ -13,8 +13,16 @@ import {
   WORKING_TIME,
 } from "@/constants/contact";
 import { HAS_TRACKING } from "@/constants/analytics";
+import { ROUTES } from "@/constants/routes";
+import { buildTo } from "@/utils/navigation";
 import { openCookieSettings } from "@/utils/consent";
 import NavigationLinks from "../NavigationLinks/NavigationLinks";
+
+const LEGAL_LINKS = [
+  { to: ROUTES.PRIVACY, labelKey: "legal.privacy.title" },
+  { to: ROUTES.COOKIES, labelKey: "legal.cookies.title" },
+  { to: ROUTES.DELIVERY, labelKey: "legal.delivery.title" },
+];
 
 const Footer = () => {
   const { lang } = useParams();
@@ -92,13 +100,23 @@ const Footer = () => {
       </div>
 
       <div className={styles.bottom}>
-        <p className={styles.bottomText}>© 2026 La Fiesta. {t("footer.rights")}</p>
+        <p className={styles.bottomText}>
+          © 2026 La Fiesta. {t("footer.rights")} {t("footer.company")}
+        </p>
 
-        {HAS_TRACKING && (
-          <button type="button" className={styles.cookieButton} onClick={openCookieSettings}>
-            {t("cookies.footerLink")}
-          </button>
-        )}
+        <nav className={styles.legal} aria-label={t("footer.legalNav")}>
+          {LEGAL_LINKS.map((link) => (
+            <Link key={link.to} to={buildTo({ to: link.to }, lang)} className={styles.legalLink}>
+              {t(link.labelKey)}
+            </Link>
+          ))}
+
+          {HAS_TRACKING && (
+            <button type="button" className={styles.legalLink} onClick={openCookieSettings}>
+              {t("cookies.footerLink")}
+            </button>
+          )}
+        </nav>
       </div>
     </footer>
   );

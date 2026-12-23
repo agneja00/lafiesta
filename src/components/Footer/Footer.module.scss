@@ -160,7 +160,7 @@
 
 .bottom {
   @include flexColumnAlignCenter;
-  gap: 0.5rem;
+  gap: 0.75rem;
   width: 100%;
   padding: 1.5rem 1rem;
   border-top: 0.0625rem solid $color-border-light;
@@ -169,18 +169,25 @@
 
 .bottomText {
   font-size: 0.8125rem;
-  line-height: 1.4;
+  line-height: 1.5;
   color: $color-text-muted;
 }
 
-.cookieButton {
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.legalLink {
   padding: 0;
   border: 0;
   background: none;
   color: $color-text-muted;
   font-family: $font-body;
   font-size: 0.8125rem;
-  line-height: 1.4;
+  line-height: 1.5;
   text-decoration: underline;
   text-underline-offset: 0.2rem;
   cursor: pointer;
@@ -227,14 +234,11 @@
   }
 
   .bottom {
-    flex-direction: row;
-    justify-content: center;
-    gap: 1.5rem;
     margin-top: 2rem;
   }
 
   .bottomText,
-  .cookieButton {
+  .legalLink {
     font-size: 0.875rem;
   }
 }
