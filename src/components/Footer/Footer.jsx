@@ -12,6 +12,8 @@ import {
   FACEBOOK_URL,
   WORKING_TIME,
 } from "@/constants/contact";
+import { HAS_TRACKING } from "@/constants/analytics";
+import { openCookieSettings } from "@/utils/consent";
 import NavigationLinks from "../NavigationLinks/NavigationLinks";
 
 const Footer = () => {
@@ -43,7 +45,6 @@ const Footer = () => {
             <span>{PHONE_NUMBER}</span>
           </a>
 
-          {/* подписаться */}
           <div className={styles.socials}>
             <span className={styles.socialsLabel}>{t("menu.followUs")}</span>
 
@@ -92,6 +93,12 @@ const Footer = () => {
 
       <div className={styles.bottom}>
         <p className={styles.bottomText}>© 2026 La Fiesta. {t("footer.rights")}</p>
+
+        {HAS_TRACKING && (
+          <button type="button" className={styles.cookieButton} onClick={openCookieSettings}>
+            {t("cookies.footerLink")}
+          </button>
+        )}
       </div>
     </footer>
   );

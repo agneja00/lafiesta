@@ -159,6 +159,8 @@
 }
 
 .bottom {
+  @include flexColumnAlignCenter;
+  gap: 0.5rem;
   width: 100%;
   padding: 1.5rem 1rem;
   border-top: 0.0625rem solid $color-border-light;
@@ -169,6 +171,28 @@
   font-size: 0.8125rem;
   line-height: 1.4;
   color: $color-text-muted;
+}
+
+.cookieButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-text-muted;
+  font-family: $font-body;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+  cursor: pointer;
+
+  @include hover {
+    color: $color-text-heading;
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-accent-coral;
+    outline-offset: 0.125rem;
+  }
 }
 
 @media (min-width: $bp-desktop) {
@@ -203,10 +227,14 @@
   }
 
   .bottom {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.5rem;
     margin-top: 2rem;
   }
 
-  .bottomText {
+  .bottomText,
+  .cookieButton {
     font-size: 0.875rem;
   }
 }
