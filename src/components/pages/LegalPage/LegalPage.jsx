@@ -1,5 +1,5 @@
 import styles from "./LegalPage.module.scss";
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import SectionTitle from "@/components/SectionTitle/SectionTitle";
 import Button from "@/components/Button/Button";
@@ -38,6 +38,73 @@ const LegalPage = ({ pageKey }) => {
     };
   }, [page.title]);
 
+  const renderPart = (section, partKey) => {
+    switch (partKey) {
+      case "paragraphs":
+        return (
+          <Fragment key={partKey}>
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph} className={styles.paragraph}>
+                {paragraph}
+              </p>
+            ))}
+          </Fragment>
+        );
+
+      case "list":
+        return (
+          <ul key={partKey} className={styles.list}>
+            {section.list.map((item) => (
+              <li key={getItemKey(item)}>{renderItem(item)}</li>
+            ))}
+          </ul>
+        );
+
+      case "table":
+        return (
+          <div key={partKey} className={styles.tableWrap}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  {section.table.head.map((cell) => (
+                    <th key={cell} scope="col">
+                      {cell}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {section.table.rows.map((row) => (
+                  <tr key={row[0]}>
+                    {row.map((cell, index) => (
+                      <td key={`${row[0]}-${index}`}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+
+      case "settingsButton":
+        if (!section.settingsButton || !HAS_TRACKING) return null;
+
+        return (
+          <Button
+            key={partKey}
+            variant="outline"
+            onClick={openCookieSettings}
+            className={styles.settingsButton}
+          >
+            {t("cookies.footerLink")}
+          </Button>
+        );
+
+      default:
+        return null;
+    }
+  };
+
   return (
     <section className={styles.section}>
       <div className={styles.container}>
@@ -51,54 +118,7 @@ const LegalPage = ({ pageKey }) => {
           <div key={section.title} className={styles.block}>
             <h2 className={styles.blockTitle}>{section.title}</h2>
 
-            {section.paragraphs?.map((paragraph) => (
-              <p key={paragraph} className={styles.paragraph}>
-                {paragraph}
-              </p>
-            ))}
-
-            {section.list && (
-              <ul className={styles.list}>
-                {section.list.map((item) => (
-                  <li key={getItemKey(item)}>{renderItem(item)}</li>
-                ))}
-              </ul>
-            )}
-
-            {section.table && (
-              <div className={styles.tableWrap}>
-                <table className={styles.table}>
-                  <thead>
-                    <tr>
-                      {section.table.head.map((cell) => (
-                        <th key={cell} scope="col">
-                          {cell}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {section.table.rows.map((row) => (
-                      <tr key={row[0]}>
-                        {row.map((cell, index) => (
-                          <td key={`${row[0]}-${index}`}>{cell}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-
-            {section.settingsButton && HAS_TRACKING && (
-              <Button
-                variant="outline"
-                onClick={openCookieSettings}
-                className={styles.settingsButton}
-              >
-                {t("cookies.footerLink")}
-              </Button>
-            )}
+            {Object.keys(section).map((partKey) => renderPart(section, partKey))}
           </div>
         ))}
       </div>
