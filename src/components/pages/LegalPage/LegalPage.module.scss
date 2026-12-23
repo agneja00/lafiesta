@@ -1,0 +1,136 @@
+.section {
+  padding: 3rem 1rem 4rem;
+  background-color: $color-bg-page;
+}
+
+.container {
+  width: min(100%, 48rem);
+  margin: 0 auto;
+}
+
+.intro {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: $color-text-body;
+}
+
+.block {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 0.0625rem solid $color-border-light;
+}
+
+.blockTitle {
+  margin-bottom: 0.75rem;
+  font-family: $font-heading;
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: $color-text-heading;
+}
+
+.paragraph {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: $color-text-body;
+
+  & + & {
+    margin-top: 0.75rem;
+  }
+}
+
+.list {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: $color-text-body;
+
+  li + li {
+    margin-top: 0.375rem;
+  }
+
+  li::marker {
+    color: $color-button-primary;
+  }
+}
+
+.link {
+  color: $color-button-primary;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+  word-break: break-word;
+
+  @include hover {
+    color: $color-button-primary-hover;
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-button-primary;
+    outline-offset: 0.125rem;
+  }
+}
+
+.tableWrap {
+  margin-top: 1rem;
+  overflow-x: auto;
+  border: 0.0625rem solid $color-border-light;
+  border-radius: 1rem;
+}
+
+.table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: $color-text-body;
+
+  th,
+  td {
+    padding: 0.625rem 0.875rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 0.0625rem solid $color-border-light;
+  }
+
+  th {
+    background-color: $color-bg-lavender;
+    color: $color-text-heading;
+    font-weight: 600;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  td:first-child {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.settingsButton {
+  margin-top: 1rem;
+}
+
+@media (min-width: $bp-tablet) {
+  .section {
+    padding: 4rem 2rem 5rem;
+  }
+
+  .intro {
+    font-size: 1.0625rem;
+  }
+
+  .blockTitle {
+    font-size: 1.875rem;
+  }
+
+  .paragraph,
+  .list {
+    font-size: 1rem;
+  }
+}
