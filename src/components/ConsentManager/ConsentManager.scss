@@ -1,0 +1,47 @@
+#cc-main {
+  --cc-font-family: #{$font-body};
+  --cc-bg: #{$color-white};
+  --cc-primary-color: #{$color-text-heading};
+  --cc-secondary-color: #{$color-text-body};
+  --cc-link-color: #{$color-button-primary};
+  --cc-modal-border-radius: 1.25rem;
+  --cc-btn-border-radius: 999rem;
+  --cc-z-index: 2000;
+
+  --cc-btn-primary-bg: #{$color-button-primary};
+  --cc-btn-primary-color: #{$color-white};
+  --cc-btn-primary-border-color: #{$color-button-primary};
+  --cc-btn-primary-hover-bg: #{$color-button-primary-hover};
+  --cc-btn-primary-hover-color: #{$color-white};
+  --cc-btn-primary-hover-border-color: #{$color-button-primary-hover};
+
+  --cc-btn-secondary-bg: #{$color-white};
+  --cc-btn-secondary-color: #{$color-button-primary};
+  --cc-btn-secondary-border-color: #{rgba($color-button-primary, 0.35)};
+  --cc-btn-secondary-hover-bg: #{$color-bg-section-alt};
+  --cc-btn-secondary-hover-color: #{$color-button-primary};
+  --cc-btn-secondary-hover-border-color: #{$color-button-primary};
+
+  --cc-separator-border-color: #{$color-border-light};
+  --cc-toggle-on-bg: #{$color-button-primary};
+  --cc-toggle-off-bg: #{rgba($color-text-heading, 0.3)};
+  --cc-toggle-readonly-bg: #{rgba($color-button-primary, 0.45)};
+
+  --cc-cookie-category-block-bg: #{$color-bg-lavender};
+  --cc-cookie-category-block-border: #{$color-bg-lavender};
+  --cc-cookie-category-block-hover-bg: #{$color-bg-section-alt};
+  --cc-cookie-category-block-hover-border: #{$color-bg-section-alt};
+
+  .cm__title,
+  .pm__title {
+    font-family: $font-heading;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: $color-text-heading;
+  }
+
+  .cm__desc,
+  .pm__section-desc {
+    line-height: 1.6;
+  }
+}
