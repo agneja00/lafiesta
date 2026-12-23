@@ -444,7 +444,9 @@
     "visit": {
       "title": "Open every day"
     },
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "company": "MB Moderium, company code 307108056.",
+    "legalNav": "Legal information"
   },
 
   "contacts": {
@@ -496,6 +498,7 @@
   "cookies": {
     "title": "Cookies on this website",
     "description": "We use cookies to understand how visitors use the website and to show relevant ads. Necessary cookies are always on; others are enabled only with your consent.",
+    "policyLink": "More in our cookie policy.",
     "acceptAll": "Accept all",
     "rejectAll": "Reject all",
     "settings": "Settings",
@@ -514,6 +517,181 @@
     "marketing": {
       "title": "Marketing",
       "description": "Google Ads and Meta (Facebook, Instagram) cookies help measure ad results and show you relevant ads."
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy policy",
+      "updated": "Updated 24 December 2026",
+      "intro": "This policy explains what personal data we process when you visit our website or order from us, why we do it and what rights you have.",
+      "sections": [
+        {
+          "title": "Data controller",
+          "list": [
+            "MB Moderium",
+            "Company code: 307108056",
+            "Registered office: V. Nagevičiaus g. 3, LT-08237 Vilnius",
+            "Shop: Kapsų g. 2, Vilnius",
+            { "text": "Email: info@lafiesta.lt", "href": "mailto:info@lafiesta.lt" },
+            { "text": "Phone: +370 656 50079", "href": "tel:+37065650079" }
+          ]
+        },
+        {
+          "title": "What data we process and why",
+          "list": [
+            "Order data – name, phone number, delivery address, order details and messages. We receive them when you order by phone, SMS, Instagram or Messenger, and use them to fulfil your order.",
+            "Payment data – bank transfer details. We keep them because accounting laws require it.",
+            "Website statistics – Google Analytics collects information about how you use the website: pages visited, device type, approximate location. Only with your consent.",
+            "Marketing data – Google Ads and Meta (Facebook, Instagram) cookies help measure ad results and show relevant ads. Only with your consent.",
+            "Technical data – IP address and browser information automatically received by the website server and the image service. They are needed for the website to work and stay secure."
+          ]
+        },
+        {
+          "title": "Who we share data with",
+          "list": [
+            "Cloudflare – website hosting.",
+            "Cloudinary – image delivery.",
+            "Google – Google Analytics, Google Ads and Google Maps (only after you click “Show map”).",
+            "Meta – Facebook and Instagram ads, and messages via Instagram and Messenger.",
+            "Bolt and Wolt courier services – only the data needed for delivery: name, phone and address."
+          ],
+          "paragraphs": [
+            "Instagram and Messenger are provided by Meta, which also processes your data under its own privacy policy.",
+            "Some providers may process data outside the EU, for example in the USA. In that case EU safeguards apply, such as the EU–US Data Privacy Framework or standard contractual clauses."
+          ]
+        },
+        {
+          "title": "How long we keep data",
+          "list": [
+            "Order messages – until the order is fulfilled and any questions are resolved, but no longer than 1 year.",
+            "Accounting documents – 10 years, as required by law.",
+            "Google Analytics data – 14 months.",
+            "Cookie lifetimes are listed in the cookie policy."
+          ]
+        },
+        {
+          "title": "Your rights",
+          "paragraphs": [
+            "You have the right to access, correct and delete your data, restrict or object to its processing, receive it in a portable format and withdraw your consent at any time.",
+            "To exercise your rights, write to info@lafiesta.lt. We will reply within one month."
+          ]
+        },
+        {
+          "title": "Complaints",
+          "paragraphs": [
+            "If you believe your data is processed improperly, you can contact the State Data Protection Inspectorate of Lithuania."
+          ],
+          "list": [{ "text": "vdai.lrv.lt", "href": "https://vdai.lrv.lt" }]
+        },
+        {
+          "title": "Changes to this policy",
+          "paragraphs": [
+            "We may update this policy. The latest version is always published on this page."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "updated": "Updated 24 December 2026",
+      "intro": "Cookies are small files that a website saves in your browser. They help the website work, show how it is used and measure ad results.",
+      "sections": [
+        {
+          "title": "Cookies we use",
+          "list": [
+            "Necessary – required for the website to work, for example to remember your cookie choice. Always on.",
+            "Analytics – Google Analytics cookies that help us understand how visitors use the website. Only with your consent.",
+            "Marketing – Google Ads and Meta cookies that help measure ad results and show relevant ads. Only with your consent."
+          ]
+        },
+        {
+          "title": "List of cookies",
+          "table": {
+            "head": ["Cookie", "Provider", "Purpose", "Lifetime", "Category"],
+            "rows": [
+              ["cc_cookie", "La Fiesta", "Stores your cookie choice", "6 months", "Necessary"],
+              ["_ga", "Google", "Distinguishes visitors for statistics", "2 years", "Analytics"],
+              ["_ga_*", "Google", "Keeps the visit state", "2 years", "Analytics"],
+              ["_gcl_au", "Google", "Measures Google Ads results", "3 months", "Marketing"],
+              [
+                "_fbp",
+                "Meta",
+                "Measures Facebook and Instagram ad results",
+                "3 months",
+                "Marketing"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Google Maps",
+          "paragraphs": [
+            "The map in the contacts section loads only after you click “Show map”. Google may then set its own cookies under its privacy policy."
+          ],
+          "list": [
+            { "text": "policies.google.com/privacy", "href": "https://policies.google.com/privacy" }
+          ]
+        },
+        {
+          "title": "How to change your choice",
+          "paragraphs": [
+            "You can change or withdraw your consent at any time via “Cookie settings” at the bottom of the website or the button below. You can also delete cookies in your browser settings."
+          ],
+          "settingsButton": true
+        },
+        {
+          "title": "Contact",
+          "list": [{ "text": "info@lafiesta.lt", "href": "mailto:info@lafiesta.lt" }]
+        }
+      ]
+    },
+    "delivery": {
+      "title": "Delivery and returns",
+      "updated": "Updated 24 December 2026",
+      "intro": "We take orders by phone, SMS, Instagram and Messenger, and you are always welcome in our shop. Here you will find our delivery, payment and return terms.",
+      "sections": [
+        {
+          "title": "Delivery",
+          "list": [
+            "We deliver in Vilnius.",
+            "Orders are delivered by us or by Bolt and Wolt couriers.",
+            "The delivery price and time are agreed individually based on the address and order.",
+            "You can also pick up your order at our shop at Kapsų g. 2, Vilnius, every day 9:00–20:00."
+          ]
+        },
+        {
+          "title": "Payment",
+          "paragraphs": [
+            "Orders with delivery are paid before delivery by bank transfer. We send the payment details once the order is agreed."
+          ]
+        },
+        {
+          "title": "Returns",
+          "paragraphs": [
+            "Flowers spoil quickly, so the 14-day right to withdraw from a distance contract does not apply to them. It also does not apply to items made to your request or personalised: lettering, engraved wooden gifts, balloons with inscriptions.",
+            "If something is wrong with your order through our fault, we will refund the amount paid or make a new item – you choose. Please contact us as soon as possible, ideally the same day, and send a photo.",
+            "If you placed your order through the Bolt or Wolt app, delivery issues are handled through that service."
+          ]
+        },
+        {
+          "title": "Complaints",
+          "paragraphs": [
+            "Please contact us first at +370 656 50079 or info@lafiesta.lt. If we cannot resolve the dispute, you can contact the State Consumer Rights Protection Authority of Lithuania."
+          ],
+          "list": [{ "text": "vvtat.lt", "href": "https://vvtat.lt" }]
+        },
+        {
+          "title": "Seller",
+          "list": [
+            "MB Moderium",
+            "Company code: 307108056",
+            "Registered office: V. Nagevičiaus g. 3, LT-08237 Vilnius",
+            "Shop: Kapsų g. 2, Vilnius",
+            { "text": "info@lafiesta.lt", "href": "mailto:info@lafiesta.lt" },
+            { "text": "+370 656 50079", "href": "tel:+37065650079" }
+          ]
+        }
+      ]
     }
   }
 }

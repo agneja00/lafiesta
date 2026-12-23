@@ -444,7 +444,9 @@
     "visit": {
       "title": "Laukiame jūsų kasdien"
     },
-    "rights": "Visos teisės apsaugotos."
+    "rights": "Visos teisės apsaugotos.",
+    "company": "MB Moderium, į. k. 307108056.",
+    "legalNav": "Teisinė informacija"
   },
 
   "contacts": {
@@ -496,6 +498,7 @@
   "cookies": {
     "title": "Slapukai šioje svetainėje",
     "description": "Naudojame slapukus, kad suprastume, kaip lankytojai naudojasi svetaine, ir galėtume rodyti aktualią reklamą. Būtini slapukai veikia visada, kitus įjungiame tik jums sutikus.",
+    "policyLink": "Daugiau – slapukų politikoje.",
     "acceptAll": "Priimti visus",
     "rejectAll": "Atmesti visus",
     "settings": "Nustatymai",
@@ -514,6 +517,187 @@
     "marketing": {
       "title": "Rinkodara",
       "description": "Google Ads ir Meta (Facebook, Instagram) slapukai padeda matuoti reklamos rezultatus ir rodyti jums aktualią reklamą."
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privatumo politika",
+      "updated": "Atnaujinta 2026 m. gruodžio 24 d.",
+      "intro": "Šioje politikoje paaiškiname, kokius jūsų duomenis tvarkome, kai lankotės mūsų svetainėje arba užsisakote pas mus, kodėl tai darome ir kokias teises turite.",
+      "sections": [
+        {
+          "title": "Duomenų valdytojas",
+          "list": [
+            "MB Moderium",
+            "Įmonės kodas: 307108056",
+            "Buveinės adresas: V. Nagevičiaus g. 3, LT-08237 Vilnius",
+            "Parduotuvė: Kapsų g. 2, Vilnius",
+            { "text": "El. paštas: info@lafiesta.lt", "href": "mailto:info@lafiesta.lt" },
+            { "text": "Telefonas: +370 656 50079", "href": "tel:+37065650079" }
+          ]
+        },
+        {
+          "title": "Kokius duomenis tvarkome ir kodėl",
+          "list": [
+            "Užsakymų duomenys – vardas, telefono numeris, pristatymo adresas, užsakymo informacija ir susirašinėjimas. Juos gauname, kai užsisakote telefonu, SMS, „Instagram“ ar „Messenger“, ir naudojame užsakymui įvykdyti.",
+            "Mokėjimų duomenys – banko pavedimo informacija. Ją saugome, nes to reikalauja buhalterinės apskaitos įstatymai.",
+            "Svetainės lankymo statistika – Google Analytics renka informaciją apie tai, kaip naudojatės svetaine: aplankytus puslapius, įrenginio tipą, apytikslę vietą. Tik jums sutikus.",
+            "Rinkodaros duomenys – Google Ads ir Meta (Facebook, Instagram) slapukai padeda matuoti reklamos rezultatus ir rodyti aktualią reklamą. Tik jums sutikus.",
+            "Techniniai duomenys – IP adresas ir naršyklės informacija, kuriuos automatiškai gauna svetainės serveris ir nuotraukų paslauga. Jie reikalingi, kad svetainė veiktų ir būtų saugi."
+          ]
+        },
+        {
+          "title": "Kam perduodame duomenis",
+          "list": [
+            "Cloudflare – svetainės talpinimas.",
+            "Cloudinary – nuotraukų pateikimas.",
+            "Google – Google Analytics, Google Ads ir Google žemėlapis (tik paspaudus „Rodyti žemėlapį“).",
+            "Meta – Facebook ir Instagram reklama bei susirašinėjimas „Instagram“ ir „Messenger“.",
+            "Kurjerių paslaugos Bolt ir Wolt – tik pristatymui reikalingi duomenys: vardas, telefonas ir adresas."
+          ],
+          "paragraphs": [
+            "„Instagram“ ir „Messenger“ paslaugas teikia Meta, kuri jūsų duomenis tvarko ir pagal savo privatumo politiką.",
+            "Kai kurie paslaugų teikėjai duomenis gali tvarkyti už ES ribų, pavyzdžiui, JAV. Tokiu atveju taikomos ES nustatytos apsaugos priemonės, pavyzdžiui, ES ir JAV duomenų privatumo sistema arba standartinės sutarčių sąlygos."
+          ]
+        },
+        {
+          "title": "Kiek laiko saugome duomenis",
+          "list": [
+            "Užsakymų susirašinėjimą – kol įvykdomas užsakymas ir išsprendžiami galimi klausimai, bet ne ilgiau kaip 1 metus.",
+            "Buhalterinius dokumentus – 10 metų, kaip reikalauja įstatymai.",
+            "Google Analytics duomenis – 14 mėnesių.",
+            "Slapukų galiojimo laikai nurodyti slapukų politikoje."
+          ]
+        },
+        {
+          "title": "Jūsų teisės",
+          "paragraphs": [
+            "Turite teisę susipažinti su savo duomenimis, juos ištaisyti, ištrinti, apriboti jų tvarkymą, nesutikti su tvarkymu, gauti juos perkeliamu formatu ir bet kada atšaukti duotą sutikimą.",
+            "Norėdami pasinaudoti savo teisėmis, rašykite info@lafiesta.lt. Atsakysime per vieną mėnesį."
+          ]
+        },
+        {
+          "title": "Skundai",
+          "paragraphs": [
+            "Jei manote, kad jūsų duomenys tvarkomi netinkamai, galite kreiptis į Valstybinę duomenų apsaugos inspekciją."
+          ],
+          "list": [{ "text": "vdai.lrv.lt", "href": "https://vdai.lrv.lt" }]
+        },
+        {
+          "title": "Politikos pakeitimai",
+          "paragraphs": [
+            "Šią politiką galime atnaujinti. Naujausia versija visada skelbiama šiame puslapyje."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Slapukų politika",
+      "updated": "Atnaujinta 2026 m. gruodžio 24 d.",
+      "intro": "Slapukai – tai nedideli failai, kuriuos svetainė išsaugo jūsų naršyklėje. Jie padeda svetainei veikti, suprasti, kaip ja naudojamasi, ir matuoti reklamos rezultatus.",
+      "sections": [
+        {
+          "title": "Kokius slapukus naudojame",
+          "list": [
+            "Būtini – reikalingi svetainės veikimui, pavyzdžiui, jūsų slapukų pasirinkimui išsaugoti. Jie veikia visada.",
+            "Analitika – Google Analytics slapukai, padedantys suprasti, kaip lankytojai naudojasi svetaine. Tik jums sutikus.",
+            "Rinkodara – Google Ads ir Meta slapukai, padedantys matuoti reklamos rezultatus ir rodyti aktualią reklamą. Tik jums sutikus."
+          ]
+        },
+        {
+          "title": "Slapukų sąrašas",
+          "table": {
+            "head": ["Slapukas", "Teikėjas", "Paskirtis", "Galiojimas", "Kategorija"],
+            "rows": [
+              ["cc_cookie", "La Fiesta", "Išsaugo jūsų slapukų pasirinkimą", "6 mėn.", "Būtini"],
+              ["_ga", "Google", "Atskiria lankytojus statistikai", "2 metai", "Analitika"],
+              ["_ga_*", "Google", "Išsaugo apsilankymo būseną", "2 metai", "Analitika"],
+              [
+                "_gcl_au",
+                "Google",
+                "Matuoja Google Ads reklamos rezultatus",
+                "3 mėn.",
+                "Rinkodara"
+              ],
+              [
+                "_fbp",
+                "Meta",
+                "Matuoja Facebook ir Instagram reklamos rezultatus",
+                "3 mėn.",
+                "Rinkodara"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Google žemėlapis",
+          "paragraphs": [
+            "Žemėlapis kontaktų skiltyje įkeliamas tik paspaudus „Rodyti žemėlapį“. Tada Google gali įrašyti savo slapukus pagal savo privatumo politiką."
+          ],
+          "list": [
+            { "text": "policies.google.com/privacy", "href": "https://policies.google.com/privacy" }
+          ]
+        },
+        {
+          "title": "Kaip pakeisti pasirinkimą",
+          "paragraphs": [
+            "Savo sutikimą galite bet kada pakeisti arba atšaukti paspaudę „Slapukų nustatymai“ svetainės apačioje arba žemiau esantį mygtuką. Slapukus taip pat galite ištrinti savo naršyklės nustatymuose."
+          ],
+          "settingsButton": true
+        },
+        {
+          "title": "Kontaktai",
+          "list": [{ "text": "info@lafiesta.lt", "href": "mailto:info@lafiesta.lt" }]
+        }
+      ]
+    },
+    "delivery": {
+      "title": "Pristatymas ir grąžinimas",
+      "updated": "Atnaujinta 2026 m. gruodžio 24 d.",
+      "intro": "Užsakymus priimame telefonu, SMS, „Instagram“ ir „Messenger“, taip pat laukiame parduotuvėje. Čia rasite pristatymo, apmokėjimo ir grąžinimo sąlygas.",
+      "sections": [
+        {
+          "title": "Pristatymas",
+          "list": [
+            "Pristatome Vilniuje.",
+            "Užsakymus pristatome patys arba per kurjerių paslaugas Bolt ir Wolt.",
+            "Pristatymo kainą ir laiką suderiname individualiai pagal adresą ir užsakymą.",
+            "Užsakymą taip pat galite atsiimti parduotuvėje Kapsų g. 2, Vilniuje, kasdien 9:00–20:00."
+          ]
+        },
+        {
+          "title": "Apmokėjimas",
+          "paragraphs": [
+            "Užsakymus su pristatymu apmokate prieš pristatymą banko pavedimu. Mokėjimo rekvizitus atsiunčiame suderinę užsakymą."
+          ]
+        },
+        {
+          "title": "Grąžinimas",
+          "paragraphs": [
+            "Gėlės greitai genda, todėl 14 dienų teisė atsisakyti nuotoliniu būdu sudarytos sutarties joms netaikoma. Ji netaikoma ir pagal jūsų pageidavimą pagamintoms ar personalizuotoms prekėms: užrašams, graviruotoms medinėms dovanoms, balionams su užrašais.",
+            "Jei su užsakymu kažkas negerai dėl mūsų kaltės, grąžinsime sumokėtą sumą arba pagaminsime naują prekę – pasirinksite patys. Susisiekite su mumis kuo greičiau, geriausia tą pačią dieną, ir atsiųskite nuotrauką.",
+            "Jei užsakymą pateikėte per Bolt ar Wolt programėlę, pristatymo klausimai sprendžiami per tą paslaugą."
+          ]
+        },
+        {
+          "title": "Skundai",
+          "paragraphs": [
+            "Pirmiausia kreipkitės į mus telefonu +370 656 50079 arba el. paštu info@lafiesta.lt. Jei ginčo išspręsti nepavyks, galite kreiptis į Valstybinę vartotojų teisių apsaugos tarnybą."
+          ],
+          "list": [{ "text": "vvtat.lt", "href": "https://vvtat.lt" }]
+        },
+        {
+          "title": "Pardavėjas",
+          "list": [
+            "MB Moderium",
+            "Įmonės kodas: 307108056",
+            "Buveinės adresas: V. Nagevičiaus g. 3, LT-08237 Vilnius",
+            "Parduotuvė: Kapsų g. 2, Vilnius",
+            { "text": "info@lafiesta.lt", "href": "mailto:info@lafiesta.lt" },
+            { "text": "+370 656 50079", "href": "tel:+37065650079" }
+          ]
+        }
+      ]
     }
   }
 }
