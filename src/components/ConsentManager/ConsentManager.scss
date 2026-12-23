@@ -24,7 +24,7 @@
 
   --cc-separator-border-color: #{$color-border-light};
   --cc-toggle-on-bg: #{$color-button-primary};
-  --cc-toggle-off-bg: #{rgba($color-text-heading, 0.3)};
+  --cc-toggle-off-bg: #{rgba($color-text-body, 0.25)};
   --cc-toggle-readonly-bg: #{rgba($color-button-primary, 0.45)};
 
   --cc-cookie-category-block-bg: #{$color-bg-lavender};
@@ -43,5 +43,15 @@
   .cm__desc,
   .pm__section-desc {
     line-height: 1.6;
+  }
+
+  @media (min-width: $bp-tablet) {
+    .pm--box {
+      height: auto;
+    }
+
+    .pm__body {
+      min-height: 0;
+    }
   }
 }

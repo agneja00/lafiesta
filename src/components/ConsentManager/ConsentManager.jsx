@@ -77,8 +77,8 @@ const ConsentManager = () => {
       revision: 1,
       guiOptions: {
         consentModal: {
-          layout: "box",
-          position: "bottom right",
+          layout: "cloud",
+          position: "bottom center",
           equalWeightButtons: true,
           flipButtons: false,
         },
