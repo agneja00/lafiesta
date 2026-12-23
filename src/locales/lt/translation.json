@@ -455,6 +455,9 @@
     "hoursLabel": "Darbo laikas:",
     "everyday": "Kasdien",
     "mapTitle": "La Fiesta žemėlapyje",
+    "mapAddress": "Kapsų g. 2, Vilnius",
+    "mapShow": "Rodyti žemėlapį",
+    "mapNotice": "Žemėlapį teikia Google. Jį įkėlus, Google gali naudoti slapukus.",
     "openGoogleMaps": "Atidaryti Google Maps",
     "openWaze": "Atidaryti Waze"
   },
