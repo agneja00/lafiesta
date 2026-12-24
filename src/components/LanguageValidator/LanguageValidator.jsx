@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useParams } from "react-router-dom";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { SUPPORTED_LANGUAGES } from "../../constants/routes";
 import { getSavedLanguage, saveLanguage } from "../../utils/languageStorage";
@@ -9,7 +9,7 @@ const LanguageValidator = () => {
   const { i18n } = useTranslation();
   const isSupported = SUPPORTED_LANGUAGES.includes(lang);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isSupported) return;
 
     document.documentElement.lang = lang;
