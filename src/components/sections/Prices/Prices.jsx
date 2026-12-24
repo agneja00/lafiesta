@@ -13,8 +13,8 @@ import CategoryChips from "@/components/CategoryChips/CategoryChips";
 import Reveal from "@/components/Reveal/Reveal";
 import Lightbox from "@/components/Lightbox/Lightbox";
 
-const PHOTO_WIDTHS = [260, 380, 500];
-const PHOTO_SIZES = "(min-width: 64rem) 15rem, (min-width: 48rem) 30vw, 45vw";
+const PHOTO_WIDTHS = [260, 380, 500, 640];
+const PHOTO_SIZES = "(min-width: 64rem) 18rem, (min-width: 48rem) 30vw, 45vw";
 const LOCALES = { lt: "lt-LT", en: "en-IE", ru: "ru-RU" };
 
 const INFO_ITEMS = [

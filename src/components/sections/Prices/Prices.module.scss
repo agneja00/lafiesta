@@ -1,6 +1,5 @@
 .container {
-  width: min(100%, 64rem);
-  margin: 0 auto;
+  @include container;
 }
 
 .intro {
