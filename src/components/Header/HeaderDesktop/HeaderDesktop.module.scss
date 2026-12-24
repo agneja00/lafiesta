@@ -4,6 +4,7 @@
 
 @media (min-width: $bp-desktop) {
   .header {
+    --logo-zone: 5.5rem;
     display: block;
     position: sticky;
     top: 0;
@@ -14,6 +15,7 @@
   }
 
   .nav {
+    @include container;
     min-height: 5.5rem;
     @include flexCenter;
     justify-content: space-between;
@@ -22,9 +24,9 @@
 
   .rightSide {
     @include flexCenter;
-    justify-content: space-evenly;
-    gap: 1.5rem;
-    width: 45%;
+    justify-content: space-between;
+    gap: 1rem;
+    width: calc(50% - var(--logo-zone));
   }
 
   .logoWrapper {
