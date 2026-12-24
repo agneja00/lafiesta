@@ -1,6 +1,7 @@
 .header {
   --logo-size: clamp(3.75rem, 100vw - 17.75rem, 5.25rem);
   --icon-optical-offset: 0.625rem;
+  --close-optical-offset: 0.8125rem;
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -35,6 +36,10 @@
   transition:
     color 0.2s ease,
     background-color 0.2s ease;
+
+  &[aria-expanded="true"] {
+    left: calc(1rem - var(--close-optical-offset));
+  }
 
   @include hover {
     background-color: rgba($color-accent-coral, 0.08);
@@ -142,7 +147,7 @@
   width: 100%;
   max-height: calc(100dvh - 100%);
   overflow-y: auto;
-  padding: 1.5rem 1.5rem 2rem;
+  padding: 1.5rem 1rem 2rem;
   border-radius: 0 0 1.25rem 1.25rem;
   background-color: $color-white;
   box-shadow: 0 1rem 2rem rgba($color-text-body, 0.15);
@@ -242,6 +247,10 @@
 
   .iconButton {
     left: calc(2rem - var(--icon-optical-offset));
+
+    &[aria-expanded="true"] {
+      left: calc(2rem - var(--close-optical-offset));
+    }
   }
 
   .actions {
