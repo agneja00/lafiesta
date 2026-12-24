@@ -185,22 +185,29 @@
   padding: 0 0.5rem;
   border: 0;
   background: none;
-  color: $color-text-muted;
+  color: $color-text-body;
   font-family: $font-body;
   font-size: 0.875rem;
   line-height: 1.5;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 0.2rem;
   cursor: pointer;
+  transition: color 0.2s ease;
 
   @include hover {
     color: $color-text-heading;
+    text-decoration: underline;
   }
 
   &:focus-visible {
     outline: 0.125rem solid $color-accent-coral;
     outline-offset: 0.125rem;
+    text-decoration: underline;
   }
+}
+
+.legalLinkActive {
+  @include activeLink;
 }
 
 @media (min-width: $bp-tablet) {

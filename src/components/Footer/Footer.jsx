@@ -1,5 +1,5 @@
 import styles from "./Footer.module.scss";
-import { useParams, Link } from "react-router-dom";
+import { useParams, useLocation, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaPhoneAlt, FaInstagram, FaFacebookF } from "react-icons/fa";
 import { IoLocationSharp } from "react-icons/io5";
@@ -26,6 +26,7 @@ const LEGAL_LINKS = [
 
 const Footer = () => {
   const { lang } = useParams();
+  const { pathname } = useLocation();
   const { t } = useTranslation();
 
   return (
@@ -100,16 +101,21 @@ const Footer = () => {
       </div>
 
       <div className={styles.bottom}>
-        <p className={styles.bottomText}>
-          © 2026 La Fiesta. {t("footer.rights")} {t("footer.company")}
-        </p>
-
         <nav className={styles.legal} aria-label={t("footer.legalNav")}>
-          {LEGAL_LINKS.map((link) => (
-            <Link key={link.to} to={buildTo({ to: link.to }, lang)} className={styles.legalLink}>
-              {t(link.labelKey)}
-            </Link>
-          ))}
+          {LEGAL_LINKS.map((link) => {
+            const isActive = pathname === `/${lang}/${link.to}`;
+
+            return (
+              <Link
+                key={link.to}
+                to={buildTo({ to: link.to }, lang)}
+                className={`${styles.legalLink} ${isActive ? styles.legalLinkActive : ""}`}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {t(link.labelKey)}
+              </Link>
+            );
+          })}
 
           {HAS_TRACKING && (
             <button type="button" className={styles.legalLink} onClick={openCookieSettings}>
@@ -117,6 +123,10 @@ const Footer = () => {
             </button>
           )}
         </nav>
+
+        <p className={styles.bottomText}>
+          © 2026 La Fiesta. {t("footer.rights")} {t("footer.company")}
+        </p>
       </div>
     </footer>
   );
