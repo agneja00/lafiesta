@@ -204,6 +204,7 @@
   }
 
   .compact .card {
+    @include container;
     align-items: center;
     gap: 3rem;
     padding: 2.5rem 3.5rem;
