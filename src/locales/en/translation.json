@@ -594,12 +594,12 @@
     "cookies": {
       "title": "Cookie policy",
       "updated": "Updated 24 December 2026",
-      "intro": "Cookies are small files that a website saves in your browser. They help the website work, show how it is used and measure ad results.",
+      "intro": "Cookies are small files that a website saves in your browser. Browser storage (localStorage) works in a similar way – we use it to remember your language. They help the website work, show how it is used and measure ad results.",
       "sections": [
         {
           "title": "Cookies we use",
           "list": [
-            "Necessary – required for the website to work, for example to remember your cookie choice. Always on.",
+            "Necessary – required for the website to work, for example to remember your cookie choice and language. Always on.",
             "Analytics – Google Analytics cookies that help us understand how visitors use the website. Only with your consent.",
             "Marketing – Google Ads and Meta cookies that help measure ad results and show relevant ads. Only with your consent."
           ]
@@ -607,9 +607,16 @@
         {
           "title": "List of cookies",
           "table": {
-            "head": ["Cookie", "Provider", "Purpose", "Lifetime", "Category"],
+            "head": ["Name", "Provider", "Purpose", "Lifetime", "Category"],
             "rows": [
               ["cc_cookie", "La Fiesta", "Stores your cookie choice", "6 months", "Necessary"],
+              [
+                "lafiesta-lang",
+                "La Fiesta",
+                "Remembers your last chosen language (browser storage)",
+                "Until you delete it",
+                "Necessary"
+              ],
               ["_ga", "Google", "Distinguishes visitors for statistics", "2 years", "Analytics"],
               ["_ga_*", "Google", "Keeps the visit state", "2 years", "Analytics"],
               ["_gcl_au", "Google", "Measures Google Ads results", "3 months", "Marketing"],
@@ -635,7 +642,7 @@
         {
           "title": "How to change your choice",
           "paragraphs": [
-            "You can change or withdraw your consent at any time via “Cookie settings” at the bottom of the website or the button below. You can also delete cookies in your browser settings."
+            "You can change or withdraw your consent at any time via “Cookie settings” at the bottom of the website or the button below. You can also delete cookies and browser storage data in your browser settings."
           ],
           "settingsButton": true
         },

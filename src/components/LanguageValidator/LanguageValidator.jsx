@@ -1,7 +1,8 @@
 import { Navigate, Outlet, useParams } from "react-router-dom";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } from "../../constants/routes";
+import { SUPPORTED_LANGUAGES } from "../../constants/routes";
+import { getSavedLanguage, saveLanguage } from "../../utils/languageStorage";
 
 const LanguageValidator = () => {
   const { lang } = useParams();
@@ -12,6 +13,7 @@ const LanguageValidator = () => {
     if (!isSupported) return;
 
     document.documentElement.lang = lang;
+    saveLanguage(lang);
 
     if (i18n.language !== lang) {
       i18n.changeLanguage(lang);
@@ -19,7 +21,7 @@ const LanguageValidator = () => {
   }, [lang, isSupported, i18n]);
 
   if (!isSupported) {
-    return <Navigate to={`/${DEFAULT_LANGUAGE}`} replace />;
+    return <Navigate to={`/${getSavedLanguage()}`} replace />;
   }
 
   return <Outlet />;

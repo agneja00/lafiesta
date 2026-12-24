@@ -594,12 +594,12 @@
     "cookies": {
       "title": "Slapukų politika",
       "updated": "Atnaujinta 2026 m. gruodžio 24 d.",
-      "intro": "Slapukai – tai nedideli failai, kuriuos svetainė išsaugo jūsų naršyklėje. Jie padeda svetainei veikti, suprasti, kaip ja naudojamasi, ir matuoti reklamos rezultatus.",
+      "intro": "Slapukai – tai nedideli failai, kuriuos svetainė išsaugo jūsų naršyklėje. Panašiai veikia naršyklės saugykla (localStorage) – joje įsimename jūsų pasirinktą kalbą. Jie padeda svetainei veikti, suprasti, kaip ja naudojamasi, ir matuoti reklamos rezultatus.",
       "sections": [
         {
           "title": "Kokius slapukus naudojame",
           "list": [
-            "Būtini – reikalingi svetainės veikimui, pavyzdžiui, jūsų slapukų pasirinkimui išsaugoti. Jie veikia visada.",
+            "Būtini – reikalingi svetainės veikimui, pavyzdžiui, jūsų slapukų pasirinkimui ir kalbai įsiminti. Jie veikia visada.",
             "Analitika – Google Analytics slapukai, padedantys suprasti, kaip lankytojai naudojasi svetaine. Tik jums sutikus.",
             "Rinkodara – Google Ads ir Meta slapukai, padedantys matuoti reklamos rezultatus ir rodyti aktualią reklamą. Tik jums sutikus."
           ]
@@ -607,9 +607,16 @@
         {
           "title": "Slapukų sąrašas",
           "table": {
-            "head": ["Slapukas", "Teikėjas", "Paskirtis", "Galiojimas", "Kategorija"],
+            "head": ["Pavadinimas", "Teikėjas", "Paskirtis", "Galiojimas", "Kategorija"],
             "rows": [
               ["cc_cookie", "La Fiesta", "Išsaugo jūsų slapukų pasirinkimą", "6 mėn.", "Būtini"],
+              [
+                "lafiesta-lang",
+                "La Fiesta",
+                "Įsimena paskutinę pasirinktą kalbą (naršyklės saugykla)",
+                "Kol ištrinsite",
+                "Būtini"
+              ],
               ["_ga", "Google", "Atskiria lankytojus statistikai", "2 metai", "Analitika"],
               ["_ga_*", "Google", "Išsaugo apsilankymo būseną", "2 metai", "Analitika"],
               [
@@ -641,7 +648,7 @@
         {
           "title": "Kaip pakeisti pasirinkimą",
           "paragraphs": [
-            "Savo sutikimą galite bet kada pakeisti arba atšaukti paspaudę „Slapukų nustatymai“ svetainės apačioje arba žemiau esantį mygtuką. Slapukus taip pat galite ištrinti savo naršyklės nustatymuose."
+            "Savo sutikimą galite bet kada pakeisti arba atšaukti paspaudę „Slapukų nustatymai“ svetainės apačioje arba žemiau esantį mygtuką. Slapukus ir naršyklės saugyklos duomenis taip pat galite ištrinti savo naršyklės nustatymuose."
           ],
           "settingsButton": true
         },
