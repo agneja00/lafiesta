@@ -47,6 +47,11 @@ $reveal-duration: 0.6s;
   }
 }
 
+.instant,
+.instant > * {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .stagger > * {

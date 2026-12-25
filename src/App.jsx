@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { ROUTES } from "./constants/routes";
 import RootLayout from "./components/layout/RootLayout";
 import HomePage from "./components/pages/HomePage/HomePage";
@@ -7,6 +8,7 @@ import LegalPage from "./components/pages/LegalPage/LegalPage";
 import ErrorPage from "./components/pages/ErrorPage/ErrorPage";
 import LanguageValidator from "./components/LanguageValidator/LanguageValidator";
 import { getSavedLanguage } from "./utils/languageStorage";
+import { endInstantReveal } from "./utils/prerender";
 import { RouterProvider, createBrowserRouter, Navigate } from "react-router-dom";
 
 const RootRedirect = () => <Navigate to={`/${getSavedLanguage()}`} replace />;
@@ -44,6 +46,10 @@ const router = createBrowserRouter([
 ]);
 
 const App = () => {
+  useEffect(() => {
+    endInstantReveal();
+  }, []);
+
   return <RouterProvider router={router} />;
 };
 
