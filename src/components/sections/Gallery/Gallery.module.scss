@@ -64,7 +64,7 @@
   overflow: hidden;
   border: 0;
   border-radius: $radius-card;
-  background: none;
+  background-color: $color-bg-section-alt;
   transition: transform 0.15s ease;
 
   img {
