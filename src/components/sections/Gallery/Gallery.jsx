@@ -80,7 +80,9 @@ const Gallery = () => {
       <section className={styles.section} aria-label={t("gallery.title")}>
         <div className={styles.container}>
           <Reveal>
-            <SectionTitle subtitle={t("gallery.subtitle")}>{t("gallery.title")}</SectionTitle>
+            <SectionTitle as="h1" subtitle={t("gallery.subtitle")}>
+              {t("gallery.title")}
+            </SectionTitle>
           </Reveal>
         </div>
 
