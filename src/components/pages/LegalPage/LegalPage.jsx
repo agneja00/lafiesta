@@ -1,10 +1,18 @@
 import styles from "./LegalPage.module.scss";
-import { Fragment, useEffect } from "react";
+import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import SectionTitle from "@/components/SectionTitle/SectionTitle";
 import Button from "@/components/Button/Button";
+import Seo from "@/components/Seo/Seo";
 import { HAS_TRACKING } from "@/constants/analytics";
+import { ROUTES } from "@/constants/routes";
 import { openCookieSettings } from "@/utils/consent";
+
+const PAGE_PATHS = {
+  privacy: ROUTES.PRIVACY,
+  cookies: ROUTES.COOKIES,
+  delivery: ROUTES.DELIVERY,
+};
 
 const renderItem = (item) => {
   if (typeof item === "string") return item;
@@ -28,15 +36,6 @@ const getItemKey = (item) => (typeof item === "string" ? item : item.href);
 const LegalPage = ({ pageKey }) => {
   const { t } = useTranslation();
   const page = t(`legal.${pageKey}`, { returnObjects: true });
-
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = `${page.title} | La Fiesta`;
-
-    return () => {
-      document.title = previousTitle;
-    };
-  }, [page.title]);
 
   const renderPart = (section, partKey) => {
     switch (partKey) {
@@ -107,6 +106,12 @@ const LegalPage = ({ pageKey }) => {
 
   return (
     <section className={styles.section}>
+      <Seo
+        title={`${page.title} | La Fiesta`}
+        description={page.intro}
+        path={PAGE_PATHS[pageKey]}
+      />
+
       <div className={styles.container}>
         <SectionTitle as="h1" subtitle={page.updated}>
           {page.title}

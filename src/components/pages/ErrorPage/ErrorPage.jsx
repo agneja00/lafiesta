@@ -4,6 +4,7 @@ import { Link, isRouteErrorResponse, useLocation, useRouteError } from "react-ro
 import { useTranslation } from "react-i18next";
 import { IoHomeOutline, IoImagesOutline, IoRefreshOutline } from "react-icons/io5";
 import Button from "@/components/Button/Button";
+import Seo from "@/components/Seo/Seo";
 import { LOGO_URL } from "@/constants/media";
 import { PHONE_NUMBER, PHONE_HREF } from "@/constants/contact";
 import { ROUTES, SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } from "@/constants/routes";
@@ -26,20 +27,8 @@ const ErrorPage = ({ inLayout = false }) => {
   const homeTo = buildTo({ to: ROUTES.HOME }, lang);
 
   useEffect(() => {
-    const previousTitle = document.title;
-    const robots = document.createElement("meta");
-
-    robots.name = "robots";
-    robots.content = "noindex";
-    document.head.appendChild(robots);
     document.documentElement.lang = lang;
-    document.title = t(`errorPage.${type}.metaTitle`);
-
-    return () => {
-      robots.remove();
-      document.title = previousTitle;
-    };
-  }, [lang, type, t]);
+  }, [lang]);
 
   const content = (
     <div className={styles.content}>
@@ -92,12 +81,28 @@ const ErrorPage = ({ inLayout = false }) => {
     </div>
   );
 
+  const seo = (
+    <Seo
+      lang={lang}
+      title={t(`errorPage.${type}.metaTitle`)}
+      description={t(`errorPage.${type}.text`)}
+      noindex
+    />
+  );
+
   if (inLayout) {
-    return <section className={styles.section}>{content}</section>;
+    return (
+      <section className={styles.section}>
+        {seo}
+        {content}
+      </section>
+    );
   }
 
   return (
     <div className={styles.page}>
+      {seo}
+
       <Link to={homeTo} className={styles.logoLink} aria-label="La Fiesta">
         <img src={LOGO_URL} alt="" className={styles.logo} width="88" height="111" />
       </Link>
