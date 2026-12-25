@@ -15,6 +15,15 @@
   }
 }
 
+.mapLoading {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  @include flexRowCenter;
+  background-color: $color-bg-lavender;
+  pointer-events: none;
+}
+
 .mapPlaceholder {
   position: absolute;
   inset: 0;

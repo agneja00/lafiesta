@@ -9,11 +9,13 @@ import { GOOGLE_MAPS_EMBED_SRC, GOOGLE_MAPS_URL, WAZE_URL } from "@/constants/co
 import ContactCard from "@/components/ContactCard/ContactCard";
 import ContactActions from "@/components/ContactActions/ContactActions";
 import Button from "@/components/Button/Button";
+import Spinner from "@/components/Spinner/Spinner";
 import mapPlaceholder from "@/assets/illustrations/map-placeholder.svg";
 
 const Contacts = () => {
   const { t } = useTranslation();
   const [isMapShown, setIsMapShown] = useState(false);
+  const [isMapLoaded, setIsMapLoaded] = useState(false);
 
   return (
     <ContactCard
@@ -26,11 +28,20 @@ const Contacts = () => {
     >
       <div className={styles.mapFrame}>
         {isMapShown ? (
-          <iframe
-            src={GOOGLE_MAPS_EMBED_SRC}
-            title={t("contacts.mapTitle")}
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+          <>
+            {!isMapLoaded && (
+              <div className={styles.mapLoading}>
+                <Spinner />
+              </div>
+            )}
+
+            <iframe
+              src={GOOGLE_MAPS_EMBED_SRC}
+              title={t("contacts.mapTitle")}
+              referrerPolicy="no-referrer-when-downgrade"
+              onLoad={() => setIsMapLoaded(true)}
+            />
+          </>
         ) : (
           <div className={styles.mapPlaceholder}>
             <img src={mapPlaceholder} alt="" className={styles.mapBackground} />
