@@ -5,11 +5,13 @@ import { useParams } from "react-router-dom";
 import { FaXmark, FaChevronLeft, FaChevronRight } from "react-icons/fa6";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import ContactActions from "@/components/ContactActions/ContactActions";
+import Spinner from "@/components/Spinner/Spinner";
 import { getPhotoUrl } from "@/hooks/usePhotoDeepLink";
 import { getCloudinaryUrl, getCloudinarySrcSet } from "@/utils/cloudinary";
 
 const IMAGE_WIDTHS = [800, 1200, 1600, 2400];
 const IMAGE_SIZES = "(min-width: 64rem) 70rem, 90vw";
+const PREVIEW_WIDTH = 380;
 const SWIPE_THRESHOLD = 50;
 const TAP_MOVE_LIMIT = 10;
 const DOUBLE_TAP_DELAY = 350;
@@ -39,6 +41,7 @@ const Lightbox = ({ images, selectedIndex, onNavigate, onClose, withContacts = t
   const lastTap = useRef(null);
   const lastTouchToggle = useRef(0);
   const [isZoomed, setIsZoomed] = useState(false);
+  const [imageState, setImageState] = useState({ id: null, loaded: false, fallback: false });
   const total = images.length;
 
   const isOpen = selectedIndex !== null;
@@ -112,11 +115,32 @@ const Lightbox = ({ images, selectedIndex, onNavigate, onClose, withContacts = t
 
     [nextIndex, prevIndex].forEach((index) => {
       const preloadImg = new Image();
+      preloadImg.sizes = IMAGE_SIZES;
+      preloadImg.srcset = getCloudinarySrcSet(images[index].src, IMAGE_WIDTHS);
       preloadImg.src = getCloudinaryUrl(images[index].src, { width: IMAGE_WIDTHS[1] });
     });
   }, [isOpen, selectedIndex, total, images]);
 
   if (!isOpen) return null;
+
+  const currentImage =
+    imageState.id === selectedImage.id
+      ? imageState
+      : { id: selectedImage.id, loaded: false, fallback: false };
+
+  const previewSrc = getCloudinaryUrl(selectedImage.src, { width: PREVIEW_WIDTH });
+
+  const handleImageLoad = () => {
+    setImageState({ ...currentImage, loaded: true });
+  };
+
+  const handleImageError = () => {
+    setImageState(
+      currentImage.fallback
+        ? { ...currentImage, loaded: true }
+        : { ...currentImage, loaded: false, fallback: true }
+    );
+  };
 
   const getRenderedScale = () => {
     const content = zoomAreaRef.current?.querySelector(`.${styles.zoomContent}`);
@@ -302,6 +326,13 @@ const Lightbox = ({ images, selectedIndex, onNavigate, onClose, withContacts = t
 
   const hasFooter = withContacts || selectedImage.caption;
 
+  const imageClasses = [
+    isZoomed ? styles.imageZoomed : styles.image,
+    !currentImage.loaded && styles.imageLoading,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <div
       className={styles.lightbox}
@@ -364,6 +395,13 @@ const Lightbox = ({ images, selectedIndex, onNavigate, onClose, withContacts = t
           onClick={handleAreaClick}
           onWheel={() => syncZoomed(50)}
         >
+          {!currentImage.loaded && (
+            <>
+              <img key={selectedImage.id} className={styles.preview} src={previewSrc} alt="" />
+              <Spinner tone="light" className={styles.loader} />
+            </>
+          )}
+
           <TransformWrapper
             key={selectedImage.id}
             onInit={handleInit}
@@ -378,14 +416,24 @@ const Lightbox = ({ images, selectedIndex, onNavigate, onClose, withContacts = t
             <TransformComponent wrapperClass={styles.zoomWrapper} contentClass={styles.zoomContent}>
               <img
                 ref={imageRef}
-                className={isZoomed ? styles.imageZoomed : styles.image}
-                src={getCloudinaryUrl(selectedImage.src, { width: IMAGE_WIDTHS[1] })}
-                srcSet={getCloudinarySrcSet(selectedImage.src, IMAGE_WIDTHS)}
-                sizes={IMAGE_SIZES}
+                className={imageClasses}
+                src={
+                  currentImage.fallback
+                    ? previewSrc
+                    : getCloudinaryUrl(selectedImage.src, { width: IMAGE_WIDTHS[1] })
+                }
+                srcSet={
+                  currentImage.fallback
+                    ? undefined
+                    : getCloudinarySrcSet(selectedImage.src, IMAGE_WIDTHS)
+                }
+                sizes={currentImage.fallback ? undefined : IMAGE_SIZES}
                 alt={t(selectedImage.altKey)}
                 decoding="async"
                 fetchPriority="high"
                 draggable={false}
+                onLoad={handleImageLoad}
+                onError={handleImageError}
               />
             </TransformComponent>
           </TransformWrapper>

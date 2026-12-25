@@ -33,10 +33,31 @@
 }
 
 .zoomArea {
+  position: relative;
   width: 100%;
   height: 100%;
   min-height: 0;
   touch-action: none;
+}
+
+.preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: blur(1rem);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  margin: -1.25rem 0 0 -1.25rem;
+  pointer-events: none;
 }
 
 .zoomWrapper {
@@ -62,7 +83,7 @@
   max-height: 100%;
   object-fit: contain;
   border-radius: $radius-card;
-  animation: fadeIn 0.2s ease;
+  transition: opacity 0.25s ease;
   user-select: none;
   -webkit-user-select: none;
   -webkit-user-drag: none;
@@ -81,6 +102,10 @@
   }
 }
 
+.imageLoading {
+  opacity: 0;
+}
+
 .cta {
   @include flexColumn;
   gap: 0.75rem;
@@ -97,16 +122,6 @@
   font-size: 0.875rem;
   line-height: 1.4;
   text-align: center;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
 }
 
 .closeButton {
@@ -227,7 +242,7 @@
 @media (prefers-reduced-motion: reduce) {
   .image,
   .imageZoomed {
-    animation: none;
+    transition: none;
   }
 
   .closeButton,
