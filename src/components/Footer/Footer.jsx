@@ -44,7 +44,7 @@ const Footer = () => {
           <p className={styles.tagline}>{t("footer.tagline")}</p>
         </div>
 
-        <nav aria-label="Footer navigation">
+        <nav aria-label={t("footer.nav")}>
           <NavigationLinks variant="footer" />
         </nav>
 

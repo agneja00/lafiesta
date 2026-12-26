@@ -25,7 +25,7 @@ const HeaderDesktop = () => {
 
   return (
     <header ref={headerRef} className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}>
-      <nav className={styles.nav} aria-label="Main navigation">
+      <nav className={styles.nav} aria-label={t("header.mainNav")}>
         <NavigationLinks links={leftLinks} variant="desktopLeft" />
 
         <Link
