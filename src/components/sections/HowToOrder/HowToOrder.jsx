@@ -22,7 +22,7 @@ const HowToOrder = () => {
           <SectionTitle>{t("orderSteps.title")}</SectionTitle>
         </Reveal>
 
-        <CardList items={ORDER_STEPS} variant="step" />
+        <CardList items={ORDER_STEPS} variant="step" as="ol" />
 
         <Reveal className={styles.urgent}>
           <img
