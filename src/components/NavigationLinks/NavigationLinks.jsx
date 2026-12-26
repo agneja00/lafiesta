@@ -33,6 +33,11 @@ const NavigationLinks = ({
     return isLinkActive(link, location, lang);
   };
 
+  const getAriaCurrent = (link, active) => {
+    if (!active) return undefined;
+    return link.hash ? "location" : "page";
+  };
+
   return (
     <ul className={styles[variant]}>
       {links.map((link) => {
@@ -45,7 +50,7 @@ const NavigationLinks = ({
               to={buildTo(link, lang)}
               className={`${styles.link} ${active ? styles.active : ""}`}
               onClick={onLinkClick}
-              aria-current={active ? "page" : undefined}
+              aria-current={getAriaCurrent(link, active)}
             >
               {showIcons && Icon && <Icon className={styles.icon} aria-hidden="true" />}
 
