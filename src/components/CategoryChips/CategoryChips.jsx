@@ -49,20 +49,21 @@ const CategoryChips = ({ items, ariaLabel }) => {
 
   return (
     <nav className={styles.bar} aria-label={ariaLabel}>
-      <div ref={rowRef} className={styles.chips}>
+      <ul ref={rowRef} className={styles.chips}>
         {items.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            data-id={item.id}
-            className={`${styles.chip} ${activeId === item.id ? styles.chipActive : ""}`}
-            onClick={() => scrollToBlock(item.id)}
-            aria-current={activeId === item.id ? "true" : undefined}
-          >
-            {item.label}
-          </button>
+          <li key={item.id}>
+            <button
+              type="button"
+              data-id={item.id}
+              className={`${styles.chip} ${activeId === item.id ? styles.chipActive : ""}`}
+              onClick={() => scrollToBlock(item.id)}
+              aria-current={activeId === item.id ? "true" : undefined}
+            >
+              {item.label}
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
     </nav>
   );
 };
