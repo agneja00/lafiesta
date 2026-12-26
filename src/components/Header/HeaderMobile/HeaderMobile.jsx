@@ -2,11 +2,12 @@ import styles from "./HeaderMobile.module.scss";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { FaBars, FaTimes, FaInstagram, FaFacebookF, FaPhoneAlt } from "react-icons/fa";
+import { FaBars, FaTimes, FaPhoneAlt } from "react-icons/fa";
 import { LOGO_URL } from "@/constants/media";
-import { INSTAGRAM_URL, FACEBOOK_URL, PHONE_HREF } from "@/constants/contact";
+import { PHONE_HREF } from "@/constants/contact";
 import ContactActions from "@/components/ContactActions/ContactActions";
 import LanguageDropdown from "@/components/LanguageDropdown/LanguageDropdown";
+import SocialLinks from "@/components/SocialLinks/SocialLinks";
 import NavigationLinks from "../../NavigationLinks/NavigationLinks";
 import useScrolled from "@/hooks/useScrolled";
 import useHeaderHeight from "@/hooks/useHeaderHeight";
@@ -110,29 +111,7 @@ const HeaderMobile = () => {
 
               <ContactActions variant="menu" />
 
-              <div className={styles.socials}>
-                <span className={styles.socialsLabel}>{t("menu.followUs")}</span>
-
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={styles.socialIcon}
-                  aria-label="Instagram"
-                >
-                  <FaInstagram aria-hidden="true" />
-                </a>
-
-                <a
-                  href={FACEBOOK_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`${styles.socialIcon} ${styles.socialIconFacebook}`}
-                  aria-label="Facebook"
-                >
-                  <FaFacebookF aria-hidden="true" />
-                </a>
-              </div>
+              <SocialLinks variant="menu" className={styles.socials} />
             </div>
           </div>
         </>

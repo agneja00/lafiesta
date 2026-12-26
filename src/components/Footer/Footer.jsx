@@ -1,22 +1,17 @@
 import styles from "./Footer.module.scss";
 import { useParams, useLocation, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { FaPhoneAlt, FaInstagram, FaFacebookF } from "react-icons/fa";
+import { FaPhoneAlt } from "react-icons/fa";
 import { IoLocationSharp } from "react-icons/io5";
 import { FaClock } from "react-icons/fa6";
 import { LOGO_URL } from "@/constants/media";
-import {
-  PHONE_NUMBER,
-  PHONE_HREF,
-  INSTAGRAM_URL,
-  FACEBOOK_URL,
-  WORKING_TIME,
-} from "@/constants/contact";
+import { PHONE_NUMBER, PHONE_HREF, WORKING_TIME } from "@/constants/contact";
 import { HAS_TRACKING } from "@/constants/analytics";
 import { ROUTES } from "@/constants/routes";
 import { buildTo } from "@/utils/navigation";
 import { openCookieSettings } from "@/utils/consent";
 import NavigationLinks from "../NavigationLinks/NavigationLinks";
+import SocialLinks from "@/components/SocialLinks/SocialLinks";
 
 const LEGAL_LINKS = [
   { to: ROUTES.PRIVACY, labelKey: "legal.privacy.title" },
@@ -54,29 +49,7 @@ const Footer = () => {
             <span>{PHONE_NUMBER}</span>
           </a>
 
-          <div className={styles.socials}>
-            <span className={styles.socialsLabel}>{t("menu.followUs")}</span>
-
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noreferrer"
-              className={styles.socialIcon}
-              aria-label="Instagram"
-            >
-              <FaInstagram aria-hidden="true" />
-            </a>
-
-            <a
-              href={FACEBOOK_URL}
-              target="_blank"
-              rel="noreferrer"
-              className={`${styles.socialIcon} ${styles.socialIconFacebook}`}
-              aria-label="Facebook"
-            >
-              <FaFacebookF aria-hidden="true" />
-            </a>
-          </div>
+          <SocialLinks variant="footer" />
         </div>
 
         <div className={styles.visit}>

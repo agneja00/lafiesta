@@ -168,53 +168,9 @@
 }
 
 .socials {
-  @include flexRowCenter;
-  gap: 0.75rem;
   margin-top: 1.5rem;
   padding-top: 1.25rem;
   border-top: 0.0625rem solid $color-border-light;
-}
-
-.socialsLabel {
-  color: $color-text-muted;
-  font-size: 0.875rem;
-}
-
-.socialIcon {
-  @include flexRowCenter;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background-color: rgba($color-accent-coral, 0.1);
-  color: $color-accent-coral;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-
-  svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-
-  @include hover {
-    background-color: $color-accent-coral;
-    color: $color-white;
-  }
-
-  &:active {
-    background-color: $color-accent-coral;
-    color: $color-white;
-  }
-
-  &:focus-visible {
-    outline: 0.125rem solid $color-accent-coral;
-    outline-offset: 0.125rem;
-  }
-}
-
-.socialIconFacebook svg {
-  width: 1.05rem;
-  height: 1.05rem;
 }
 
 @keyframes backdropIn {
