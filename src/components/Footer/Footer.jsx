@@ -84,7 +84,7 @@ const Footer = () => {
             ♡
           </span>
 
-          <h3 className={styles.visitTitle}>{t("footer.visit.title")}</h3>
+          <h2 className={styles.visitTitle}>{t("footer.visit.title")}</h2>
 
           <p className={styles.visitLine}>
             <IoLocationSharp aria-hidden="true" />
@@ -101,27 +101,32 @@ const Footer = () => {
       </div>
 
       <div className={styles.bottom}>
-        <nav className={styles.legal} aria-label={t("footer.legalNav")}>
-          {LEGAL_LINKS.map((link) => {
-            const isActive = pathname === `/${lang}/${link.to}`;
+        <nav aria-label={t("footer.legalNav")}>
+          <ul className={styles.legal}>
+            {LEGAL_LINKS.map((link) => {
+              const isActive = pathname === `/${lang}/${link.to}`;
 
-            return (
-              <Link
-                key={link.to}
-                to={buildTo({ to: link.to }, lang)}
-                className={`${styles.legalLink} ${isActive ? styles.legalLinkActive : ""}`}
-                aria-current={isActive ? "page" : undefined}
-              >
-                {t(link.labelKey)}
-              </Link>
-            );
-          })}
+              return (
+                <li key={link.to}>
+                  <Link
+                    to={buildTo({ to: link.to }, lang)}
+                    className={`${styles.legalLink} ${isActive ? styles.legalLinkActive : ""}`}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {t(link.labelKey)}
+                  </Link>
+                </li>
+              );
+            })}
 
-          {HAS_TRACKING && (
-            <button type="button" className={styles.legalLink} onClick={openCookieSettings}>
-              {t("cookies.footerLink")}
-            </button>
-          )}
+            {HAS_TRACKING && (
+              <li>
+                <button type="button" className={styles.legalLink} onClick={openCookieSettings}>
+                  {t("cookies.footerLink")}
+                </button>
+              </li>
+            )}
+          </ul>
         </nav>
 
         <p className={styles.bottomText}>
