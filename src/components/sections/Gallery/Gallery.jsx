@@ -12,6 +12,7 @@ import Reveal from "@/components/Reveal/Reveal";
 
 const THUMB_WIDTHS = [260, 380, 500];
 const THUMB_SIZES = "(min-width: 64rem) 220px, (min-width: 48rem) 28vw, 45vw";
+const TITLE_ID = "gallery-title";
 
 const CHIP_KEYS = {
   funeral: "gallery.chips.funeral",
@@ -29,7 +30,7 @@ const GalleryBlocks = memo(function GalleryBlocks({ onOpen }) {
         <span className={styles.count}>{block.images.length}</span>
       </Reveal>
 
-      <Reveal as="ul" variant="stagger" className={styles.gallery}>
+      <Reveal as="ul" role="list" variant="stagger" className={styles.gallery}>
         {block.images.map((image) => (
           <li key={image.id}>
             <button
@@ -78,10 +79,10 @@ const Gallery = () => {
 
   return (
     <>
-      <section className={styles.section} aria-label={t("gallery.title")}>
+      <section className={styles.section} aria-labelledby={TITLE_ID}>
         <div className={styles.container}>
           <Reveal>
-            <SectionTitle as="h1" subtitle={t("gallery.subtitle")}>
+            <SectionTitle as="h1" id={TITLE_ID} subtitle={t("gallery.subtitle")}>
               {t("gallery.title")}
             </SectionTitle>
           </Reveal>

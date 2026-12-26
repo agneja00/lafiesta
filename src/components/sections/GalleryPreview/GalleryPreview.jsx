@@ -14,6 +14,7 @@ import Reveal from "@/components/Reveal/Reveal";
 
 const THUMB_WIDTHS = [300, 450, 600];
 const THUMB_SIZES = "(min-width: 64rem) 280px, (min-width: 48rem) 33vw, 45vw";
+const TITLE_ID = "gallery-preview-title";
 
 const GalleryPreview = () => {
   const { t } = useTranslation();
@@ -22,13 +23,15 @@ const GalleryPreview = () => {
 
   return (
     <>
-      <section id="galerija" className={styles.section} aria-labelledby="gallery-preview-title">
+      <section id="galerija" className={styles.section} aria-labelledby={TITLE_ID}>
         <div className={styles.container}>
           <Reveal>
-            <SectionTitle subtitle={t("gallery.subtitle")}>{t("gallery.title")}</SectionTitle>
+            <SectionTitle id={TITLE_ID} subtitle={t("gallery.subtitle")}>
+              {t("gallery.title")}
+            </SectionTitle>
           </Reveal>
 
-          <Reveal as="ul" variant="stagger" className={styles.gallery}>
+          <Reveal as="ul" role="list" variant="stagger" className={styles.gallery}>
             {GALLERY_PREVIEW_IMAGES.map((image, index) => (
               <li key={image.id}>
                 <button
