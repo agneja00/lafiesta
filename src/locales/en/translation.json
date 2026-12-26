@@ -18,10 +18,12 @@
   "common": {
     "close": "Close",
     "previous": "Previous photo",
-    "next": "Next photo"
+    "next": "Next photo",
+    "skipToContent": "Skip to content"
   },
   "header": {
-    "language": "Language"
+    "language": "Language",
+    "mainNav": "Main navigation"
   },
   "links": {
     "home": "Home",
@@ -33,6 +35,8 @@
   },
 
   "menu": {
+    "open": "Open menu",
+    "close": "Close menu",
     "writeUs": "Write to us",
     "followUs": "Follow us:"
   },
@@ -446,6 +450,7 @@
     },
     "rights": "All rights reserved.",
     "company": "MB Moderium, company code 307108056.",
+    "nav": "Footer navigation",
     "legalNav": "Legal information"
   },
 

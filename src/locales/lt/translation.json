@@ -18,10 +18,12 @@
   "common": {
     "close": "Uždaryti",
     "previous": "Ankstesnė nuotrauka",
-    "next": "Kita nuotrauka"
+    "next": "Kita nuotrauka",
+    "skipToContent": "Pereiti prie turinio"
   },
   "header": {
-    "language": "Kalba"
+    "language": "Kalba",
+    "mainNav": "Pagrindinė navigacija"
   },
   "links": {
     "home": "Pradžia",
@@ -33,6 +35,8 @@
   },
 
   "menu": {
+    "open": "Atidaryti meniu",
+    "close": "Uždaryti meniu",
     "writeUs": "Parašykite mums",
     "followUs": "Sekite mus:"
   },
@@ -446,6 +450,7 @@
     },
     "rights": "Visos teisės apsaugotos.",
     "company": "MB Moderium, į. k. 307108056.",
+    "nav": "Poraštės navigacija",
     "legalNav": "Teisinė informacija"
   },
 
