@@ -220,7 +220,7 @@ const Hero = () => {
                 .join(" ");
 
               return (
-                <article
+                <div
                   key={item.id}
                   className={cardClasses}
                   style={{
@@ -262,7 +262,7 @@ const Hero = () => {
                       <FaArrowRight />
                     </span>
                   </Link>
-                </article>
+                </div>
               );
             })}
           </div>
