@@ -49,6 +49,12 @@
     "viewAll": "view in gallery",
     "prev": "Previous category",
     "next": "Next category",
+    "pause": "Pause slideshow",
+    "play": "Play slideshow",
+    "carousel": "carousel",
+    "carouselLabel": "Work categories",
+    "slide": "slide",
+    "slideOf": "{{current}} of {{total}}",
     "categories": {
       "bouquets": "Bouquets",
       "compositions": "Arrangements",

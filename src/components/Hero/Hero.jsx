@@ -8,6 +8,8 @@ import {
   FaChevronRight,
   FaImages,
   FaInstagram,
+  FaPause,
+  FaPlay,
 } from "react-icons/fa6";
 import { HERO_CATEGORIES } from "@/constants/heroCategories";
 import { INSTAGRAM_URL } from "@/constants/contact";
@@ -47,13 +49,23 @@ const Hero = () => {
   const [enteringIndex, setEnteringIndex] = useState(null);
   const [isResting, setIsResting] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
   const [isInView, setIsInView] = useState(true);
+  const [isPageVisible, setIsPageVisible] = useState(true);
   const [reduceMotion] = useState(getReducedMotion);
+  const [isPaused, setIsPaused] = useState(getReducedMotion);
 
   const stack = Array.from({ length: VISIBLE_CARDS }, (_, position) =>
     wrapIndex(activeIndex + position)
   );
   const backdropIndexes = [wrapIndex(activeIndex - 1), activeIndex, wrapIndex(activeIndex + 1)];
+
+  const getSlideOf = (index) => t("hero.slideOf", { current: index + 1, total: TOTAL });
+
+  const announcement =
+    (isPaused || isResting) && leavingIndex === null
+      ? `${t(HERO_CATEGORIES[activeIndex].labelKey)}, ${getSlideOf(activeIndex)}`
+      : "";
 
   const schedule = (callback, delay) => {
     clearTimeout(timerRef.current);
@@ -103,6 +115,34 @@ const Hero = () => {
     goPrev();
   };
 
+  const togglePause = () => {
+    if (!isPaused) {
+      setIsPaused(true);
+      return;
+    }
+
+    setIsPaused(false);
+    setIsResting(false);
+    setIsHovered(false);
+    setIsKeyboardFocused(false);
+  };
+
+  const handlePointerEnter = (event) => {
+    if (event.pointerType === "mouse") setIsHovered(true);
+  };
+
+  const handlePointerLeave = (event) => {
+    if (event.pointerType === "mouse") setIsHovered(false);
+  };
+
+  const handleFocus = (event) => {
+    if (event.target.matches(":focus-visible")) setIsKeyboardFocused(true);
+  };
+
+  const handleBlur = (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setIsKeyboardFocused(false);
+  };
+
   const handleTouchStart = (event) => {
     touchStartX.current = event.touches[0].clientX;
   };
@@ -133,7 +173,23 @@ const Hero = () => {
   }, []);
 
   useEffect(() => {
-    if (reduceMotion || isHovered || !isInView || leavingIndex !== null) return;
+    const handleVisibilityChange = () => setIsPageVisible(!document.hidden);
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
+  }, []);
+
+  useEffect(() => {
+    if (
+      isPaused ||
+      isHovered ||
+      isKeyboardFocused ||
+      !isInView ||
+      !isPageVisible ||
+      leavingIndex !== null
+    ) {
+      return;
+    }
 
     const delay = isResting
       ? RESUME_AFTER_MS
@@ -148,7 +204,16 @@ const Hero = () => {
     }, delay);
 
     return () => clearTimeout(id);
-  }, [goNext, isResting, reduceMotion, isHovered, isInView, leavingIndex]);
+  }, [
+    goNext,
+    isResting,
+    isPaused,
+    isHovered,
+    isKeyboardFocused,
+    isInView,
+    isPageVisible,
+    leavingIndex,
+  ]);
 
   return (
     <section ref={heroRef} className={styles.hero}>
@@ -202,8 +267,13 @@ const Hero = () => {
 
         <div
           className={styles.showcase}
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
+          role="region"
+          aria-roledescription={t("hero.carousel")}
+          aria-label={t("hero.carouselLabel")}
+          onPointerEnter={handlePointerEnter}
+          onPointerLeave={handlePointerLeave}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
         >
           <div className={styles.deck} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
             {stack.map((index, position) => {
@@ -227,7 +297,10 @@ const Hero = () => {
                     "--position": position,
                     "--rotate": `${ROTATIONS[index % ROTATIONS.length]}deg`,
                   }}
-                  aria-hidden={!isTop}
+                  inert={!isTop}
+                  role={isTop ? "group" : undefined}
+                  aria-roledescription={isTop ? t("hero.slide") : undefined}
+                  aria-label={isTop ? getSlideOf(index) : undefined}
                   onClick={isTop ? handleNext : undefined}
                 >
                   <div className={styles.photos}>
@@ -241,7 +314,7 @@ const Hero = () => {
                           src={getCloudinaryUrl(image.src, { width: PHOTO_WIDTHS[1] })}
                           srcSet={getCloudinarySrcSet(image.src, PHOTO_WIDTHS)}
                           sizes={PHOTO_SIZES}
-                          alt={isTop ? t(image.altKey) : ""}
+                          alt={t(image.altKey)}
                           fetchPriority={index === 0 && imageIndex === 0 ? "high" : "auto"}
                           decoding="async"
                           draggable="false"
@@ -253,7 +326,6 @@ const Hero = () => {
                   <Link
                     to={buildTo({ to: ROUTES.GALLERY, hash: `#${item.galleryId}` }, lang)}
                     className={styles.caption}
-                    tabIndex={isTop ? 0 : -1}
                     aria-label={`${label} – ${t("hero.viewAll")}`}
                     onClick={(event) => event.stopPropagation()}
                   >
@@ -271,11 +343,28 @@ const Hero = () => {
             <button
               type="button"
               className={styles.control}
+              onClick={togglePause}
+              aria-label={t(isPaused ? "hero.play" : "hero.pause")}
+            >
+              {isPaused ? (
+                <FaPlay className={styles.playIcon} aria-hidden="true" />
+              ) : (
+                <FaPause aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              className={styles.control}
               onClick={handlePrev}
               aria-label={t("hero.prev")}
             >
               <FaChevronLeft aria-hidden="true" />
             </button>
+
+            <span className={styles.counter} aria-hidden="true">
+              {activeIndex + 1} / {TOTAL}
+            </span>
 
             <div className={styles.dots}>
               {HERO_CATEGORIES.map((item, index) => (
@@ -299,6 +388,10 @@ const Hero = () => {
               <FaChevronRight aria-hidden="true" />
             </button>
           </div>
+
+          <p className={styles.srOnly} aria-live="polite" aria-atomic="true">
+            {announcement}
+          </p>
         </div>
       </div>
     </section>

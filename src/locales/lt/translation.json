@@ -49,6 +49,12 @@
     "viewAll": "žiūrėti galerijoje",
     "prev": "Ankstesnė kategorija",
     "next": "Kita kategorija",
+    "pause": "Sustabdyti automatinį perjungimą",
+    "play": "Įjungti automatinį perjungimą",
+    "carousel": "karuselė",
+    "carouselLabel": "Darbų kategorijos",
+    "slide": "skaidrė",
+    "slideOf": "{{current}} iš {{total}}",
     "categories": {
       "bouquets": "Puokštės",
       "compositions": "Kompozicijos",
