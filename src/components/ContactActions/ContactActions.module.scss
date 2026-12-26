@@ -1,6 +1,5 @@
 .wrapper {
   @include flexColumn;
-  gap: 0.5rem;
 }
 
 .actions {
@@ -17,6 +16,10 @@
     @media (hover: hover) {
       display: none;
     }
+  }
+
+  .link {
+    width: 100%;
   }
 }
 
@@ -38,8 +41,8 @@
   font-size: 0.8125rem;
   text-align: center;
 
-  &:empty {
-    display: none;
+  &:not(:empty) {
+    margin-top: 0.5rem;
   }
 }
 
@@ -61,6 +64,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     .item {
+      min-width: 0;
+    }
+
+    .link {
       min-width: 0;
       padding-inline: 0.75rem;
     }

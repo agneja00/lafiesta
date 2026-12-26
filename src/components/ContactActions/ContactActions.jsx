@@ -32,48 +32,56 @@ const ContactActions = ({ photoUrl, variant = "card" }) => {
 
   return (
     <div className={`${styles.wrapper} ${styles[variant]}`}>
-      <div className={styles.actions}>
-        <Button
-          as="a"
-          href={INSTAGRAM_DM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={copyPhotoLink}
-          variant="primary"
-          icon={FaInstagram}
-          className={styles.item}
-        >
-          {t("galleryContactCta.instagram")}
-        </Button>
+      <ul role="list" className={styles.actions}>
+        <li className={styles.item}>
+          <Button
+            as="a"
+            href={INSTAGRAM_DM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={copyPhotoLink}
+            variant="primary"
+            icon={FaInstagram}
+            className={styles.link}
+          >
+            {t("galleryContactCta.instagram")}
+          </Button>
+        </li>
 
-        <Button
-          as="a"
-          href={FACEBOOK_DM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={copyPhotoLink}
-          variant="primary"
-          icon={FaFacebookMessenger}
-          className={styles.item}
-        >
-          {t("galleryContactCta.messenger")}
-        </Button>
+        <li className={styles.item}>
+          <Button
+            as="a"
+            href={FACEBOOK_DM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={copyPhotoLink}
+            variant="primary"
+            icon={FaFacebookMessenger}
+            className={styles.link}
+          >
+            {t("galleryContactCta.messenger")}
+          </Button>
+        </li>
 
-        <Button
-          as="a"
-          href={getSmsHref(smsBody)}
-          variant="outline"
-          icon={FaCommentSms}
-          className={`${styles.item} ${styles.smsOnly}`}
-        >
-          {t("galleryContactCta.sms")}
-        </Button>
+        <li className={`${styles.item} ${styles.smsOnly}`}>
+          <Button
+            as="a"
+            href={getSmsHref(smsBody)}
+            variant="outline"
+            icon={FaCommentSms}
+            className={styles.link}
+          >
+            {t("galleryContactCta.sms")}
+          </Button>
+        </li>
 
-        <Button as="a" href={PHONE_HREF} variant="outline" icon={FaPhone} className={styles.item}>
-          <span className={styles.touchLabel}>{t("galleryContactCta.call")}</span>
-          <span className={styles.desktopLabel}>{PHONE_NUMBER}</span>
-        </Button>
-      </div>
+        <li className={styles.item}>
+          <Button as="a" href={PHONE_HREF} variant="outline" icon={FaPhone} className={styles.link}>
+            <span className={styles.touchLabel}>{t("galleryContactCta.call")}</span>
+            <span className={styles.desktopLabel}>{PHONE_NUMBER}</span>
+          </Button>
+        </li>
+      </ul>
 
       <p className={styles.copied} role="status">
         {isCopied ? t("galleryContactCta.linkCopied") : ""}
