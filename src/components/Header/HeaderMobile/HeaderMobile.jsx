@@ -10,17 +10,21 @@ import LanguageDropdown from "@/components/LanguageDropdown/LanguageDropdown";
 import NavigationLinks from "../../NavigationLinks/NavigationLinks";
 import useScrolled from "@/hooks/useScrolled";
 import useHeaderHeight from "@/hooks/useHeaderHeight";
+import useFocusTrap from "@/hooks/useFocusTrap";
 
 const DESKTOP_BREAKPOINT = 1024;
+const MENU_ID = "mobile-menu";
 
 const HeaderMobile = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { lang } = useParams();
   const { t } = useTranslation();
   const headerRef = useRef(null);
+  const toggleRef = useRef(null);
 
   const isScrolled = useScrolled(60);
   useHeaderHeight(headerRef);
+  useFocusTrap(headerRef, menuOpen, { initialFocusRef: toggleRef });
 
   useEffect(() => {
     const handleResize = () => {
@@ -59,13 +63,13 @@ const HeaderMobile = () => {
     <header ref={headerRef} className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}>
       <div className={styles.bar}>
         <button
+          ref={toggleRef}
           type="button"
           className={styles.iconButton}
           onClick={toggleMenu}
-          aria-label={
-            menuOpen ? t("menu.close", "Uždaryti meniu") : t("menu.open", "Atidaryti meniu")
-          }
+          aria-label={t(menuOpen ? "menu.close" : "menu.open")}
           aria-expanded={menuOpen}
+          aria-controls={MENU_ID}
         >
           {menuOpen ? <FaTimes fontSize={30} /> : <FaBars fontSize={30} />}
         </button>
@@ -91,8 +95,8 @@ const HeaderMobile = () => {
         <>
           <div className={styles.backdrop} onClick={handleClose} aria-hidden="true" />
 
-          <div className={styles.menu}>
-            <nav aria-label="Main navigation">
+          <div id={MENU_ID} className={styles.menu}>
+            <nav aria-label={t("header.mainNav")}>
               <NavigationLinks variant="mobile" showIcons onLinkClick={handleClose} />
             </nav>
 

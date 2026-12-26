@@ -6,6 +6,7 @@ import { FaXmark, FaChevronLeft, FaChevronRight } from "react-icons/fa6";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import ContactActions from "@/components/ContactActions/ContactActions";
 import Spinner from "@/components/Spinner/Spinner";
+import useFocusTrap from "@/hooks/useFocusTrap";
 import { getPhotoUrl } from "@/hooks/usePhotoDeepLink";
 import { getCloudinaryUrl, getCloudinarySrcSet } from "@/utils/cloudinary";
 
@@ -31,6 +32,8 @@ const getPoint = (event) => {
 const Lightbox = ({ images, selectedIndex, onNavigate, onClose, withContacts = true }) => {
   const { t } = useTranslation();
   const { lang } = useParams();
+  const lightboxRef = useRef(null);
+  const closeButtonRef = useRef(null);
   const controlsRef = useRef(null);
   const zoomAreaRef = useRef(null);
   const imageRef = useRef(null);
@@ -46,6 +49,8 @@ const Lightbox = ({ images, selectedIndex, onNavigate, onClose, withContacts = t
 
   const isOpen = selectedIndex !== null;
   const selectedImage = isOpen ? images[selectedIndex] : null;
+
+  useFocusTrap(lightboxRef, isOpen, { initialFocusRef: closeButtonRef });
 
   const setZoomed = (value) => {
     zoomedRef.current = value;
@@ -335,6 +340,7 @@ const Lightbox = ({ images, selectedIndex, onNavigate, onClose, withContacts = t
 
   return (
     <div
+      ref={lightboxRef}
       className={styles.lightbox}
       role="dialog"
       aria-modal="true"
@@ -346,6 +352,7 @@ const Lightbox = ({ images, selectedIndex, onNavigate, onClose, withContacts = t
       </span>
 
       <button
+        ref={closeButtonRef}
         type="button"
         className={styles.closeButton}
         onClick={(event) => {
