@@ -28,28 +28,29 @@ const GalleryPreview = () => {
             <SectionTitle subtitle={t("gallery.subtitle")}>{t("gallery.title")}</SectionTitle>
           </Reveal>
 
-          <Reveal variant="stagger" className={styles.gallery}>
+          <Reveal as="ul" variant="stagger" className={styles.gallery}>
             {GALLERY_PREVIEW_IMAGES.map((image, index) => (
-              <button
-                key={image.id}
-                type="button"
-                className={styles.imageButton}
-                onClick={() => setSelectedIndex(index)}
-                aria-label={t(image.altKey)}
-              >
-                <img
-                  src={getCloudinaryUrl(image.src, { width: THUMB_WIDTHS[1] })}
-                  srcSet={getCloudinarySrcSet(image.src, THUMB_WIDTHS)}
-                  sizes={THUMB_SIZES}
-                  alt={t(image.altKey)}
-                  loading="lazy"
-                  decoding="async"
-                />
+              <li key={image.id}>
+                <button
+                  type="button"
+                  className={styles.imageButton}
+                  onClick={() => setSelectedIndex(index)}
+                  aria-haspopup="dialog"
+                >
+                  <img
+                    src={getCloudinaryUrl(image.src, { width: THUMB_WIDTHS[1] })}
+                    srcSet={getCloudinarySrcSet(image.src, THUMB_WIDTHS)}
+                    sizes={THUMB_SIZES}
+                    alt={t(image.altKey)}
+                    loading="lazy"
+                    decoding="async"
+                  />
 
-                <span className={styles.zoom} aria-hidden="true">
-                  <FaMagnifyingGlassPlus />
-                </span>
-              </button>
+                  <span className={styles.zoom} aria-hidden="true">
+                    <FaMagnifyingGlassPlus />
+                  </span>
+                </button>
+              </li>
             ))}
           </Reveal>
 
