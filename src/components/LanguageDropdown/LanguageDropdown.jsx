@@ -79,7 +79,7 @@ const LanguageDropdown = ({ className = "", onChange }) => {
       </button>
 
       {isOpen && (
-        <ul id={menuId} className={styles.menu} aria-label={languageLabel}>
+        <ul id={menuId} role="list" className={styles.menu} aria-label={languageLabel}>
           {SUPPORTED_LANGUAGES.map((code) => {
             const isActive = code === lang;
 

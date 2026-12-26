@@ -52,7 +52,7 @@ const LegalPage = ({ pageKey }) => {
 
       case "list":
         return (
-          <ul key={partKey} className={styles.list}>
+          <ul key={partKey} role="list" className={styles.list}>
             {section.list.map((item) => (
               <li key={getItemKey(item)}>{renderItem(item)}</li>
             ))}

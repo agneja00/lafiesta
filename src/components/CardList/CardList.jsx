@@ -12,7 +12,7 @@ const CardList = ({ items, variant = "outlined", as = "ul", className = "" }) =>
   const classes = [styles.list, styles[variant], className].filter(Boolean).join(" ");
 
   return (
-    <Reveal as={as} variant="stagger" className={classes}>
+    <Reveal as={as} role="list" variant="stagger" className={classes}>
       {items.map((item) => (
         <Card
           key={item.id}

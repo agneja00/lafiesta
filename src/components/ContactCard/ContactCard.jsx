@@ -64,7 +64,7 @@ const ContactCard = ({
 
           <p className={styles.description}>{description}</p>
 
-          <ul className={styles.infoList}>
+          <ul role="list" className={styles.infoList}>
             <li className={styles.infoItem}>
               <span className={styles.infoIcon} aria-hidden="true">
                 <IoLocationSharp />

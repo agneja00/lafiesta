@@ -78,7 +78,7 @@ const Prices = () => {
             </SectionTitle>
           </Reveal>
 
-          <Reveal as="ul" className={styles.info}>
+          <Reveal as="ul" role="list" className={styles.info}>
             {INFO_ITEMS.map(({ id, icon: Icon }) => (
               <li key={id} className={styles.infoItem}>
                 <span className={styles.infoIcon} aria-hidden="true">
@@ -121,7 +121,7 @@ const Prices = () => {
                 )}
               </div>
 
-              <Reveal as="ul" variant="stagger" className={styles.grid}>
+              <Reveal as="ul" role="list" variant="stagger" className={styles.grid}>
                 {block.items.map((entry, itemIndex) => {
                   const isEager = isFirstBlock && itemIndex < EAGER_PHOTO_COUNT;
 
