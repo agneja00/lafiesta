@@ -15,6 +15,7 @@ import Lightbox from "@/components/Lightbox/Lightbox";
 
 const PHOTO_WIDTHS = [260, 380, 500, 640];
 const PHOTO_SIZES = "(min-width: 64rem) 18rem, (min-width: 48rem) 30vw, 45vw";
+const EAGER_PHOTO_COUNT = 4;
 const LOCALES = { lt: "lt-LT", en: "en-IE", ru: "ru-RU" };
 
 const INFO_ITEMS = [
@@ -96,65 +97,73 @@ const Prices = () => {
 
       <CategoryChips items={chipItems} ariaLabel={t("prices.title")} />
 
-      {PRICE_BLOCKS.map((block, index) => (
-        <section
-          key={block.id}
-          id={block.id}
-          className={`${styles.block} ${index % 2 === 0 ? styles.blockTinted : ""}`}
-        >
-          <div className={styles.container}>
-            <div className={styles.blockHeader}>
-              <Reveal as="h2" className={styles.blockTitle}>
-                {t(block.titleKey)}
+      {PRICE_BLOCKS.map((block, index) => {
+        const isFirstBlock = index === 0;
+        const blockClassName =
+          index % 2 === 0 ? `${styles.block} ${styles.blockTinted}` : styles.block;
+
+        return (
+          <section key={block.id} id={block.id} className={blockClassName}>
+            <div className={styles.container}>
+              <div className={styles.blockHeader}>
+                <Reveal as="h2" className={styles.blockTitle}>
+                  {t(block.titleKey)}
+                </Reveal>
+
+                {block.galleryId && (
+                  <Link
+                    to={buildTo({ to: ROUTES.GALLERY, hash: `#${block.galleryId}` }, lang)}
+                    className={styles.galleryLink}
+                  >
+                    {t("prices.viewInGallery")}
+                    <FaArrowRight aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+
+              <Reveal as="ul" variant="stagger" className={styles.grid}>
+                {block.items.map((entry, itemIndex) => {
+                  const isEager = isFirstBlock && itemIndex < EAGER_PHOTO_COUNT;
+
+                  return (
+                    <li key={entry.id} className={styles.card}>
+                      <button
+                        type="button"
+                        className={styles.photoButton}
+                        aria-haspopup="dialog"
+                        onClick={() => setLightbox({ blockId: block.id, index: itemIndex })}
+                      >
+                        <img
+                          className={styles.photo}
+                          src={getCloudinaryUrl(entry.photo.src, { width: PHOTO_WIDTHS[1] })}
+                          srcSet={getCloudinarySrcSet(entry.photo.src, PHOTO_WIDTHS)}
+                          sizes={PHOTO_SIZES}
+                          alt={t(entry.photo.altKey)}
+                          loading={isEager ? "eager" : "lazy"}
+                          fetchPriority={isEager ? "high" : "auto"}
+                          decoding="async"
+                        />
+                      </button>
+
+                      <div className={styles.cardBody}>
+                        <h3 className={styles.cardTitle}>{getItemTitle(entry, t)}</h3>
+                        <p className={styles.price}>{getPriceText(entry, t, lang)}</p>
+                      </div>
+                    </li>
+                  );
+                })}
               </Reveal>
 
-              {block.galleryId && (
-                <Link
-                  to={buildTo({ to: ROUTES.GALLERY, hash: `#${block.galleryId}` }, lang)}
-                  className={styles.galleryLink}
-                >
-                  {t("prices.viewInGallery")}
-                  <FaArrowRight aria-hidden="true" />
-                </Link>
+              {block.note && (
+                <Reveal as="p" className={styles.note}>
+                  <span>{t(block.note.labelKey)}</span>
+                  <span className={styles.notePrice}>{getPriceText(block.note, t, lang)}</span>
+                </Reveal>
               )}
             </div>
-
-            <Reveal variant="stagger" className={styles.grid}>
-              {block.items.map((entry, itemIndex) => (
-                <article key={entry.id} className={styles.card}>
-                  <button
-                    type="button"
-                    className={styles.photoButton}
-                    onClick={() => setLightbox({ blockId: block.id, index: itemIndex })}
-                  >
-                    <img
-                      className={styles.photo}
-                      src={getCloudinaryUrl(entry.photo.src, { width: PHOTO_WIDTHS[1] })}
-                      srcSet={getCloudinarySrcSet(entry.photo.src, PHOTO_WIDTHS)}
-                      sizes={PHOTO_SIZES}
-                      alt={t(entry.photo.altKey)}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </button>
-
-                  <div className={styles.cardBody}>
-                    <h3 className={styles.cardTitle}>{getItemTitle(entry, t)}</h3>
-                    <p className={styles.price}>{getPriceText(entry, t, lang)}</p>
-                  </div>
-                </article>
-              ))}
-            </Reveal>
-
-            {block.note && (
-              <Reveal className={styles.note}>
-                <span>{t(block.note.labelKey)}</span>
-                <span className={styles.notePrice}>{getPriceText(block.note, t, lang)}</span>
-              </Reveal>
-            )}
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
 
       <Lightbox
         images={lightboxImages}
