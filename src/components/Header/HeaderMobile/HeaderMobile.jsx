@@ -74,7 +74,12 @@ const HeaderMobile = () => {
           {menuOpen ? <FaTimes fontSize={30} /> : <FaBars fontSize={30} />}
         </button>
 
-        <Link to={`/${lang}`} className={styles.logoWrapper} onClick={handleClose}>
+        <Link
+          to={`/${lang}`}
+          className={styles.logoWrapper}
+          onClick={handleClose}
+          aria-label={`La Fiesta — ${t("links.home")}`}
+        >
           <img src={LOGO_URL} alt="La Fiesta Logo" className={styles.logo} />
         </Link>
 
