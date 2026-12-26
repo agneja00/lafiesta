@@ -29,28 +29,29 @@ const GalleryBlocks = memo(function GalleryBlocks({ onOpen }) {
         <span className={styles.count}>{block.images.length}</span>
       </Reveal>
 
-      <Reveal variant="stagger" className={styles.gallery}>
+      <Reveal as="ul" variant="stagger" className={styles.gallery}>
         {block.images.map((image) => (
-          <button
-            key={image.id}
-            type="button"
-            className={styles.imageButton}
-            onClick={() => onOpen(image.globalIndex)}
-            aria-label={t(image.altKey)}
-          >
-            <img
-              src={getCloudinaryUrl(image.src, { width: THUMB_WIDTHS[1] })}
-              srcSet={getCloudinarySrcSet(image.src, THUMB_WIDTHS)}
-              sizes={THUMB_SIZES}
-              alt={t(image.altKey)}
-              loading="lazy"
-              decoding="async"
-            />
+          <li key={image.id}>
+            <button
+              type="button"
+              className={styles.imageButton}
+              onClick={() => onOpen(image.globalIndex)}
+              aria-haspopup="dialog"
+            >
+              <img
+                src={getCloudinaryUrl(image.src, { width: THUMB_WIDTHS[1] })}
+                srcSet={getCloudinarySrcSet(image.src, THUMB_WIDTHS)}
+                sizes={THUMB_SIZES}
+                alt={t(image.altKey)}
+                loading="lazy"
+                decoding="async"
+              />
 
-            <span className={styles.zoom} aria-hidden="true">
-              <FaMagnifyingGlassPlus />
-            </span>
-          </button>
+              <span className={styles.zoom} aria-hidden="true">
+                <FaMagnifyingGlassPlus />
+              </span>
+            </button>
+          </li>
         ))}
       </Reveal>
     </div>
