@@ -48,8 +48,9 @@ const HeaderDesktop = () => {
             size="medium"
             icon={FaPhoneAlt}
             className={styles.cta}
+            aria-label={`${t("galleryContactCta.call")} ${PHONE_NUMBER}`}
           >
-            {PHONE_NUMBER}
+            <span className={styles.ctaNumber}>{PHONE_NUMBER}</span>
           </Button>
         </div>
       </nav>
