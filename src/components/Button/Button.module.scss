@@ -10,8 +10,9 @@
 
   font-family: $font-body;
   font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
 
   transition:
     background-color 0.2s ease,

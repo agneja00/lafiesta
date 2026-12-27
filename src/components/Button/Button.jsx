@@ -20,7 +20,7 @@ const Button = ({
   const content = (
     <>
       {Icon && <Icon className={styles.icon} aria-hidden="true" />}
-      <span>{children}</span>
+      {children && <span>{children}</span>}
     </>
   );
 
