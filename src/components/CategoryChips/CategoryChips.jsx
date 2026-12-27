@@ -1,9 +1,16 @@
 import styles from "./CategoryChips.module.scss";
 import { useEffect, useRef, useState } from "react";
 
+const SCROLL_LOCK_MS = 1000;
+
+const getScrollBehavior = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
 const CategoryChips = ({ items, ariaLabel }) => {
   const [activeId, setActiveId] = useState(items[0]?.id);
   const rowRef = useRef(null);
+  const isLockedRef = useRef(false);
+  const lockTimerRef = useRef(null);
   const ids = items.map((item) => item.id).join(",");
 
   useEffect(() => {
@@ -14,6 +21,8 @@ const CategoryChips = ({ items, ariaLabel }) => {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (isLockedRef.current) return;
+
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
@@ -27,6 +36,8 @@ const CategoryChips = ({ items, ariaLabel }) => {
     return () => observer.disconnect();
   }, [ids]);
 
+  useEffect(() => () => clearTimeout(lockTimerRef.current), []);
+
   useEffect(() => {
     const row = rowRef.current;
     const chip = row?.querySelector(`[data-id="${activeId}"]`);
@@ -34,17 +45,31 @@ const CategoryChips = ({ items, ariaLabel }) => {
 
     row.scrollTo({
       left: chip.offsetLeft - row.offsetWidth / 2 + chip.offsetWidth / 2,
-      behavior: "smooth",
+      behavior: getScrollBehavior(),
     });
   }, [activeId]);
+
+  const lockObserver = () => {
+    isLockedRef.current = true;
+    clearTimeout(lockTimerRef.current);
+    lockTimerRef.current = setTimeout(() => {
+      isLockedRef.current = false;
+    }, SCROLL_LOCK_MS);
+  };
 
   const scrollToBlock = (id) => {
     const element = document.getElementById(id);
     if (!element) return;
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    lockObserver();
     setActiveId(id);
+    element.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
+
+    const heading = element.querySelector("h2");
+    if (!heading) return;
+
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
   };
 
   return (

@@ -82,6 +82,23 @@
   }
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .chips {
+    scrollbar-width: thin;
+    scrollbar-color: rgba($color-button-primary, 0.35) transparent;
+
+    &::-webkit-scrollbar {
+      display: block;
+      height: 0.375rem;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: $radius-button;
+      background-color: rgba($color-button-primary, 0.35);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .chip {
     transition: none;
