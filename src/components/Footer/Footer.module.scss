@@ -110,6 +110,31 @@
   }
 }
 
+.visitLink {
+  text-decoration: underline;
+  text-decoration-thickness: 0.0625rem;
+  text-decoration-color: rgba($color-text-body, 0.35);
+  text-underline-offset: 0.25rem;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+
+  @include hover {
+    color: $color-text-heading;
+    text-decoration-color: currentColor;
+  }
+
+  &:active {
+    color: $color-text-heading;
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-accent-coral;
+    outline-offset: 0.25rem;
+    border-radius: 0.25rem;
+  }
+}
+
 .bottom {
   @include flexColumnAlignCenter;
   gap: 1rem;
@@ -224,5 +249,13 @@
   .bottomText,
   .legalLink {
     font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactLink,
+  .visitLink,
+  .legalLink {
+    transition: none;
   }
 }

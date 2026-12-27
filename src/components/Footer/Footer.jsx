@@ -5,13 +5,15 @@ import { FaPhoneAlt } from "react-icons/fa";
 import { IoLocationSharp } from "react-icons/io5";
 import { FaClock } from "react-icons/fa6";
 import { LOGO_URL } from "@/constants/media";
-import { PHONE_NUMBER, PHONE_HREF, WORKING_TIME } from "@/constants/contact";
+import { PHONE_NUMBER, PHONE_HREF, WORKING_TIME, GOOGLE_MAPS_URL } from "@/constants/contact";
 import { HAS_TRACKING } from "@/constants/analytics";
 import { ROUTES } from "@/constants/routes";
 import { buildTo } from "@/utils/navigation";
 import { openCookieSettings } from "@/utils/consent";
 import NavigationLinks from "../NavigationLinks/NavigationLinks";
 import SocialLinks from "@/components/SocialLinks/SocialLinks";
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 const LEGAL_LINKS = [
   { to: ROUTES.PRIVACY, labelKey: "legal.privacy.title" },
@@ -61,7 +63,9 @@ const Footer = () => {
 
           <p className={styles.visitLine}>
             <IoLocationSharp aria-hidden="true" />
-            <span>{t("contacts.address")}</span>
+            <a href={GOOGLE_MAPS_URL} target="_blank" rel="noreferrer" className={styles.visitLink}>
+              {t("contacts.address")}
+            </a>
           </p>
 
           <p className={styles.visitLine}>
@@ -103,7 +107,7 @@ const Footer = () => {
         </nav>
 
         <p className={styles.bottomText}>
-          © 2026 La Fiesta. {t("footer.rights")} {t("footer.company")}
+          © {CURRENT_YEAR} La Fiesta. {t("footer.rights")} {t("footer.company")}
         </p>
       </div>
     </footer>
