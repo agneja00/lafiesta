@@ -113,6 +113,8 @@ const ConsentManager = () => {
   }, [lang]);
 
   useEffect(() => {
+    if (!HAS_TRACKING) return;
+
     if (isFirstPath.current) {
       isFirstPath.current = false;
       return;
