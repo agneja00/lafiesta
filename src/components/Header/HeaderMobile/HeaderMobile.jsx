@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaBars, FaTimes, FaPhoneAlt } from "react-icons/fa";
 import { LOGO_URL } from "@/constants/media";
-import { PHONE_HREF } from "@/constants/contact";
+import { PHONE_HREF, PHONE_NUMBER } from "@/constants/contact";
 import ContactActions from "@/components/ContactActions/ContactActions";
 import LanguageDropdown from "@/components/LanguageDropdown/LanguageDropdown";
 import SocialLinks from "@/components/SocialLinks/SocialLinks";
@@ -13,7 +13,7 @@ import useScrolled from "@/hooks/useScrolled";
 import useHeaderHeight from "@/hooks/useHeaderHeight";
 import useFocusTrap from "@/hooks/useFocusTrap";
 
-const DESKTOP_BREAKPOINT = 1024;
+const DESKTOP_QUERY = "(min-width: 64rem)";
 const MENU_ID = "mobile-menu";
 
 const HeaderMobile = () => {
@@ -28,28 +28,34 @@ const HeaderMobile = () => {
   useFocusTrap(headerRef, menuOpen, { initialFocusRef: toggleRef });
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= DESKTOP_BREAKPOINT) {
-        setMenuOpen(false);
-      }
+    const media = window.matchMedia(DESKTOP_QUERY);
+
+    const handleChange = (event) => {
+      if (event.matches) setMenuOpen(false);
     };
 
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
+    media.addEventListener("change", handleChange);
+    return () => media.removeEventListener("change", handleChange);
   }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
 
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key !== "Escape") return;
+
+      setMenuOpen(false);
+      toggleRef.current?.focus();
     };
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [menuOpen]);
 
   const toggleMenu = () => {
@@ -72,7 +78,7 @@ const HeaderMobile = () => {
           aria-expanded={menuOpen}
           aria-controls={MENU_ID}
         >
-          {menuOpen ? <FaTimes fontSize={30} /> : <FaBars fontSize={30} />}
+          {menuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
         </button>
 
         <Link
@@ -90,7 +96,7 @@ const HeaderMobile = () => {
           <a
             href={PHONE_HREF}
             className={styles.callButton}
-            aria-label={t("galleryContactCta.call")}
+            aria-label={`${t("galleryContactCta.call")} ${PHONE_NUMBER}`}
           >
             <FaPhoneAlt aria-hidden="true" />
           </a>
