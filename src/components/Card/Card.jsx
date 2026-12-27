@@ -6,7 +6,7 @@ const Card = ({ icon, title, description, variant = "outlined", to }) => {
 
   return (
     <li className={classes}>
-      <img src={icon} alt="" aria-hidden="true" className={styles.icon} />
+      <img src={icon} alt="" className={styles.icon} loading="lazy" decoding="async" />
 
       <h3 className={styles.title}>
         {to ? (
