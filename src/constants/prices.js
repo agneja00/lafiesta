@@ -42,7 +42,7 @@ export const PRICE_BLOCKS = [
       item("gypsophila", 2, newPhoto("gubojos_lixgwo", "prices.items.gypsophila")),
       item("limonium", 2, newPhoto("limoniumas_x0s4qz", "prices.items.limonium")),
       item("alstroemeria", 2.5, newPhoto("alstromerijos_kuqjxt", "prices.items.alstroemeria")),
-      item("eustoma", 5, galleryPhoto(113)),
+      item("eustoma", 3.5, galleryPhoto(113)),
       item("royalLilies", 5, galleryPhoto(209)),
     ],
   },
