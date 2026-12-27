@@ -11,12 +11,12 @@
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 0.5rem 1.5rem rgba($color-text-heading, 0.25);
   transform: translateY(calc(-100% - 1.5rem));
   transition: transform 0.2s ease;
 
   &:focus {
     transform: none;
+    box-shadow: 0 0.5rem 1.5rem rgba($color-text-heading, 0.25);
     outline: 0.125rem solid $color-text-heading;
     outline-offset: 0.125rem;
   }
