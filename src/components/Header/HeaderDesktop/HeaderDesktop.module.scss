@@ -49,6 +49,10 @@
     height: auto;
   }
 
+  .ctaNumber {
+    white-space: nowrap;
+  }
+
   .scrolled {
     box-shadow: 0 0.25rem 1rem rgba($color-text-heading, 0.08);
   }
@@ -64,6 +68,7 @@
 
 @media (min-width: $bp-desktop) and (max-width: 74.99rem) {
   .rightSide .cta {
+    gap: 0;
     width: 3rem;
     min-height: 3rem;
     height: 3rem;
