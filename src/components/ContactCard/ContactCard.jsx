@@ -43,10 +43,10 @@ const ContactCard = ({
           className={styles.bleedImage}
           src={FLOWERS_DECORATION}
           alt=""
-          aria-hidden="true"
           width="500"
           height="600"
           loading="lazy"
+          decoding="async"
         />
       )}
 
