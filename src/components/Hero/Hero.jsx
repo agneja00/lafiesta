@@ -31,7 +31,7 @@ const PHOTO_WIDTHS = [240, 360, 480, 640];
 const PHOTO_SIZES = "(min-width: 64rem) 13.5rem, (min-width: 48rem) 12rem, 42vw";
 const TOTAL = HERO_CATEGORIES.length;
 const STEPS = [-1, 0, 1, 2, 3];
-const HIDDEN_POSITION = 4;
+const HIDDEN_DEPTH = 4;
 
 const wrapIndex = (index) => (index + TOTAL) % TOTAL;
 
@@ -338,12 +338,13 @@ const Hero = () => {
               const item = HERO_CATEGORIES[index];
               const isTop = step === 0;
               const position = step - shift;
+              const depth = position < 0 ? HIDDEN_DEPTH : position;
               const label = t(item.labelKey);
 
               const cardClasses = [
                 styles.card,
+                styles[`depth${depth}`],
                 step === -1 && styles.cardPrevious,
-                step > 0 && styles.cardAfter,
                 isTop &&
                   leave &&
                   (leave.direction === "right" ? styles.cardOutRight : styles.cardOutLeft),
@@ -356,10 +357,7 @@ const Hero = () => {
                   key={item.id}
                   ref={isTop ? topCardRef : undefined}
                   className={cardClasses}
-                  style={{
-                    "--position": position < 0 ? HIDDEN_POSITION : position,
-                    "--rotate": `${ROTATIONS[index % ROTATIONS.length]}deg`,
-                  }}
+                  style={{ "--rotate": `${ROTATIONS[index % ROTATIONS.length]}deg` }}
                   inert={!isTop}
                   role={isTop ? "group" : undefined}
                   aria-roledescription={isTop ? t("hero.slide") : undefined}
