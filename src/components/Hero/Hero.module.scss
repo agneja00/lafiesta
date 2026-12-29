@@ -179,6 +179,12 @@ $card-move: transform 0.5s $hero-ease;
   -webkit-tap-highlight-color: transparent;
 }
 
+.cardPrevious {
+  transition:
+    $card-move,
+    opacity 0.2s ease;
+}
+
 .revealPrevious .cardPrevious {
   --depth: 1;
   transition: $card-move;

@@ -48,8 +48,7 @@ const Hero = () => {
   const isFirstAutoplay = useRef(true);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [leavingIndex, setLeavingIndex] = useState(null);
-  const [leaveDirection, setLeaveDirection] = useState("right");
+  const [leave, setLeave] = useState(null);
   const [isResting, setIsResting] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
@@ -59,38 +58,33 @@ const Hero = () => {
   const [reduceMotion] = useState(getReducedMotion);
   const [isPaused, setIsPaused] = useState(getReducedMotion);
 
-  const backdropIndex = leavingIndex ?? activeIndex;
-  const backdropIndexes = [
-    wrapIndex(backdropIndex - 1),
-    backdropIndex,
-    wrapIndex(backdropIndex + 1),
-  ];
+  const shift = leave ? leave.step : 0;
+  const shownIndex = wrapIndex(activeIndex + shift);
+  const backdropIndexes = [wrapIndex(activeIndex - 1), activeIndex, wrapIndex(activeIndex + 1)];
 
   const getSlideOf = (index) => t("hero.slideOf", { current: index + 1, total: TOTAL });
 
   const announcement =
-    (isPaused || isResting) && leavingIndex === null
+    (isPaused || isResting) && !leave
       ? `${t(HERO_CATEGORIES[activeIndex].labelKey)}, ${getSlideOf(activeIndex)}`
       : "";
 
   const go = useCallback(
     (step, direction) => {
-      if (leavingIndex !== null) return;
+      if (leave) return;
 
-      const target = wrapIndex(activeIndex + step);
-
-      if (!reduceMotion) {
-        setLeaveDirection(direction);
-        setLeavingIndex(activeIndex);
+      if (reduceMotion) {
+        setActiveIndex((index) => wrapIndex(index + step));
+        return;
       }
 
-      setActiveIndex(target);
+      setLeave({ step, direction });
     },
-    [activeIndex, leavingIndex, reduceMotion]
+    [leave, reduceMotion]
   );
 
   const goTo = (index) => {
-    if (leavingIndex !== null || index === activeIndex) return;
+    if (leave || index === activeIndex) return;
     setIsResting(true);
     setActiveIndex(index);
   };
@@ -158,7 +152,7 @@ const Hero = () => {
   };
 
   const handleTouchStart = (event) => {
-    if (leavingIndex !== null) return;
+    if (leave) return;
 
     const touch = event.touches[0];
     dragRef.current = {
@@ -207,11 +201,15 @@ const Hero = () => {
   };
 
   useEffect(() => {
-    if (leavingIndex === null) return;
+    if (!leave) return;
 
-    const id = setTimeout(() => setLeavingIndex(null), LEAVE_MS);
+    const id = setTimeout(() => {
+      setActiveIndex((index) => wrapIndex(index + leave.step));
+      setLeave(null);
+    }, LEAVE_MS);
+
     return () => clearTimeout(id);
-  }, [leavingIndex]);
+  }, [leave]);
 
   useEffect(() => {
     const element = heroRef.current;
@@ -233,14 +231,7 @@ const Hero = () => {
   }, []);
 
   useEffect(() => {
-    if (
-      isPaused ||
-      isHovered ||
-      isKeyboardFocused ||
-      !isInView ||
-      !isPageVisible ||
-      leavingIndex !== null
-    ) {
+    if (isPaused || isHovered || isKeyboardFocused || !isInView || !isPageVisible || leave) {
       return;
     }
 
@@ -270,7 +261,7 @@ const Hero = () => {
     isKeyboardFocused,
     isInView,
     isPageVisible,
-    leavingIndex,
+    leave,
     autoplayRetry,
   ]);
 
@@ -283,7 +274,7 @@ const Hero = () => {
           return (
             <div
               key={item.id}
-              className={`${styles.backdropImage} ${index === backdropIndex ? styles.backdropActive : ""}`}
+              className={`${styles.backdropImage} ${index === activeIndex ? styles.backdropActive : ""}`}
               style={{
                 "--image": `url(${getCloudinaryUrl(item.images[0].src, { width: BACKDROP_WIDTH })})`,
               }}
@@ -346,14 +337,16 @@ const Hero = () => {
               const index = wrapIndex(activeIndex + step);
               const item = HERO_CATEGORIES[index];
               const isTop = step === 0;
+              const position = step - shift;
               const label = t(item.labelKey);
 
               const cardClasses = [
                 styles.card,
                 step === -1 && styles.cardPrevious,
                 step > 0 && styles.cardAfter,
-                index === leavingIndex &&
-                  (leaveDirection === "right" ? styles.cardOutRight : styles.cardOutLeft),
+                isTop &&
+                  leave &&
+                  (leave.direction === "right" ? styles.cardOutRight : styles.cardOutLeft),
               ]
                 .filter(Boolean)
                 .join(" ");
@@ -364,7 +357,7 @@ const Hero = () => {
                   ref={isTop ? topCardRef : undefined}
                   className={cardClasses}
                   style={{
-                    "--position": step === -1 ? HIDDEN_POSITION : step,
+                    "--position": position < 0 ? HIDDEN_POSITION : position,
                     "--rotate": `${ROTATIONS[index % ROTATIONS.length]}deg`,
                   }}
                   inert={!isTop}
@@ -434,7 +427,7 @@ const Hero = () => {
             </button>
 
             <span className={styles.counter} aria-hidden="true">
-              {activeIndex + 1} / {TOTAL}
+              {shownIndex + 1} / {TOTAL}
             </span>
 
             <div className={styles.dots}>
@@ -442,10 +435,10 @@ const Hero = () => {
                 <button
                   key={item.id}
                   type="button"
-                  className={`${styles.dot} ${index === activeIndex ? styles.dotActive : ""}`}
+                  className={`${styles.dot} ${index === shownIndex ? styles.dotActive : ""}`}
                   onClick={() => goTo(index)}
                   aria-label={t(item.labelKey)}
-                  aria-current={index === activeIndex ? "true" : undefined}
+                  aria-current={index === shownIndex ? "true" : undefined}
                 />
               ))}
             </div>
