@@ -22,7 +22,7 @@ const FIRST_AUTOPLAY_MS = 2500;
 const AUTOPLAY_MS = 3500;
 const RESUME_AFTER_MS = 10000;
 const LEAVE_MS = 600;
-const VISIBLE_CARDS = 4;
+const PRELOAD_AHEAD = 3;
 const SWIPE_THRESHOLD = 40;
 const AXIS_LOCK_PX = 6;
 const DRAG_ROTATE_RATIO = 0.05;
@@ -31,21 +31,9 @@ const ROTATIONS = [-3, 4, -5, 3, -2, 5, -4, 2, -3];
 const PHOTO_WIDTHS = [240, 360, 480, 640];
 const PHOTO_SIZES = "(min-width: 64rem) 13.5rem, (min-width: 48rem) 12rem, 42vw";
 const TOTAL = HERO_CATEGORIES.length;
+const PREVIOUS_OFFSET = TOTAL - 1;
 
 const wrapIndex = (index) => (index + TOTAL) % TOTAL;
-
-const getStack = (activeIndex, dragDirection) => {
-  if (dragDirection === "right") {
-    return [
-      activeIndex,
-      wrapIndex(activeIndex - 1),
-      wrapIndex(activeIndex + 1),
-      wrapIndex(activeIndex + 2),
-    ];
-  }
-
-  return Array.from({ length: VISIBLE_CARDS }, (_, position) => wrapIndex(activeIndex + position));
-};
 
 const getReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -61,7 +49,7 @@ const Hero = () => {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [leavingIndex, setLeavingIndex] = useState(null);
-  const [leaveDirection, setLeaveDirection] = useState("left");
+  const [leaveDirection, setLeaveDirection] = useState("right");
   const [dragDirection, setDragDirection] = useState(null);
   const [isResting, setIsResting] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -73,8 +61,15 @@ const Hero = () => {
   const [reduceMotion] = useState(getReducedMotion);
   const [isPaused, setIsPaused] = useState(getReducedMotion);
 
-  const stack = getStack(activeIndex, dragDirection);
   const backdropIndexes = [wrapIndex(activeIndex - 1), activeIndex, wrapIndex(activeIndex + 1)];
+
+  const getOffset = (index) => wrapIndex(index - activeIndex);
+
+  const getPosition = (offset) => {
+    if (dragDirection !== "right" || offset === 0) return offset;
+    if (offset === PREVIOUS_OFFSET) return 1;
+    return offset + 1;
+  };
 
   const getSlideOf = (index) => t("hero.slideOf", { current: index + 1, total: TOTAL });
 
@@ -88,37 +83,24 @@ const Hero = () => {
     timerRef.current = setTimeout(callback, delay);
   };
 
-  const goNext = useCallback(() => {
-    if (leavingIndex !== null) return;
+  const go = useCallback(
+    (step, direction) => {
+      if (leavingIndex !== null) return;
 
-    if (reduceMotion) {
-      setActiveIndex((index) => wrapIndex(index + 1));
-      return;
-    }
+      const target = wrapIndex(activeIndex + step);
 
-    setLeaveDirection("left");
-    setLeavingIndex(activeIndex);
-    schedule(() => {
-      setLeavingIndex(null);
-      setActiveIndex((index) => wrapIndex(index + 1));
-    }, LEAVE_MS);
-  }, [activeIndex, leavingIndex, reduceMotion]);
+      if (reduceMotion) {
+        setActiveIndex(target);
+        return;
+      }
 
-  const goPrev = () => {
-    if (leavingIndex !== null) return;
-
-    const previous = wrapIndex(activeIndex - 1);
-
-    if (reduceMotion) {
-      setActiveIndex(previous);
-      return;
-    }
-
-    setLeaveDirection("right");
-    setLeavingIndex(activeIndex);
-    setActiveIndex(previous);
-    schedule(() => setLeavingIndex(null), LEAVE_MS);
-  };
+      setLeaveDirection(direction);
+      setLeavingIndex(activeIndex);
+      setActiveIndex(target);
+      schedule(() => setLeavingIndex(null), LEAVE_MS);
+    },
+    [activeIndex, leavingIndex, reduceMotion]
+  );
 
   const goTo = (index) => {
     if (leavingIndex !== null || index === activeIndex) return;
@@ -128,12 +110,18 @@ const Hero = () => {
 
   const handleNext = () => {
     setIsResting(true);
-    goNext();
+    go(1, "right");
   };
 
   const handlePrev = () => {
     setIsResting(true);
-    goPrev();
+    go(-1, "left");
+  };
+
+  const handleSwipe = (deltaX) => {
+    setIsResting(true);
+    if (deltaX < 0) go(1, "left");
+    else go(-1, "right");
   };
 
   const togglePause = () => {
@@ -228,8 +216,7 @@ const Hero = () => {
     resetDrag();
 
     if (drag?.axis !== "x" || Math.abs(drag.deltaX) < SWIPE_THRESHOLD) return;
-    if (drag.deltaX < 0) handleNext();
-    else handlePrev();
+    handleSwipe(drag.deltaX);
   };
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
@@ -275,12 +262,12 @@ const Hero = () => {
     const id = setTimeout(() => {
       isFirstAutoplay.current = false;
       setIsResting(false);
-      goNext();
+      go(1, "right");
     }, delay);
 
     return () => clearTimeout(id);
   }, [
-    goNext,
+    go,
     isResting,
     isPaused,
     isHovered,
@@ -359,10 +346,12 @@ const Hero = () => {
             onTouchEnd={handleTouchEnd}
             onTouchCancel={resetDrag}
           >
-            {stack.map((index, position) => {
-              const item = HERO_CATEGORIES[index];
-              const isTop = position === 0;
+            {HERO_CATEGORIES.map((item, index) => {
+              const offset = getOffset(index);
+              const position = getPosition(offset);
+              const isTop = offset === 0;
               const isLeaving = index === leavingIndex;
+              const isNear = offset <= PRELOAD_AHEAD || offset === PREVIOUS_OFFSET;
               const label = t(item.labelKey);
 
               const cardClasses = [
@@ -389,23 +378,25 @@ const Hero = () => {
                   onClick={isTop ? handleNext : undefined}
                 >
                   <div className={styles.photos}>
-                    {item.images.map((image, imageIndex) => (
-                      <span
-                        key={image.id}
-                        className={styles.photo}
-                        style={{ "--blur": `url(${getCloudinaryUrl(image.src, { width: 40 })})` }}
-                      >
-                        <img
-                          src={getCloudinaryUrl(image.src, { width: PHOTO_WIDTHS[1] })}
-                          srcSet={getCloudinarySrcSet(image.src, PHOTO_WIDTHS)}
-                          sizes={PHOTO_SIZES}
-                          alt={t(image.altKey)}
-                          fetchPriority={index === 0 && imageIndex === 0 ? "high" : "auto"}
-                          decoding="async"
-                          draggable="false"
-                        />
-                      </span>
-                    ))}
+                    {isNear &&
+                      item.images.map((image, imageIndex) => (
+                        <span
+                          key={image.id}
+                          className={styles.photo}
+                          style={{ "--blur": `url(${getCloudinaryUrl(image.src, { width: 40 })})` }}
+                        >
+                          <img
+                            src={getCloudinaryUrl(image.src, { width: PHOTO_WIDTHS[1] })}
+                            srcSet={getCloudinarySrcSet(image.src, PHOTO_WIDTHS)}
+                            sizes={PHOTO_SIZES}
+                            alt={t(image.altKey)}
+                            loading={isTop ? "eager" : "lazy"}
+                            fetchPriority={index === 0 && imageIndex === 0 ? "high" : "auto"}
+                            decoding="async"
+                            draggable="false"
+                          />
+                        </span>
+                      ))}
                   </div>
 
                   <Link
