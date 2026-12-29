@@ -1,6 +1,5 @@
 import styles from "./Hero.module.scss";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -39,20 +38,14 @@ const wrapIndex = (index) => (index + TOTAL) % TOTAL;
 const getReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const afterNextPaint = (callback) => {
-  requestAnimationFrame(() => requestAnimationFrame(callback));
-};
-
 const Hero = () => {
   const { t } = useTranslation();
   const { lang } = useParams();
   const heroRef = useRef(null);
   const deckRef = useRef(null);
   const topCardRef = useRef(null);
-  const timerRef = useRef(null);
   const dragRef = useRef(null);
   const isFirstAutoplay = useRef(true);
-  const isLeavingRef = useRef(false);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [leavingIndex, setLeavingIndex] = useState(null);
@@ -77,47 +70,22 @@ const Hero = () => {
 
   const go = useCallback(
     (step, direction) => {
-      if (isLeavingRef.current) return;
+      if (leavingIndex !== null) return;
 
       const target = wrapIndex(activeIndex + step);
 
-      if (reduceMotion) {
-        setActiveIndex(target);
-        return;
+      if (!reduceMotion) {
+        setLeaveDirection(direction);
+        setLeavingIndex(activeIndex);
       }
 
-      isLeavingRef.current = true;
-      const leaving = activeIndex;
-      const leavingCard = topCardRef.current;
-      const deck = deckRef.current;
-
-      leavingCard?.classList.add(direction === "left" ? styles.cardOutLeft : styles.cardOutRight);
-      deck?.classList.toggle(styles.revealPrevious, step < 0);
-
-      afterNextPaint(() => {
-        flushSync(() => {
-          setLeaveDirection(direction);
-          setLeavingIndex(leaving);
-          setActiveIndex(target);
-        });
-        deck?.classList.remove(styles.revealPrevious);
-
-        timerRef.current = setTimeout(() => {
-          if (leavingCard) leavingCard.style.transition = "none";
-          flushSync(() => setLeavingIndex(null));
-          isLeavingRef.current = false;
-
-          afterNextPaint(() => {
-            if (leavingCard) leavingCard.style.transition = "";
-          });
-        }, LEAVE_MS);
-      });
+      setActiveIndex(target);
     },
-    [activeIndex, reduceMotion]
+    [activeIndex, leavingIndex, reduceMotion]
   );
 
   const goTo = (index) => {
-    if (isLeavingRef.current || index === activeIndex) return;
+    if (leavingIndex !== null || index === activeIndex) return;
     setIsResting(true);
     setActiveIndex(index);
   };
@@ -185,7 +153,7 @@ const Hero = () => {
   };
 
   const handleTouchStart = (event) => {
-    if (isLeavingRef.current) return;
+    if (leavingIndex !== null) return;
 
     const touch = event.touches[0];
     dragRef.current = {
@@ -233,7 +201,12 @@ const Hero = () => {
     handleSwipe(drag.deltaX);
   };
 
-  useEffect(() => () => clearTimeout(timerRef.current), []);
+  useEffect(() => {
+    if (leavingIndex === null) return;
+
+    const id = setTimeout(() => setLeavingIndex(null), LEAVE_MS);
+    return () => clearTimeout(id);
+  }, [leavingIndex]);
 
   useEffect(() => {
     const element = heroRef.current;
@@ -368,7 +341,6 @@ const Hero = () => {
               const index = wrapIndex(activeIndex + step);
               const item = HERO_CATEGORIES[index];
               const isTop = step === 0;
-              const isHiddenCard = step === -1 || step === 3;
               const label = t(item.labelKey);
 
               const cardClasses = [
@@ -408,7 +380,7 @@ const Hero = () => {
                           srcSet={getCloudinarySrcSet(image.src, PHOTO_WIDTHS)}
                           sizes={PHOTO_SIZES}
                           alt={t(image.altKey)}
-                          loading={isHiddenCard ? "lazy" : "eager"}
+                          loading={step === 3 ? "lazy" : "eager"}
                           fetchPriority={index === 0 && imageIndex === 0 ? "high" : "auto"}
                           decoding="async"
                           draggable="false"

@@ -172,7 +172,8 @@ $card-move: transform 0.5s $hero-ease;
     rotate(var(--rotate));
   transition:
     $card-move,
-    opacity 0.3s ease;
+    opacity 0.2s ease 0.5s;
+  will-change: transform;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
