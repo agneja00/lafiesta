@@ -25,6 +25,8 @@ const LEAVE_MS = 600;
 const ENTER_MS = 700;
 const VISIBLE_CARDS = 4;
 const SWIPE_THRESHOLD = 40;
+const AXIS_LOCK_PX = 6;
+const DRAG_ROTATE_RATIO = 0.05;
 const BACKDROP_WIDTH = 480;
 const ROTATIONS = [-3, 4, -5, 3, -2, 5, -4, 2, -3];
 const PHOTO_WIDTHS = [240, 360, 480, 640];
@@ -40,8 +42,9 @@ const Hero = () => {
   const { t } = useTranslation();
   const { lang } = useParams();
   const heroRef = useRef(null);
+  const deckRef = useRef(null);
   const timerRef = useRef(null);
-  const touchStartX = useRef(null);
+  const dragRef = useRef(null);
   const isFirstAutoplay = useRef(true);
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -50,6 +53,8 @@ const Hero = () => {
   const [isResting, setIsResting] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
+  const [isTouching, setIsTouching] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const [isInView, setIsInView] = useState(true);
   const [isPageVisible, setIsPageVisible] = useState(true);
   const [reduceMotion] = useState(getReducedMotion);
@@ -143,18 +148,56 @@ const Hero = () => {
     if (!event.currentTarget.contains(event.relatedTarget)) setIsKeyboardFocused(false);
   };
 
-  const handleTouchStart = (event) => {
-    touchStartX.current = event.touches[0].clientX;
+  const applyDragOffset = (deltaX) => {
+    const deck = deckRef.current;
+    if (!deck) return;
+
+    deck.style.setProperty("--drag", `${deltaX}px`);
+    deck.style.setProperty("--drag-rotate", `${deltaX * DRAG_ROTATE_RATIO}deg`);
   };
 
-  const handleTouchEnd = (event) => {
-    if (touchStartX.current === null) return;
+  const resetDrag = () => {
+    dragRef.current = null;
+    setIsTouching(false);
+    setIsDragging(false);
+    applyDragOffset(0);
+  };
 
-    const deltaX = event.changedTouches[0].clientX - touchStartX.current;
-    touchStartX.current = null;
+  const handleTouchStart = (event) => {
+    if (leavingIndex !== null) return;
 
-    if (Math.abs(deltaX) < SWIPE_THRESHOLD) return;
-    if (deltaX < 0) handleNext();
+    const touch = event.touches[0];
+    dragRef.current = { startX: touch.clientX, startY: touch.clientY, deltaX: 0, axis: null };
+    setIsTouching(true);
+  };
+
+  const handleTouchMove = (event) => {
+    const drag = dragRef.current;
+    if (!drag) return;
+
+    const touch = event.touches[0];
+    const deltaX = touch.clientX - drag.startX;
+    const deltaY = touch.clientY - drag.startY;
+
+    if (!drag.axis) {
+      if (Math.abs(deltaX) < AXIS_LOCK_PX && Math.abs(deltaY) < AXIS_LOCK_PX) return;
+
+      drag.axis = Math.abs(deltaX) > Math.abs(deltaY) ? "x" : "y";
+      if (drag.axis === "x") setIsDragging(true);
+    }
+
+    if (drag.axis !== "x") return;
+
+    drag.deltaX = deltaX;
+    if (!reduceMotion) applyDragOffset(deltaX);
+  };
+
+  const handleTouchEnd = () => {
+    const drag = dragRef.current;
+    resetDrag();
+
+    if (drag?.axis !== "x" || Math.abs(drag.deltaX) < SWIPE_THRESHOLD) return;
+    if (drag.deltaX < 0) handleNext();
     else handlePrev();
   };
 
@@ -184,6 +227,7 @@ const Hero = () => {
       isPaused ||
       isHovered ||
       isKeyboardFocused ||
+      isTouching ||
       !isInView ||
       !isPageVisible ||
       leavingIndex !== null
@@ -210,6 +254,7 @@ const Hero = () => {
     isPaused,
     isHovered,
     isKeyboardFocused,
+    isTouching,
     isInView,
     isPageVisible,
     leavingIndex,
@@ -275,7 +320,14 @@ const Hero = () => {
           onFocus={handleFocus}
           onBlur={handleBlur}
         >
-          <div className={styles.deck} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+          <div
+            ref={deckRef}
+            className={`${styles.deck} ${isDragging ? styles.dragging : ""}`}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={resetDrag}
+          >
             {stack.map((index, position) => {
               const item = HERO_CATEGORIES[index];
               const isTop = position === 0;
@@ -283,6 +335,7 @@ const Hero = () => {
 
               const cardClasses = [
                 styles.card,
+                isTop && styles.cardTop,
                 index === leavingIndex && styles.cardOut,
                 index === enteringIndex && styles.cardIn,
               ]

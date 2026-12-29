@@ -80,6 +80,7 @@ $hero-deck-max: 32rem;
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.625rem;
   width: 100%;
   margin-top: 1.75rem;
@@ -87,7 +88,7 @@ $hero-deck-max: 32rem;
 
 .button {
   display: inline-flex;
-  flex: 1;
+  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
@@ -175,9 +176,17 @@ $hero-deck-max: 32rem;
   -webkit-tap-highlight-color: transparent;
 }
 
+.cardTop {
+  transform: translate(var(--drag, 0px), 0) rotate(calc(var(--rotate) + var(--drag-rotate, 0deg)));
+}
+
+.dragging .cardTop {
+  transition: none;
+}
+
 .cardOut {
   opacity: 0;
-  transform: translate(120%, -8%) rotate(22deg);
+  transform: translate(-120%, -8%) rotate(-22deg);
   pointer-events: none;
 }
 
