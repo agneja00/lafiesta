@@ -30,8 +30,8 @@ const ROTATIONS = [-3, 4, -5, 3, -2, 5, -4, 2, -3];
 const PHOTO_WIDTHS = [240, 360, 480, 640];
 const PHOTO_SIZES = "(min-width: 64rem) 13.5rem, (min-width: 48rem) 12rem, 42vw";
 const TOTAL = HERO_CATEGORIES.length;
-const STEPS = [0, 1, 2, 3];
-const STEPS_WITH_PREVIOUS = [-1, 0, 1, 2];
+const STEPS = [-1, 0, 1, 2, 3];
+const HIDDEN_POSITION = 4;
 
 const wrapIndex = (index) => (index + TOTAL) % TOTAL;
 
@@ -42,6 +42,7 @@ const Hero = () => {
   const { t } = useTranslation();
   const { lang } = useParams();
   const heroRef = useRef(null);
+  const deckRef = useRef(null);
   const topCardRef = useRef(null);
   const timerRef = useRef(null);
   const dragRef = useRef(null);
@@ -50,24 +51,16 @@ const Hero = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [leavingIndex, setLeavingIndex] = useState(null);
   const [leaveDirection, setLeaveDirection] = useState("right");
-  const [dragDirection, setDragDirection] = useState(null);
   const [isResting, setIsResting] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
-  const [isTouching, setIsTouching] = useState(false);
   const [isInView, setIsInView] = useState(true);
   const [isPageVisible, setIsPageVisible] = useState(true);
+  const [autoplayRetry, setAutoplayRetry] = useState(0);
   const [reduceMotion] = useState(getReducedMotion);
   const [isPaused, setIsPaused] = useState(getReducedMotion);
 
-  const showPrevious = dragDirection === "right";
-  const steps = showPrevious ? STEPS_WITH_PREVIOUS : STEPS;
   const backdropIndexes = [wrapIndex(activeIndex - 1), activeIndex, wrapIndex(activeIndex + 1)];
-
-  const getPosition = (step) => {
-    if (!showPrevious || step === 0) return step;
-    return step === -1 ? 1 : step + 1;
-  };
 
   const getSlideOf = (index) => t("hero.slideOf", { current: index + 1, total: TOTAL });
 
@@ -171,9 +164,8 @@ const Hero = () => {
       card.style.transition = "";
     }
 
+    deckRef.current?.classList.remove(styles.revealPrevious);
     dragRef.current = null;
-    setIsTouching(false);
-    setDragDirection(null);
   };
 
   const handleTouchStart = (event) => {
@@ -185,10 +177,8 @@ const Hero = () => {
       startY: touch.clientY,
       deltaX: 0,
       axis: null,
-      direction: null,
       card: null,
     };
-    setIsTouching(true);
   };
 
   const handleTouchMove = (event) => {
@@ -215,12 +205,7 @@ const Hero = () => {
     drag.deltaX = deltaX;
     if (!drag.card) return;
 
-    const direction = deltaX > 0 ? "right" : "left";
-    if (direction !== drag.direction) {
-      drag.direction = direction;
-      setDragDirection(direction);
-    }
-
+    deckRef.current?.classList.toggle(styles.revealPrevious, deltaX > 0);
     moveCard(drag.card, deltaX);
   };
 
@@ -233,17 +218,6 @@ const Hero = () => {
   };
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
-
-  useEffect(() => {
-    const previous = HERO_CATEGORIES[wrapIndex(activeIndex - 1)];
-
-    previous.images.forEach((image) => {
-      const preload = new Image();
-      preload.sizes = PHOTO_SIZES;
-      preload.srcset = getCloudinarySrcSet(image.src, PHOTO_WIDTHS);
-      preload.src = getCloudinaryUrl(image.src, { width: PHOTO_WIDTHS[1] });
-    });
-  }, [activeIndex]);
 
   useEffect(() => {
     const element = heroRef.current;
@@ -269,7 +243,6 @@ const Hero = () => {
       isPaused ||
       isHovered ||
       isKeyboardFocused ||
-      isTouching ||
       !isInView ||
       !isPageVisible ||
       leavingIndex !== null
@@ -284,6 +257,11 @@ const Hero = () => {
         : AUTOPLAY_MS;
 
     const id = setTimeout(() => {
+      if (dragRef.current) {
+        setAutoplayRetry((count) => count + 1);
+        return;
+      }
+
       isFirstAutoplay.current = false;
       setIsResting(false);
       go(1, "right");
@@ -296,10 +274,10 @@ const Hero = () => {
     isPaused,
     isHovered,
     isKeyboardFocused,
-    isTouching,
     isInView,
     isPageVisible,
     leavingIndex,
+    autoplayRetry,
   ]);
 
   return (
@@ -363,20 +341,24 @@ const Hero = () => {
           onBlur={handleBlur}
         >
           <div
+            ref={deckRef}
             className={styles.deck}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
             onTouchCancel={resetDrag}
           >
-            {steps.map((step) => {
+            {STEPS.map((step) => {
               const index = wrapIndex(activeIndex + step);
               const item = HERO_CATEGORIES[index];
               const isTop = step === 0;
+              const isHiddenCard = step === -1 || step === 3;
               const label = t(item.labelKey);
 
               const cardClasses = [
                 styles.card,
+                step === -1 && styles.cardPrevious,
+                step > 0 && styles.cardAfter,
                 index === leavingIndex &&
                   (leaveDirection === "right" ? styles.cardOutRight : styles.cardOutLeft),
               ]
@@ -389,7 +371,7 @@ const Hero = () => {
                   ref={isTop ? topCardRef : undefined}
                   className={cardClasses}
                   style={{
-                    "--position": getPosition(step),
+                    "--position": step === -1 ? HIDDEN_POSITION : step,
                     "--rotate": `${ROTATIONS[index % ROTATIONS.length]}deg`,
                   }}
                   inert={!isTop}
@@ -410,6 +392,7 @@ const Hero = () => {
                           srcSet={getCloudinarySrcSet(image.src, PHOTO_WIDTHS)}
                           sizes={PHOTO_SIZES}
                           alt={t(image.altKey)}
+                          loading={isHiddenCard ? "lazy" : "eager"}
                           fetchPriority={index === 0 && imageIndex === 0 ? "high" : "auto"}
                           decoding="async"
                           draggable="false"
