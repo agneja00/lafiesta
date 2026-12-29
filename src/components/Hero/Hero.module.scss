@@ -184,14 +184,19 @@ $hero-deck-max: 32rem;
   transition: none;
 }
 
-.cardOut {
+.cardOutLeft,
+.cardOutRight {
+  z-index: 20;
   opacity: 0;
-  transform: translate(-120%, -8%) rotate(-22deg);
   pointer-events: none;
 }
 
-.cardIn {
-  animation: cardIn 0.7s $hero-ease both;
+.cardOutLeft {
+  transform: translate(-120%, -8%) rotate(-22deg);
+}
+
+.cardOutRight {
+  transform: translate(120%, -8%) rotate(22deg);
 }
 
 .photos {
@@ -381,13 +386,6 @@ $hero-deck-max: 32rem;
   border: 0;
 }
 
-@keyframes cardIn {
-  from {
-    opacity: 0;
-    transform: translate(-120%, -8%) rotate(-22deg);
-  }
-}
-
 @include tablet {
   .hero {
     padding: 3.5rem 2rem 4rem;
@@ -493,10 +491,6 @@ $hero-deck-max: 32rem;
   .dot::before,
   .backdropImage {
     transition: none;
-  }
-
-  .cardIn {
-    animation: none;
   }
 
   .button:active {

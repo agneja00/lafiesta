@@ -22,7 +22,6 @@ const FIRST_AUTOPLAY_MS = 2500;
 const AUTOPLAY_MS = 3500;
 const RESUME_AFTER_MS = 10000;
 const LEAVE_MS = 600;
-const ENTER_MS = 700;
 const VISIBLE_CARDS = 4;
 const SWIPE_THRESHOLD = 40;
 const AXIS_LOCK_PX = 6;
@@ -34,6 +33,19 @@ const PHOTO_SIZES = "(min-width: 64rem) 13.5rem, (min-width: 48rem) 12rem, 42vw"
 const TOTAL = HERO_CATEGORIES.length;
 
 const wrapIndex = (index) => (index + TOTAL) % TOTAL;
+
+const getStack = (activeIndex, dragDirection) => {
+  if (dragDirection === "right") {
+    return [
+      activeIndex,
+      wrapIndex(activeIndex - 1),
+      wrapIndex(activeIndex + 1),
+      wrapIndex(activeIndex + 2),
+    ];
+  }
+
+  return Array.from({ length: VISIBLE_CARDS }, (_, position) => wrapIndex(activeIndex + position));
+};
 
 const getReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -49,7 +61,8 @@ const Hero = () => {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [leavingIndex, setLeavingIndex] = useState(null);
-  const [enteringIndex, setEnteringIndex] = useState(null);
+  const [leaveDirection, setLeaveDirection] = useState("left");
+  const [dragDirection, setDragDirection] = useState(null);
   const [isResting, setIsResting] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
@@ -60,9 +73,7 @@ const Hero = () => {
   const [reduceMotion] = useState(getReducedMotion);
   const [isPaused, setIsPaused] = useState(getReducedMotion);
 
-  const stack = Array.from({ length: VISIBLE_CARDS }, (_, position) =>
-    wrapIndex(activeIndex + position)
-  );
+  const stack = getStack(activeIndex, dragDirection);
   const backdropIndexes = [wrapIndex(activeIndex - 1), activeIndex, wrapIndex(activeIndex + 1)];
 
   const getSlideOf = (index) => t("hero.slideOf", { current: index + 1, total: TOTAL });
@@ -85,6 +96,7 @@ const Hero = () => {
       return;
     }
 
+    setLeaveDirection("left");
     setLeavingIndex(activeIndex);
     schedule(() => {
       setLeavingIndex(null);
@@ -96,12 +108,16 @@ const Hero = () => {
     if (leavingIndex !== null) return;
 
     const previous = wrapIndex(activeIndex - 1);
-    setActiveIndex(previous);
 
-    if (!reduceMotion) {
-      setEnteringIndex(previous);
-      schedule(() => setEnteringIndex(null), ENTER_MS);
+    if (reduceMotion) {
+      setActiveIndex(previous);
+      return;
     }
+
+    setLeaveDirection("right");
+    setLeavingIndex(activeIndex);
+    setActiveIndex(previous);
+    schedule(() => setLeavingIndex(null), LEAVE_MS);
   };
 
   const goTo = (index) => {
@@ -160,6 +176,7 @@ const Hero = () => {
     dragRef.current = null;
     setIsTouching(false);
     setIsDragging(false);
+    setDragDirection(null);
     applyDragOffset(0);
   };
 
@@ -167,7 +184,13 @@ const Hero = () => {
     if (leavingIndex !== null) return;
 
     const touch = event.touches[0];
-    dragRef.current = { startX: touch.clientX, startY: touch.clientY, deltaX: 0, axis: null };
+    dragRef.current = {
+      startX: touch.clientX,
+      startY: touch.clientY,
+      deltaX: 0,
+      axis: null,
+      direction: null,
+    };
     setIsTouching(true);
   };
 
@@ -189,7 +212,15 @@ const Hero = () => {
     if (drag.axis !== "x") return;
 
     drag.deltaX = deltaX;
-    if (!reduceMotion) applyDragOffset(deltaX);
+    if (reduceMotion) return;
+
+    const direction = deltaX > 0 ? "right" : "left";
+    if (direction !== drag.direction) {
+      drag.direction = direction;
+      setDragDirection(direction);
+    }
+
+    applyDragOffset(deltaX);
   };
 
   const handleTouchEnd = () => {
@@ -331,13 +362,14 @@ const Hero = () => {
             {stack.map((index, position) => {
               const item = HERO_CATEGORIES[index];
               const isTop = position === 0;
+              const isLeaving = index === leavingIndex;
               const label = t(item.labelKey);
 
               const cardClasses = [
                 styles.card,
                 isTop && styles.cardTop,
-                index === leavingIndex && styles.cardOut,
-                index === enteringIndex && styles.cardIn,
+                isLeaving &&
+                  (leaveDirection === "right" ? styles.cardOutRight : styles.cardOutLeft),
               ]
                 .filter(Boolean)
                 .join(" ");
