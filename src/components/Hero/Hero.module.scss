@@ -1,6 +1,7 @@
 $hero-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 $hero-deck-min: 20rem;
 $hero-deck-max: 32rem;
+$backdrop-scale: 4;
 
 .hero {
   position: relative;
@@ -20,14 +21,19 @@ $hero-deck-max: 32rem;
 
 .backdropImage {
   position: absolute;
-  inset: -3rem;
+  top: -3rem;
+  left: -3rem;
+  width: calc((100% + 6rem) / #{$backdrop-scale});
+  height: calc((100% + 6rem) / #{$backdrop-scale});
   background-image: var(--image);
   background-position: center;
   background-size: cover;
-  filter: blur(1.25rem) saturate(1.25);
+  filter: blur(calc(1.25rem / #{$backdrop-scale})) saturate(1.25);
   opacity: 0;
-  transform: scale(1.05);
+  transform: scale(#{$backdrop-scale * 1.05});
+  transform-origin: top left;
   transition: opacity 1.2s ease;
+  will-change: opacity;
 }
 
 .backdropActive {
@@ -171,17 +177,14 @@ $hero-deck-max: 32rem;
   transition:
     transform 0.8s $hero-ease,
     opacity 0.5s ease;
+  will-change: transform, opacity;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.cardTop {
-  transform: translate(var(--drag, 0px), 0) rotate(calc(var(--rotate) + var(--drag-rotate, 0deg)));
-}
-
-.dragging .cardTop {
-  transition: none;
+.cardHidden {
+  visibility: hidden;
 }
 
 .cardOutLeft,

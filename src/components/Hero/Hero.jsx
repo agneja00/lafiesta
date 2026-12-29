@@ -26,7 +26,7 @@ const PRELOAD_AHEAD = 3;
 const SWIPE_THRESHOLD = 40;
 const AXIS_LOCK_PX = 6;
 const DRAG_ROTATE_RATIO = 0.05;
-const BACKDROP_WIDTH = 480;
+const BACKDROP_WIDTH = 160;
 const ROTATIONS = [-3, 4, -5, 3, -2, 5, -4, 2, -3];
 const PHOTO_WIDTHS = [240, 360, 480, 640];
 const PHOTO_SIZES = "(min-width: 64rem) 13.5rem, (min-width: 48rem) 12rem, 42vw";
@@ -42,7 +42,7 @@ const Hero = () => {
   const { t } = useTranslation();
   const { lang } = useParams();
   const heroRef = useRef(null);
-  const deckRef = useRef(null);
+  const topCardRef = useRef(null);
   const timerRef = useRef(null);
   const dragRef = useRef(null);
   const isFirstAutoplay = useRef(true);
@@ -55,7 +55,6 @@ const Hero = () => {
   const [isHovered, setIsHovered] = useState(false);
   const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
   const [isTouching, setIsTouching] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
   const [isInView, setIsInView] = useState(true);
   const [isPageVisible, setIsPageVisible] = useState(true);
   const [reduceMotion] = useState(getReducedMotion);
@@ -152,20 +151,23 @@ const Hero = () => {
     if (!event.currentTarget.contains(event.relatedTarget)) setIsKeyboardFocused(false);
   };
 
-  const applyDragOffset = (deltaX) => {
-    const deck = deckRef.current;
-    if (!deck) return;
-
-    deck.style.setProperty("--drag", `${deltaX}px`);
-    deck.style.setProperty("--drag-rotate", `${deltaX * DRAG_ROTATE_RATIO}deg`);
+  const moveCard = (card, deltaX) => {
+    card.style.transform = `translate(${deltaX}px, 0) rotate(calc(var(--rotate) + ${
+      deltaX * DRAG_ROTATE_RATIO
+    }deg))`;
   };
 
   const resetDrag = () => {
+    const card = dragRef.current?.card;
+
+    if (card) {
+      card.style.transform = "";
+      card.style.transition = "";
+    }
+
     dragRef.current = null;
     setIsTouching(false);
-    setIsDragging(false);
     setDragDirection(null);
-    applyDragOffset(0);
   };
 
   const handleTouchStart = (event) => {
@@ -178,6 +180,7 @@ const Hero = () => {
       deltaX: 0,
       axis: null,
       direction: null,
+      card: null,
     };
     setIsTouching(true);
   };
@@ -194,13 +197,17 @@ const Hero = () => {
       if (Math.abs(deltaX) < AXIS_LOCK_PX && Math.abs(deltaY) < AXIS_LOCK_PX) return;
 
       drag.axis = Math.abs(deltaX) > Math.abs(deltaY) ? "x" : "y";
-      if (drag.axis === "x") setIsDragging(true);
+
+      if (drag.axis === "x" && !reduceMotion && topCardRef.current) {
+        drag.card = topCardRef.current;
+        drag.card.style.transition = "none";
+      }
     }
 
     if (drag.axis !== "x") return;
 
     drag.deltaX = deltaX;
-    if (reduceMotion) return;
+    if (!drag.card) return;
 
     const direction = deltaX > 0 ? "right" : "left";
     if (direction !== drag.direction) {
@@ -208,7 +215,7 @@ const Hero = () => {
       setDragDirection(direction);
     }
 
-    applyDragOffset(deltaX);
+    moveCard(drag.card, deltaX);
   };
 
   const handleTouchEnd = () => {
@@ -339,8 +346,7 @@ const Hero = () => {
           onBlur={handleBlur}
         >
           <div
-            ref={deckRef}
-            className={`${styles.deck} ${isDragging ? styles.dragging : ""}`}
+            className={styles.deck}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
@@ -356,7 +362,7 @@ const Hero = () => {
 
               const cardClasses = [
                 styles.card,
-                isTop && styles.cardTop,
+                !isNear && !isLeaving && styles.cardHidden,
                 isLeaving &&
                   (leaveDirection === "right" ? styles.cardOutRight : styles.cardOutLeft),
               ]
@@ -366,6 +372,7 @@ const Hero = () => {
               return (
                 <div
                   key={item.id}
+                  ref={isTop ? topCardRef : undefined}
                   className={cardClasses}
                   style={{
                     "--position": position,
