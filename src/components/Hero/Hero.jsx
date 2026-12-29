@@ -22,16 +22,16 @@ const FIRST_AUTOPLAY_MS = 2500;
 const AUTOPLAY_MS = 3500;
 const RESUME_AFTER_MS = 10000;
 const LEAVE_MS = 600;
-const PRELOAD_AHEAD = 3;
 const SWIPE_THRESHOLD = 40;
 const AXIS_LOCK_PX = 6;
 const DRAG_ROTATE_RATIO = 0.05;
-const BACKDROP_WIDTH = 160;
+const BACKDROP_WIDTH = 480;
 const ROTATIONS = [-3, 4, -5, 3, -2, 5, -4, 2, -3];
 const PHOTO_WIDTHS = [240, 360, 480, 640];
 const PHOTO_SIZES = "(min-width: 64rem) 13.5rem, (min-width: 48rem) 12rem, 42vw";
 const TOTAL = HERO_CATEGORIES.length;
-const PREVIOUS_OFFSET = TOTAL - 1;
+const STEPS = [0, 1, 2, 3];
+const STEPS_WITH_PREVIOUS = [-1, 0, 1, 2];
 
 const wrapIndex = (index) => (index + TOTAL) % TOTAL;
 
@@ -60,14 +60,13 @@ const Hero = () => {
   const [reduceMotion] = useState(getReducedMotion);
   const [isPaused, setIsPaused] = useState(getReducedMotion);
 
+  const showPrevious = dragDirection === "right";
+  const steps = showPrevious ? STEPS_WITH_PREVIOUS : STEPS;
   const backdropIndexes = [wrapIndex(activeIndex - 1), activeIndex, wrapIndex(activeIndex + 1)];
 
-  const getOffset = (index) => wrapIndex(index - activeIndex);
-
-  const getPosition = (offset) => {
-    if (dragDirection !== "right" || offset === 0) return offset;
-    if (offset === PREVIOUS_OFFSET) return 1;
-    return offset + 1;
+  const getPosition = (step) => {
+    if (!showPrevious || step === 0) return step;
+    return step === -1 ? 1 : step + 1;
   };
 
   const getSlideOf = (index) => t("hero.slideOf", { current: index + 1, total: TOTAL });
@@ -86,17 +85,24 @@ const Hero = () => {
     (step, direction) => {
       if (leavingIndex !== null) return;
 
-      const target = wrapIndex(activeIndex + step);
-
       if (reduceMotion) {
-        setActiveIndex(target);
+        setActiveIndex((index) => wrapIndex(index + step));
         return;
       }
 
       setLeaveDirection(direction);
       setLeavingIndex(activeIndex);
-      setActiveIndex(target);
-      schedule(() => setLeavingIndex(null), LEAVE_MS);
+
+      if (step < 0) {
+        setActiveIndex(wrapIndex(activeIndex - 1));
+        schedule(() => setLeavingIndex(null), LEAVE_MS);
+        return;
+      }
+
+      schedule(() => {
+        setLeavingIndex(null);
+        setActiveIndex((index) => wrapIndex(index + 1));
+      }, LEAVE_MS);
     },
     [activeIndex, leavingIndex, reduceMotion]
   );
@@ -229,6 +235,17 @@ const Hero = () => {
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
   useEffect(() => {
+    const previous = HERO_CATEGORIES[wrapIndex(activeIndex - 1)];
+
+    previous.images.forEach((image) => {
+      const preload = new Image();
+      preload.sizes = PHOTO_SIZES;
+      preload.srcset = getCloudinarySrcSet(image.src, PHOTO_WIDTHS);
+      preload.src = getCloudinaryUrl(image.src, { width: PHOTO_WIDTHS[1] });
+    });
+  }, [activeIndex]);
+
+  useEffect(() => {
     const element = heroRef.current;
     if (!element || !("IntersectionObserver" in window)) return;
 
@@ -352,18 +369,15 @@ const Hero = () => {
             onTouchEnd={handleTouchEnd}
             onTouchCancel={resetDrag}
           >
-            {HERO_CATEGORIES.map((item, index) => {
-              const offset = getOffset(index);
-              const position = getPosition(offset);
-              const isTop = offset === 0;
-              const isLeaving = index === leavingIndex;
-              const isNear = offset <= PRELOAD_AHEAD || offset === PREVIOUS_OFFSET;
+            {steps.map((step) => {
+              const index = wrapIndex(activeIndex + step);
+              const item = HERO_CATEGORIES[index];
+              const isTop = step === 0;
               const label = t(item.labelKey);
 
               const cardClasses = [
                 styles.card,
-                !isNear && !isLeaving && styles.cardHidden,
-                isLeaving &&
+                index === leavingIndex &&
                   (leaveDirection === "right" ? styles.cardOutRight : styles.cardOutLeft),
               ]
                 .filter(Boolean)
@@ -375,7 +389,7 @@ const Hero = () => {
                   ref={isTop ? topCardRef : undefined}
                   className={cardClasses}
                   style={{
-                    "--position": position,
+                    "--position": getPosition(step),
                     "--rotate": `${ROTATIONS[index % ROTATIONS.length]}deg`,
                   }}
                   inert={!isTop}
@@ -385,25 +399,23 @@ const Hero = () => {
                   onClick={isTop ? handleNext : undefined}
                 >
                   <div className={styles.photos}>
-                    {isNear &&
-                      item.images.map((image, imageIndex) => (
-                        <span
-                          key={image.id}
-                          className={styles.photo}
-                          style={{ "--blur": `url(${getCloudinaryUrl(image.src, { width: 40 })})` }}
-                        >
-                          <img
-                            src={getCloudinaryUrl(image.src, { width: PHOTO_WIDTHS[1] })}
-                            srcSet={getCloudinarySrcSet(image.src, PHOTO_WIDTHS)}
-                            sizes={PHOTO_SIZES}
-                            alt={t(image.altKey)}
-                            loading={isTop ? "eager" : "lazy"}
-                            fetchPriority={index === 0 && imageIndex === 0 ? "high" : "auto"}
-                            decoding="async"
-                            draggable="false"
-                          />
-                        </span>
-                      ))}
+                    {item.images.map((image, imageIndex) => (
+                      <span
+                        key={image.id}
+                        className={styles.photo}
+                        style={{ "--blur": `url(${getCloudinaryUrl(image.src, { width: 40 })})` }}
+                      >
+                        <img
+                          src={getCloudinaryUrl(image.src, { width: PHOTO_WIDTHS[1] })}
+                          srcSet={getCloudinarySrcSet(image.src, PHOTO_WIDTHS)}
+                          sizes={PHOTO_SIZES}
+                          alt={t(image.altKey)}
+                          fetchPriority={index === 0 && imageIndex === 0 ? "high" : "auto"}
+                          decoding="async"
+                          draggable="false"
+                        />
+                      </span>
+                    ))}
                   </div>
 
                   <Link
