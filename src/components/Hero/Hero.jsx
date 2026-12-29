@@ -59,7 +59,12 @@ const Hero = () => {
   const [reduceMotion] = useState(getReducedMotion);
   const [isPaused, setIsPaused] = useState(getReducedMotion);
 
-  const backdropIndexes = [wrapIndex(activeIndex - 1), activeIndex, wrapIndex(activeIndex + 1)];
+  const backdropIndex = leavingIndex ?? activeIndex;
+  const backdropIndexes = [
+    wrapIndex(backdropIndex - 1),
+    backdropIndex,
+    wrapIndex(backdropIndex + 1),
+  ];
 
   const getSlideOf = (index) => t("hero.slideOf", { current: index + 1, total: TOTAL });
 
@@ -278,7 +283,7 @@ const Hero = () => {
           return (
             <div
               key={item.id}
-              className={`${styles.backdropImage} ${index === activeIndex ? styles.backdropActive : ""}`}
+              className={`${styles.backdropImage} ${index === backdropIndex ? styles.backdropActive : ""}`}
               style={{
                 "--image": `url(${getCloudinaryUrl(item.images[0].src, { width: BACKDROP_WIDTH })})`,
               }}
