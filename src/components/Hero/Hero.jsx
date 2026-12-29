@@ -78,24 +78,17 @@ const Hero = () => {
     (step, direction) => {
       if (leavingIndex !== null) return;
 
+      const target = wrapIndex(activeIndex + step);
+
       if (reduceMotion) {
-        setActiveIndex((index) => wrapIndex(index + step));
+        setActiveIndex(target);
         return;
       }
 
       setLeaveDirection(direction);
       setLeavingIndex(activeIndex);
-
-      if (step < 0) {
-        setActiveIndex(wrapIndex(activeIndex - 1));
-        schedule(() => setLeavingIndex(null), LEAVE_MS);
-        return;
-      }
-
-      schedule(() => {
-        setLeavingIndex(null);
-        setActiveIndex((index) => wrapIndex(index + 1));
-      }, LEAVE_MS);
+      setActiveIndex(target);
+      schedule(() => setLeavingIndex(null), LEAVE_MS);
     },
     [activeIndex, leavingIndex, reduceMotion]
   );
