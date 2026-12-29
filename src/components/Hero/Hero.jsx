@@ -1,5 +1,6 @@
 import styles from "./Hero.module.scss";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -38,6 +39,10 @@ const wrapIndex = (index) => (index + TOTAL) % TOTAL;
 const getReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const afterNextPaint = (callback) => {
+  requestAnimationFrame(() => requestAnimationFrame(callback));
+};
+
 const Hero = () => {
   const { t } = useTranslation();
   const { lang } = useParams();
@@ -47,6 +52,7 @@ const Hero = () => {
   const timerRef = useRef(null);
   const dragRef = useRef(null);
   const isFirstAutoplay = useRef(true);
+  const isLeavingRef = useRef(false);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [leavingIndex, setLeavingIndex] = useState(null);
@@ -69,14 +75,9 @@ const Hero = () => {
       ? `${t(HERO_CATEGORIES[activeIndex].labelKey)}, ${getSlideOf(activeIndex)}`
       : "";
 
-  const schedule = (callback, delay) => {
-    clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(callback, delay);
-  };
-
   const go = useCallback(
     (step, direction) => {
-      if (leavingIndex !== null) return;
+      if (isLeavingRef.current) return;
 
       const target = wrapIndex(activeIndex + step);
 
@@ -85,16 +86,38 @@ const Hero = () => {
         return;
       }
 
-      setLeaveDirection(direction);
-      setLeavingIndex(activeIndex);
-      setActiveIndex(target);
-      schedule(() => setLeavingIndex(null), LEAVE_MS);
+      isLeavingRef.current = true;
+      const leaving = activeIndex;
+      const leavingCard = topCardRef.current;
+      const deck = deckRef.current;
+
+      leavingCard?.classList.add(direction === "left" ? styles.cardOutLeft : styles.cardOutRight);
+      deck?.classList.toggle(styles.revealPrevious, step < 0);
+
+      afterNextPaint(() => {
+        flushSync(() => {
+          setLeaveDirection(direction);
+          setLeavingIndex(leaving);
+          setActiveIndex(target);
+        });
+        deck?.classList.remove(styles.revealPrevious);
+
+        timerRef.current = setTimeout(() => {
+          if (leavingCard) leavingCard.style.transition = "none";
+          flushSync(() => setLeavingIndex(null));
+          isLeavingRef.current = false;
+
+          afterNextPaint(() => {
+            if (leavingCard) leavingCard.style.transition = "";
+          });
+        }, LEAVE_MS);
+      });
     },
-    [activeIndex, leavingIndex, reduceMotion]
+    [activeIndex, reduceMotion]
   );
 
   const goTo = (index) => {
-    if (leavingIndex !== null || index === activeIndex) return;
+    if (isLeavingRef.current || index === activeIndex) return;
     setIsResting(true);
     setActiveIndex(index);
   };
@@ -162,7 +185,7 @@ const Hero = () => {
   };
 
   const handleTouchStart = (event) => {
-    if (leavingIndex !== null) return;
+    if (isLeavingRef.current) return;
 
     const touch = event.touches[0];
     dragRef.current = {
