@@ -31,6 +31,7 @@ const PHOTO_WIDTHS = [240, 360, 480, 640];
 const PHOTO_SIZES = "(min-width: 64rem) 13.5rem, (min-width: 48rem) 12rem, 42vw";
 const TOTAL = HERO_CATEGORIES.length;
 const STEPS = [-1, 0, 1, 2, 3];
+const Z_INDEX_BY_STEP = { [-1]: 9, 0: 10, 1: 8, 2: 7, 3: 6 };
 const HIDDEN_DEPTH = 4;
 
 const wrapIndex = (index) => (index + TOTAL) % TOTAL;
@@ -357,7 +358,10 @@ const Hero = () => {
                   key={item.id}
                   ref={isTop ? topCardRef : undefined}
                   className={cardClasses}
-                  style={{ "--rotate": `${ROTATIONS[index % ROTATIONS.length]}deg` }}
+                  style={{
+                    zIndex: Z_INDEX_BY_STEP[step],
+                    "--rotate": `${ROTATIONS[index % ROTATIONS.length]}deg`,
+                  }}
                   inert={!isTop}
                   role={isTop ? "group" : undefined}
                   aria-roledescription={isTop ? t("hero.slide") : undefined}

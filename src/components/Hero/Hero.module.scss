@@ -4,7 +4,6 @@ $hero-deck-max: 32rem;
 $card-move: transform 0.5s $hero-ease;
 
 @mixin card-depth($depth) {
-  z-index: 10 - $depth;
   transform: translate($depth * 0.1875rem, $depth * 0.25rem) rotate(var(--rotate));
 
   @if $depth > 2 {
@@ -212,7 +211,6 @@ $card-move: transform 0.5s $hero-ease;
 
 .cardOutLeft,
 .cardOutRight {
-  z-index: 20;
   opacity: 0;
   pointer-events: none;
   transition:
