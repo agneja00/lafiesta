@@ -1,25 +1,15 @@
 import styles from "./LanguageSwitcher.module.scss";
-import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { SUPPORTED_LANGUAGES } from "../../constants/routes";
-import Button from "../Button/Button";
+import { LANGUAGE_NAMES, SUPPORTED_LANGUAGES } from "@/constants/routes";
+import useChangeLanguage from "@/hooks/useChangeLanguage";
+import Button from "@/components/Button/Button";
 
 const LanguageSwitcher = ({ className = "", onChange }) => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { lang } = useParams();
+  const { lang, changeLanguage } = useChangeLanguage();
   const { t } = useTranslation();
 
-  const changeLanguage = (code) => {
-    if (code === lang) return;
-
-    navigate({
-      pathname: location.pathname.replace(`/${lang}`, `/${code}`),
-      search: location.search,
-      hash: location.hash,
-    });
-
-    onChange?.();
+  const handleSelect = (code) => {
+    if (changeLanguage(code)) onChange?.();
   };
 
   return (
@@ -30,6 +20,7 @@ const LanguageSwitcher = ({ className = "", onChange }) => {
     >
       {SUPPORTED_LANGUAGES.map((code) => {
         const isActive = lang === code;
+        const shortName = code.toUpperCase();
 
         return (
           <Button
@@ -38,11 +29,12 @@ const LanguageSwitcher = ({ className = "", onChange }) => {
             variant="language"
             size="compact"
             className={isActive ? styles.active : ""}
-            onClick={() => changeLanguage(code)}
+            onClick={() => handleSelect(code)}
             lang={code}
+            aria-label={`${shortName} – ${LANGUAGE_NAMES[code]}`}
             aria-current={isActive ? "true" : undefined}
           >
-            {code.toUpperCase()}
+            {shortName}
           </Button>
         );
       })}
