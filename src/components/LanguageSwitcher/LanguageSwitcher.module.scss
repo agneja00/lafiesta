@@ -4,7 +4,6 @@
   background-color: rgba($color-white, 0.45);
   border: 0.0625rem solid rgba($color-text-heading, 0.12);
   border-radius: 0.75rem;
-  overflow: hidden;
 }
 
 .active {
@@ -13,7 +12,7 @@
   font-weight: 600;
   box-shadow: 0 0.125rem 0.375rem rgba($color-text-heading, 0.12);
 
-  &:hover {
+  @include hover {
     background-color: $color-white;
     color: $color-button-primary-hover;
   }
