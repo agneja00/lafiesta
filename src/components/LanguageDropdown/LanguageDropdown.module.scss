@@ -21,7 +21,11 @@
     background-color 0.2s ease,
     border-color 0.2s ease;
 
-  &:hover,
+  @include hover {
+    background-color: rgba($color-white, 0.85);
+    border-color: rgba($color-text-heading, 0.2);
+  }
+
   &[aria-expanded="true"] {
     background-color: rgba($color-white, 0.85);
     border-color: rgba($color-text-heading, 0.2);
@@ -71,10 +75,14 @@
   text-align: start;
   cursor: pointer;
 
-  &:hover,
+  @include hover {
+    background-color: $color-bg-lavender;
+  }
+
   &:focus-visible {
     background-color: $color-bg-lavender;
-    outline: none;
+    outline: 0.125rem solid $color-button-primary;
+    outline-offset: -0.125rem;
   }
 }
 
@@ -117,7 +125,7 @@
   }
 }
 
-@media (min-width: $bp-tablet) {
+@include tablet {
   .toggle {
     height: 2.75rem;
     padding: 0 0.875rem;
@@ -130,15 +138,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .toggle {
+  .toggle,
+  .chevron {
     transition: none;
   }
 
   .menu {
     animation: none;
-  }
-
-  .chevron {
-    transition: none;
   }
 }
