@@ -380,7 +380,6 @@ const Hero = () => {
                           srcSet={getCloudinarySrcSet(image.src, PHOTO_WIDTHS)}
                           sizes={PHOTO_SIZES}
                           alt={t(image.altKey)}
-                          loading={step === 3 ? "lazy" : "eager"}
                           fetchPriority={index === 0 && imageIndex === 0 ? "high" : "auto"}
                           decoding="async"
                           draggable="false"
