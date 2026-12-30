@@ -11,3 +11,9 @@ export const ROUTES = {
 
 export const SUPPORTED_LANGUAGES = ["lt", "en", "ru"];
 export const DEFAULT_LANGUAGE = "lt";
+
+export const LANGUAGE_NAMES = {
+  lt: "Lietuvių",
+  en: "English",
+  ru: "Русский",
+};
