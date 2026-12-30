@@ -47,20 +47,13 @@ const LanguageHint = () => {
     <div className={styles.hint} role="status" lang={hintLang}>
       <p className={styles.message}>{text.message}</p>
 
-      <div className={styles.actions}>
-        <button type="button" className={styles.action} onClick={handleSwitch}>
-          {text.action}
-        </button>
+      <button type="button" className={styles.action} onClick={handleSwitch}>
+        {text.action}
+      </button>
 
-        <button
-          type="button"
-          className={styles.close}
-          onClick={handleClose}
-          aria-label={text.close}
-        >
-          <FaXmark aria-hidden="true" />
-        </button>
-      </div>
+      <button type="button" className={styles.close} onClick={handleClose} aria-label={text.close}>
+        <FaXmark aria-hidden="true" />
+      </button>
     </div>
   );
 };
