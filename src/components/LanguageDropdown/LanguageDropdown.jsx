@@ -1,27 +1,20 @@
 import styles from "./LanguageDropdown.module.scss";
 import { useEffect, useId, useRef, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaChevronDown, FaCheck } from "react-icons/fa6";
-import { SUPPORTED_LANGUAGES } from "@/constants/routes";
-
-const LANGUAGE_NAMES = {
-  lt: "Lietuvių",
-  en: "English",
-  ru: "Русский",
-};
+import { LANGUAGE_NAMES, SUPPORTED_LANGUAGES } from "@/constants/routes";
+import useChangeLanguage from "@/hooks/useChangeLanguage";
 
 const LanguageDropdown = ({ className = "", onChange }) => {
   const [isOpen, setIsOpen] = useState(false);
   const wrapperRef = useRef(null);
   const toggleRef = useRef(null);
   const menuId = useId();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { lang } = useParams();
+  const { lang, changeLanguage } = useChangeLanguage();
   const { t } = useTranslation();
 
   const languageLabel = t("header.language");
+  const currentCode = lang?.toUpperCase();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -46,32 +39,29 @@ const LanguageDropdown = ({ className = "", onChange }) => {
     };
   }, [isOpen]);
 
-  const changeLanguage = (code) => {
+  const handleBlur = (event) => {
+    const nextFocus = event.relatedTarget;
+    if (nextFocus && !event.currentTarget.contains(nextFocus)) setIsOpen(false);
+  };
+
+  const handleSelect = (code) => {
     setIsOpen(false);
     toggleRef.current?.focus();
-    if (code === lang) return;
-
-    navigate({
-      pathname: location.pathname.replace(`/${lang}`, `/${code}`),
-      search: location.search,
-      hash: location.hash,
-    });
-
-    onChange?.();
+    if (changeLanguage(code)) onChange?.();
   };
 
   return (
-    <div ref={wrapperRef} className={`${styles.wrapper} ${className}`.trim()}>
+    <div ref={wrapperRef} className={`${styles.wrapper} ${className}`.trim()} onBlur={handleBlur}>
       <button
         ref={toggleRef}
         type="button"
         className={styles.toggle}
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
-        aria-controls={menuId}
-        aria-label={`${languageLabel}: ${lang?.toUpperCase()}`}
+        aria-controls={isOpen ? menuId : undefined}
+        aria-label={`${languageLabel}: ${currentCode}`}
       >
-        <span>{lang?.toUpperCase()}</span>
+        <span>{currentCode}</span>
         <FaChevronDown
           className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ""}`}
           aria-hidden="true"
@@ -89,7 +79,7 @@ const LanguageDropdown = ({ className = "", onChange }) => {
                   type="button"
                   lang={code}
                   className={`${styles.option} ${isActive ? styles.optionActive : ""}`}
-                  onClick={() => changeLanguage(code)}
+                  onClick={() => handleSelect(code)}
                   aria-current={isActive ? "true" : undefined}
                 >
                   <span className={styles.code} aria-hidden="true">
