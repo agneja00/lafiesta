@@ -50,6 +50,7 @@ const Hero = () => {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [leave, setLeave] = useState(null);
+  const [settledIndex, setSettledIndex] = useState(null);
   const [isResting, setIsResting] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
@@ -74,18 +75,21 @@ const Hero = () => {
     (step, direction) => {
       if (leave) return;
 
+      setSettledIndex(null);
+
       if (reduceMotion) {
         setActiveIndex((index) => wrapIndex(index + step));
         return;
       }
 
-      setLeave({ step, direction });
+      setLeave({ step, direction, index: activeIndex });
     },
-    [leave, reduceMotion]
+    [activeIndex, leave, reduceMotion]
   );
 
   const goTo = (index) => {
     if (leave || index === activeIndex) return;
+    setSettledIndex(null);
     setIsResting(true);
     setActiveIndex(index);
   };
@@ -205,7 +209,8 @@ const Hero = () => {
     if (!leave) return;
 
     const id = setTimeout(() => {
-      setActiveIndex((index) => wrapIndex(index + leave.step));
+      setSettledIndex(leave.index);
+      setActiveIndex(wrapIndex(leave.index + leave.step));
       setLeave(null);
     }, LEAVE_MS);
 
@@ -346,6 +351,7 @@ const Hero = () => {
                 styles.card,
                 styles[`depth${depth}`],
                 step === -1 && styles.cardPrevious,
+                index === settledIndex && styles.cardSettle,
                 isTop &&
                   leave &&
                   (leave.direction === "right" ? styles.cardOutRight : styles.cardOutLeft),
