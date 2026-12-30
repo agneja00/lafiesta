@@ -1,11 +1,12 @@
-import { Navigate, Outlet, useParams } from "react-router-dom";
+import { Navigate, Outlet, useLocation, useParams } from "react-router-dom";
 import { useLayoutEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { SUPPORTED_LANGUAGES } from "../../constants/routes";
-import { getSavedLanguage, saveLanguage } from "../../utils/languageStorage";
+import { SUPPORTED_LANGUAGES } from "@/constants/routes";
+import { getSavedLanguage, saveLanguage } from "@/utils/languageStorage";
 
 const LanguageValidator = () => {
   const { lang } = useParams();
+  const { pathname, search, hash } = useLocation();
   const { i18n } = useTranslation();
   const isSupported = SUPPORTED_LANGUAGES.includes(lang);
 
@@ -21,7 +22,9 @@ const LanguageValidator = () => {
   }, [lang, isSupported, i18n]);
 
   if (!isSupported) {
-    return <Navigate to={`/${getSavedLanguage()}`} replace />;
+    return (
+      <Navigate to={{ pathname: `/${getSavedLanguage()}${pathname}`, search, hash }} replace />
+    );
   }
 
   return <Outlet />;
