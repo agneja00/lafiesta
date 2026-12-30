@@ -3,6 +3,7 @@ import { useLayoutEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { SUPPORTED_LANGUAGES } from "@/constants/routes";
 import { getSavedLanguage, saveLanguage } from "@/utils/languageStorage";
+import LanguageHint from "@/components/LanguageHint/LanguageHint";
 
 const LanguageValidator = () => {
   const { lang } = useParams();
@@ -27,7 +28,12 @@ const LanguageValidator = () => {
     );
   }
 
-  return <Outlet />;
+  return (
+    <>
+      <Outlet />
+      <LanguageHint />
+    </>
+  );
 };
 
 export default LanguageValidator;
